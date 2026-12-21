@@ -19,8 +19,8 @@ export default async function FichesResourcesPage({
       title={fr ? "Ressources : les 45 fiches" : "Resources: the 45 cards"}
       description={
         fr
-          ? "Les 45 fiches du toolkit ACF® exposées comme ressources MCP, une par fiche, sous l'URI acf://fiche/ACF-XX : Décider (ACF-01 à ACF-20), Organiser (ACF-O1 à ACF-O10), Opérer (ACF-P1 à ACF-P15). Chaque fiche est servie en Markdown, en français et en anglais."
-          : "The 45 ACF® toolkit cards exposed as MCP resources, one per card, at acf://fiche/ACF-XX: Decide (ACF-01 to ACF-20), Organise (ACF-O1 to ACF-O10), Operate (ACF-P1 to ACF-P15). Each card is served as Markdown, in French and English."
+          ? "Les 45 fiches du toolkit ACF exposées comme ressources MCP, une par fiche, sous l'URI acf://fiche/ACF-XX : Décider (ACF-01 à ACF-20), Organiser (ACF-O1 à ACF-O10), Opérer (ACF-P1 à ACF-P15). Chaque fiche est servie en Markdown, en français et en anglais."
+          : "The 45 ACF toolkit cards exposed as MCP resources, one per card, at acf://fiche/ACF-XX: Decide (ACF-01 to ACF-20), Organise (ACF-O1 to ACF-O10), Operate (ACF-P1 to ACF-P15). Each card is served as Markdown, in French and English."
       }
       badge={fr ? "Ressources" : "Resources"}
     >
@@ -62,15 +62,15 @@ export default async function FichesResourcesPage({
           <div key={f.code} className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
             <div className="flex flex-wrap items-center gap-2">
               <code className="font-mono text-[13px] font-semibold text-gold">acf://fiche/{f.code}</code>
-              <span className="rounded border border-emerald-400/30 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-300/80">
+              <span className="rounded border border-vert/30 px-1.5 py-0.5 text-[14px] text-vert-clair">
                 Markdown
               </span>
-              <span className="rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-navy-50/65">
+              <span className="rounded border border-white/15 px-1.5 py-0.5 text-[14px] text-navy-50/65">
                 FR + EN
               </span>
             </div>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
-              {f.code} · {fr ? f.titleFr : f.titleEn}
+            <p className="mt-2 text-[14px] text-navy-50/50">
+              {f.code}{fr ? " : " : ": "}{fr ? f.titleFr : f.titleEn}
             </p>
             <p className="mt-1 text-[14px] leading-relaxed text-navy-50/75">{fr ? f.subtitleFr : f.subtitleEn}</p>
           </div>

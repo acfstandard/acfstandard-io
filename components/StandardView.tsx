@@ -18,7 +18,7 @@ const STANDARD_INTROS: Record<
   },
   "nist-rmf": {
     en: "NIST AI Risk Management Framework 1.0 (2023). Voluntary US framework articulating four functions: GOVERN, MAP, MEASURE, MANAGE. Used as the de facto baseline by many US organisations and increasingly referenced in procurement.",
-    fr: "NIST AI Risk Management Framework 1.0 (2023). Cadre américain volontaire articulé en quatre fonctions : GOVERN, MAP, MEASURE, MANAGE. Référence de facto pour beaucoup d’organisations américaines et de plus en plus citée dans les marchés.",
+    fr: "NIST AI Risk Management Framework 1.0 (2023). Référentiel américain volontaire articulé en quatre fonctions : GOVERN, MAP, MEASURE, MANAGE. Référence de facto pour beaucoup d’organisations américaines et de plus en plus citée dans les marchés.",
     refUrl: "https://www.nist.gov/itl/ai-risk-management-framework",
   },
   gdpr: {
@@ -28,7 +28,7 @@ const STANDARD_INTROS: Record<
   },
   cobit: {
     en: "COBIT 2019: ISACA framework for the governance and management of enterprise IT. The reference for IT audit shops and internal audit functions. Articulates around domains: Evaluate-Direct-Monitor (EDM), Align-Plan-Organise (APO), Build-Acquire-Implement (BAI), Deliver-Service-Support (DSS), Monitor-Evaluate-Assess (MEA).",
-    fr: "COBIT 2019 : Cadre ISACA pour la gouvernance et le management de l’IT d’entreprise. Référence des cabinets d’audit IT et des fonctions d’audit interne. Structuré en domaines : Evaluate-Direct-Monitor (EDM), Align-Plan-Organise (APO), Build-Acquire-Implement (BAI), Deliver-Service-Support (DSS), Monitor-Evaluate-Assess (MEA).",
+    fr: "COBIT 2019 : Référentiel ISACA pour la gouvernance et le management de l’IT d’entreprise. Référence des cabinets d’audit IT et des fonctions d’audit interne. Structuré en domaines : Evaluate-Direct-Monitor (EDM), Align-Plan-Organise (APO), Build-Acquire-Implement (BAI), Deliver-Service-Support (DSS), Monitor-Evaluate-Assess (MEA).",
     refUrl: "https://www.isaca.org/resources/cobit",
   },
 };
@@ -54,25 +54,25 @@ export function StandardView({
       <p>{intro[locale]}</p>
 
       <h2 id="acf-mapping">
-        {locale === "fr" ? "Correspondance ACF® →" : "ACF® mapping →"} {meta.labelEn}
+        {locale === "fr" ? "Correspondance ACF →" : "ACF mapping →"} {meta.labelEn}
       </h2>
       <p>
         {locale === "fr"
-          ? "Chaque ligne ci-dessous est une fiche méthodologique ACF® et l’article principal du standard qui lui correspond. Le mapping est délibérément conservateur, quand une fiche couvre plusieurs articles, seul l’article principal est cité ici. La vue complète multi-référentiel est sur la matrice."
-          : "Each row below is an ACF® methodological card and the principal article of the standard it maps to. The mapping is deliberately conservative, when a card covers several articles, only the principal article is cited here. The full multi-standard view is on the matrix."}
+          ? "Chaque ligne ci-dessous est une fiche méthodologique ACF et l’article principal du standard qui lui correspond. Le mapping est délibérément conservateur, quand une fiche couvre plusieurs articles, seul l’article principal est cité ici. La vue complète multi-référentiel est sur la matrice."
+          : "Each row below is an ACF methodological card and the principal article of the standard it maps to. The mapping is deliberately conservative, when a card covers several articles, only the principal article is cited here. The full multi-standard view is on the matrix."}
       </p>
 
       <div className="not-prose my-6 overflow-x-auto rounded-lg border border-white/10">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-white/10 bg-white/[0.03]">
-              <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-gold/70">
+              <th className="px-4 py-3 text-left text-[14px] text-gold/70">
                 {locale === "fr" ? "Fiche" : "Card"}
               </th>
-              <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-gold/70">
+              <th className="px-4 py-3 text-left text-[14px] text-gold/70">
                 {locale === "fr" ? "Titre" : "Title"}
               </th>
-              <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-gold/70">
+              <th className="px-4 py-3 text-left text-[14px] text-gold/70">
                 {meta.labelEn}
               </th>
             </tr>

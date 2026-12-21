@@ -17,8 +17,8 @@ type Row = {
 const PRINCIPLES: Row[] = [
   {
     uri: "acf://framework/principle/P1",
-    titleEn: "P1 · Decision Sovereignty",
-    titleFr: "P1 · Souveraineté décisionnelle",
+    titleEn: "P1: Decision Sovereignty",
+    titleFr: "P1 : Souveraineté décisionnelle",
     mime: "application/json",
     locales: "both",
     blurbEn:
@@ -28,8 +28,8 @@ const PRINCIPLES: Row[] = [
   },
   {
     uri: "acf://framework/principle/P2",
-    titleEn: "P2 · Governance by Design",
-    titleFr: "P2 · Gouvernance par conception",
+    titleEn: "P2: Governance by Design",
+    titleFr: "P2 : Gouvernance par conception",
     mime: "application/json",
     locales: "both",
     blurbEn:
@@ -39,8 +39,8 @@ const PRINCIPLES: Row[] = [
   },
   {
     uri: "acf://framework/principle/P3",
-    titleEn: "P3 · Ultimate Human Control",
-    titleFr: "P3 · Contrôle humain ultime",
+    titleEn: "P3: Ultimate Human Control",
+    titleFr: "P3 : Contrôle humain ultime",
     mime: "application/json",
     locales: "both",
     blurbEn:
@@ -50,8 +50,8 @@ const PRINCIPLES: Row[] = [
   },
   {
     uri: "acf://framework/principle/P4",
-    titleEn: "P4 · Traceable Accountability",
-    titleFr: "P4 · Responsabilité traçable",
+    titleEn: "P4: Traceable Accountability",
+    titleFr: "P4 : Responsabilité traçable",
     mime: "application/json",
     locales: "both",
     blurbEn:
@@ -111,30 +111,30 @@ const LEVELS: Row[] = [
 const TOP: Row[] = [
   {
     uri: "acf://whitepaper",
-    titleEn: "ACF® White paper",
-    titleFr: "Livre blanc ACF®",
+    titleEn: "ACF White paper",
+    titleFr: "Livre blanc ACF",
     mime: "text/markdown",
     locales: "both",
     blurbEn:
-      "The ACF® white paper, same text as the edition published on acfstandard.com.",
+      "The ACF white paper, same text as the edition published on acfstandard.com.",
     blurbFr:
-      "Le livre blanc ACF®, même texte que l'édition publiée sur acfstandard.com.",
+      "Le livre blanc ACF, même texte que l'édition publiée sur acfstandard.com.",
   },
   {
     uri: "acf://framework/ddao",
-    titleEn: "DDAO · Delegated Decision Agent Officer",
-    titleFr: "DDAO · Delegated Decision Agent Officer",
+    titleEn: "DDAO: Delegated Decision Agent Officer",
+    titleFr: "DDAO : Delegated Decision Agent Officer",
     mime: "application/json",
     locales: "both",
     blurbEn:
-      "Definition of the ACF® role that carries accountability for delegated decisions, independent from the team that owns the agent.",
+      "Definition of the ACF role that carries accountability for delegated decisions, independent from the team that owns the agent.",
     blurbFr:
-      "Définition du rôle ACF® qui porte la responsabilité des décisions déléguées, indépendant de l'équipe propriétaire de l'agent.",
+      "Définition du rôle ACF qui porte la responsabilité des décisions déléguées, indépendant de l'équipe propriétaire de l'agent.",
   },
   {
     uri: "acf://deck",
-    titleEn: "ACF® Slide deck",
-    titleFr: "Deck de présentation ACF®",
+    titleEn: "ACF Slide deck",
+    titleFr: "Deck de présentation ACF",
     mime: "text/markdown",
     locales: "both",
     blurbEn:
@@ -147,8 +147,8 @@ const TOP: Row[] = [
 const MANUAL: Row[] = [
   {
     uri: "acf://manual",
-    titleEn: "ACF® Toolkit manual, full",
-    titleFr: "Manuel du toolkit ACF®, complet",
+    titleEn: "ACF Toolkit manual, full",
+    titleFr: "Manuel du toolkit ACF, complet",
     mime: "text/markdown",
     locales: "both",
     blurbEn:
@@ -158,8 +158,8 @@ const MANUAL: Row[] = [
   },
   {
     uri: "acf://manual/toc",
-    titleEn: "ACF® Toolkit manual, table of contents",
-    titleFr: "Manuel du toolkit ACF®, table des matières",
+    titleEn: "ACF Toolkit manual, table of contents",
+    titleFr: "Manuel du toolkit ACF, table des matières",
     mime: "application/json",
     locales: "both",
     blurbEn:
@@ -169,8 +169,8 @@ const MANUAL: Row[] = [
   },
   {
     uri: "acf://manual/section/{1..14}",
-    titleEn: "ACF® Toolkit manual, one part",
-    titleFr: "Manuel du toolkit ACF®, une partie",
+    titleEn: "ACF Toolkit manual, one part",
+    titleFr: "Manuel du toolkit ACF, une partie",
     mime: "text/markdown",
     locales: "both",
     blurbEn:
@@ -198,7 +198,7 @@ function LocaleBadge({ locales, fr }: { locales: Row["locales"]; fr: boolean }) 
             ? "neutre"
             : "neutral";
   return (
-    <span className="rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-navy-50/65">
+    <span className="rounded border border-white/15 px-1.5 py-0.5 text-[14px] text-navy-50/65">
       {label}
     </span>
   );
@@ -208,10 +208,10 @@ function MimeBadge({ mime }: { mime: Row["mime"] }) {
   const isJson = mime === "application/json";
   return (
     <span
-      className={`rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
+      className={`rounded border px-1.5 py-0.5 text-[14px] ${
         isJson
-          ? "border-blue-400/30 text-blue-300/80"
-          : "border-emerald-400/30 text-emerald-300/80"
+          ? "border-white/25 text-gr-2"
+          : "border-vert/30 text-vert-clair"
       }`}
     >
       {isJson ? "JSON" : "Markdown"}
@@ -234,7 +234,7 @@ function ResourceList({ rows, fr }: { rows: Row[]; fr: boolean }) {
             <MimeBadge mime={r.mime} />
             <LocaleBadge locales={r.locales} fr={fr} />
           </div>
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
+          <p className="mt-2 text-[14px] text-navy-50/50">
             {fr ? r.titleFr : r.titleEn}
           </p>
           <p className="mt-1 text-[14px] leading-relaxed text-navy-50/75">
@@ -260,8 +260,8 @@ export default async function DoctrineResourcesPage({
       title={fr ? "Ressources : doctrine" : "Resources: doctrine"}
       description={
         fr
-          ? "Le corpus doctrinal : livre blanc, 4 principes, 4 niveaux d’autonomie déléguée, rôle DDAO, glossaire, manuel du toolkit (14 parties) et deck. Le squelette du standard ACF®."
-          : "The doctrinal corpus: white paper, 4 principles, 4 delegated autonomy levels, DDAO role, glossary, toolkit manual (14 parts) and deck. The skeleton of the ACF® standard."
+          ? "Le corpus doctrinal : livre blanc, 4 principes, 4 niveaux d’autonomie déléguée, rôle DDAO, glossaire, manuel du toolkit (14 parties) et deck. Le squelette du standard ACF."
+          : "The doctrinal corpus: white paper, 4 principles, 4 delegated autonomy levels, DDAO role, glossary, toolkit manual (14 parts) and deck. The skeleton of the ACF standard."
       }
       badge={fr ? "Ressources" : "Resources"}
     >
@@ -301,7 +301,6 @@ export default async function DoctrineResourcesPage({
 
       <h3 id="principles">
         {fr ? "Principes fondateurs" : "Founding principles"}{" "}
-        <span className="ml-2 font-mono text-base text-gold/70">×4</span>
       </h3>
       <p>
         {fr ? (
@@ -326,7 +325,6 @@ export default async function DoctrineResourcesPage({
 
       <h3 id="autonomy-levels">
         {fr ? "Niveaux d’autonomie déléguée" : "Delegated autonomy levels"}{" "}
-        <span className="ml-2 font-mono text-base text-gold/70">×4</span>
       </h3>
       <p>
         {fr ? (

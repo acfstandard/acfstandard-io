@@ -17,8 +17,8 @@ export default async function MappingsOverviewPage({
       title={fr ? "Matrice de correspondance" : "Standards mapping matrix"}
       description={
         fr
-          ? "Chaque fiche méthodologique ACF® est cartographiée sur cinq référentiels majeurs : EU AI Act, ISO/IEC 42001, NIST AI RMF, RGPD, COBIT 2019. Le mapping est conservateur, seul l’article principal est cité. La matrice complète, machine-lisible, est exposée par l’outil acf.regulation.article du serveur MCP."
-          : "Every ACF® methodological card is mapped to five major standards: EU AI Act, ISO/IEC 42001, NIST AI RMF, GDPR, COBIT 2019. The mapping is conservative, only the principal article is cited. The full machine-readable matrix is exposed via the acf.regulation.article MCP tool."
+          ? "Chaque fiche méthodologique ACF est cartographiée sur cinq référentiels majeurs : EU AI Act, ISO/IEC 42001, NIST AI RMF, RGPD, COBIT 2019. Le mapping est conservateur, seul l’article principal est cité. La matrice complète, machine-lisible, est exposée par l’outil acf.regulation.article du serveur MCP."
+          : "Every ACF methodological card is mapped to five major standards: EU AI Act, ISO/IEC 42001, NIST AI RMF, GDPR, COBIT 2019. The mapping is conservative, only the principal article is cited. The full machine-readable matrix is exposed via the acf.regulation.article MCP tool."
       }
       badge={fr ? "Référence" : "Reference"}
     >
@@ -56,8 +56,8 @@ export default async function MappingsOverviewPage({
       <h2 id="api-access">{fr ? "Accès programmatique" : "Programmatic access"}</h2>
       <p>
         {fr
-          ? "Cette matrice est dérivée du même JSON que celui consommé par le serveur MCP. Pour la consommer dans un agent IA, utilisez l’outil acf.regulation.article et passez un identifiant d’article (par exemple AI Act Art. 9) ; vous obtenez le texte vérifié + la liste des fiches ACF® qui l’opérationnalisent + leurs cellules de mapping pour les quatre autres référentiels."
-          : "This matrix is derived from the same JSON consumed by the MCP server. To consume it inside an AI agent, use the acf.regulation.article tool and pass an article identifier (e.g. AI Act Art. 9); you get the verified text + the list of ACF® fiches operationalising it + their mapping cells for the other four standards."}
+          ? "Cette matrice est dérivée du même JSON que celui consommé par le serveur MCP. Pour la consommer dans un agent IA, utilisez l’outil acf.regulation.article et passez un identifiant d’article (par exemple AI Act Art. 9) ; vous obtenez le texte vérifié + la liste des fiches ACF qui l’opérationnalisent + leurs cellules de mapping pour les quatre autres référentiels."
+          : "This matrix is derived from the same JSON consumed by the MCP server. To consume it inside an AI agent, use the acf.regulation.article tool and pass an article identifier (e.g. AI Act Art. 9); you get the verified text + the list of ACF fiches operationalising it + their mapping cells for the other four standards."}
       </p>
 
       <h2 id="versioning">{fr ? "Versionnage" : "Versioning"}</h2>

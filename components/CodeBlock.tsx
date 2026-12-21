@@ -1,63 +1,37 @@
-"use client";
+import { codeToHtml, createCssVariablesTheme } from "shiki";
+import { CopyButton } from "./CopyButton";
 
-import { useState } from "react";
+// Couleurs en variables CSS (--shiki-*, app/globals.css) : le code suit la palette de la maquette
+const theme = createCssVariablesTheme({ name: "acf-nuit", variablePrefix: "--shiki-" });
+const LANGUES: Record<string, string> = { ts: "typescript", sh: "bash", shell: "bash", text: "text" };
 
-export function CodeBlock({
-  code,
-  language,
-  filename,
-}: {
-  code: string;
-  language?: string;
-  filename?: string;
-}) {
-  const [copied, setCopied] = useState(false);
+const echappe = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-  const onCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // clipboard not available, fall back to no-op
-    }
-  };
+/** Le HTML coloré d'un extrait ; `depart` pose --i (depart + n) sur chaque ligne, pour l'animation de l'accueil */
+export async function highlight(code: string, language = "text", depart?: number) {
+  const lang = LANGUES[language] ?? language;
+  try {
+    return await codeToHtml(code, {
+      lang,
+      theme,
+      transformers: depart === undefined ? [] : [{ line(node, n) { node.properties.style = `--i:${depart + n}`; node.properties.class = "line ligne"; } }],
+    });
+  } catch {
+    // langue inconnue de Shiki : le code reste lisible, sans couleur
+    return `<pre><code>${echappe(code)}</code></pre>`;
+  }
+}
 
+export async function CodeBlock({ code, language, filename }: { code: string; language?: string; filename?: string }) {
+  // shiki échappe le code ; les extraits sont écrits dans le dépôt, jamais saisis par un visiteur
+  const html = await highlight(code, language);
   return (
-    <div className="my-6 overflow-hidden rounded-lg border border-white/10 bg-black/40">
-      {(filename || language) && (
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-          <div className="flex items-center gap-3">
-            {filename && (
-              <span className="font-mono text-xs text-navy-50/70">{filename}</span>
-            )}
-            {language && (
-              <span className="font-mono text-[10px] uppercase tracking-widest text-gold/70">
-                {language}
-              </span>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={onCopy}
-            className="rounded border border-white/10 px-2 py-0.5 font-mono text-[11px] text-navy-50/70 transition hover:border-gold/40 hover:text-gold"
-          >
-            {copied ? "Copied" : "Copy"}
-          </button>
-        </div>
-      )}
-      <pre className="overflow-x-auto p-4 font-mono text-[13.5px] leading-relaxed text-navy-50/90">
-        <code>{code}</code>
-      </pre>
-      {!filename && !language && (
-        <button
-          type="button"
-          onClick={onCopy}
-          className="absolute right-3 top-3 rounded border border-white/10 px-2 py-0.5 font-mono text-[11px] text-navy-50/70 transition hover:border-gold/40 hover:text-gold"
-        >
-          {copied ? "Copied" : "Copy"}
-        </button>
-      )}
-    </div>
+    <figure className="code my-7 overflow-hidden rounded-[10px] bg-[var(--code-fond)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)]">
+      <figcaption className="flex min-h-[44px] items-center justify-between gap-4 border-b border-white/10 pl-5 pr-2">
+        <span className="truncate font-mono text-[13px] text-gr">{filename ?? language ?? ""}</span>
+        <CopyButton code={code} />
+      </figcaption>
+      <div dangerouslySetInnerHTML={{ __html: html }} />
+    </figure>
   );
 }

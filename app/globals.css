@@ -1,305 +1,475 @@
+/* Hallmark v2.0.0, redesign: full
+ * theme: maquette refonte acfstandard.com, nuit et or (by request)
+ * genre: modern-minimal
+ * shape: docs, a sidebar, the page, its table of contents
+ * nav: the ACF shield and name, five sections, search, language, one gold action; a drawer under 1360px
+ * footer: the maquette footer, shield and motto, four link columns, the four official accounts
+ * hero: home only, the doctrine answering a tool call over the constellations of the maquette
+ * posture: restrained
+ * critique: P4 H4 E4 S4 R4 V3
+ * waive 24b: les espacements hors grille de 4px (10, 18, 22px) sont ceux de la maquette acfstandard.com, gardés pour que les deux sites se répondent
+ */
 @tailwind base;
 @tailwind components;
-@tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
+/* Instrument Sans, la police de la maquette : largeur 75 à 100 %, graisse 400 à 700 */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/InstrumentSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
 
-/* ═══ ACF® brand tokens — aligned with acfstandard.com ═══ */
+/* Jetons de la maquette (accueil.html), plus ceux qu'une documentation demande : code et lecture */
 :root {
-  --navy: #050c1a;
-  --navy2: #071122;
-  --navy3: #0d1f3c;
-  --gold: #c9a84c;
-  --gold2: #e8c96a;
-  --gold-dim: rgba(201, 168, 76, 0.14);
-  --gold-glow: rgba(201, 168, 76, 0.35);
-  --w: #ffffff;
-  --gr: #6b7fa0;
-  --gr2: #9db0c8;
-  --bd: rgba(201, 168, 76, 0.2);
-  --bd2: rgba(255, 255, 255, 0.07);
-  --green: #22c55e;
-  --green-glow: rgba(34, 197, 94, 0.4);
+  --nuit: #050c1a;
+  --fond: #071122;
+  --navy: #0d1f3c;
+  --navy-vif: #132a50;
+  --or: #c9a84c;
+  --or-vif: #e8c96a;
+  --blanc: #ffffff;
+  --encre: #0d1f3c;
+  --lu: #d3deee;
+  --gris: #bac7db;
+  --gris-nuit: #a9b8d0;
+  --trait: #ffffff29;
+  --trait-doux: #ffffff1a;
+  --voile: #ffffff0f;
+  --vert: #4be0a0;
+  --orange: #ff9a3c;
+  --rouge: #ff6b64;
+  --papier: #fffdf6;
+  --ombre: #000000b3;
+  --ombre-forte: #000000e6;
+  --rideau: #02060ecc;
+  --trait-fort: #ffffff55;
+  --voile-fort: #ffffff14;
+  --barre: #33476a;
+  --ciel-coeur: #10264a;
+  --halo: radial-gradient(90% 80% at 68% 62%, var(--navy), var(--nuit));
+  --sortie: cubic-bezier(.23, 1, .32, 1);
+  --marge: clamp(20px, 4vw, 48px);
+  --haut: 72px;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  /* blocs de code : fond de la trace de la maquette, couleurs tirées de la palette */
+  --code-fond: #0a1730;
+  --shiki-foreground: var(--lu);
+  --shiki-background: transparent;
+  --shiki-token-keyword: var(--or-vif);
+  --shiki-token-string: #9fe6c4;
+  --shiki-token-string-expression: #9fe6c4;
+  --shiki-token-constant: #ffbd80;
+  --shiki-token-function: var(--blanc);
+  --shiki-token-parameter: var(--gris);
+  --shiki-token-punctuation: #8f9fb8;
+  --shiki-token-comment: #8796ad;
+  --shiki-token-link: var(--or-vif);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  background: #050c1a;
-  height: 100%;
-}
-
+html,
 body {
-  background: #050c1a;
-  color: #ffffff;
-  font-family: "Inter", system-ui, sans-serif;
-  line-height: 1.6;
-  font-feature-settings: "ss01", "cv11";
+  margin: 0;
+  overflow-x: clip;
+}
+html {
+  background: var(--nuit);
+  color-scheme: dark;
+  scrollbar-color: var(--barre) var(--nuit);
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  font: 400 17px/1.6 var(--sans);
+  color: var(--blanc);
+  background: var(--nuit);
+  -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  caret-color: var(--or-vif);
 }
-
-/* ═══ Hero orb + satellite animations (aligned with acfstandard.com) ═══ */
-@keyframes acf-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.2); }
-  50%      { box-shadow: 0 0 60px rgba(201, 168, 76, 0.6); }
+::selection {
+  background: var(--or);
+  color: var(--nuit);
 }
-@keyframes acf-pulse-rev {
-  0%, 100% { box-shadow: inset 0 0 12px rgba(201, 168, 76, 0.15); transform: scale(1); }
-  50%      { box-shadow: inset 0 0 28px rgba(201, 168, 76, 0.35); transform: scale(1.04); }
+a,
+button {
+  touch-action: manipulation;
 }
-@keyframes acf-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
+:focus-visible {
+  outline: 3px solid var(--or-vif);
+  outline-offset: 3px;
 }
-@keyframes acf-bob-x {
-  0%, 100% { transform: translateX(0); }
-  50%      { transform: translateX(-5px); }
-}
-@keyframes acf-blink {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0; }
-}
-
-.acf-ring {
-  animation: acf-pulse 3.4s ease-in-out infinite;
-}
-.acf-ring-out {
-  animation: acf-pulse-rev 3.4s ease-in-out infinite reverse;
-}
-
-/* Satellite gentle bobbing — top/bottom go up-down, left/right go left-right */
-.acf-hero-vis > div.absolute:nth-of-type(2) { animation: acf-bob 5.5s ease-in-out infinite; }
-.acf-hero-vis > div.absolute:nth-of-type(3) { animation: acf-bob-x 5.5s ease-in-out 1.2s infinite; }
-.acf-hero-vis > div.absolute:nth-of-type(4) { animation: acf-bob 5.5s ease-in-out 2.4s infinite reverse; }
-.acf-hero-vis > div.absolute:nth-of-type(5) { animation: acf-bob-x 5.5s ease-in-out 0.6s infinite reverse; }
-
-.acf-cursor {
-  display: inline-block;
-  width: 3px;
-  height: 0.8em;
-  background: var(--gold);
-  vertical-align: middle;
-  margin-left: 2px;
-  animation: acf-blink 1s infinite;
-}
-
-/* ═══ Reusable brand utilities ═══ */
-.eyebrow {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+h1,
+h2,
+h3,
+h4 {
+  font-stretch: 75%;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.display-h1 {
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.018em;
   line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
-
-.display-h2 {
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+p {
+  text-wrap: pretty;
 }
-
-/* ═══ Docs typography — content inside .docs-content ═══ */
-.docs-content > h2 {
-  scroll-margin-top: 100px;
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-size: 1.75rem;
-  font-weight: 700;
+code,
+kbd,
+pre {
+  font-family: var(--mono);
+}
+/* les titres serrés de la maquette, sur les classes déjà posées dans les pages */
+.font-display {
+  font-stretch: 75%;
   letter-spacing: -0.015em;
-  color: #fff;
-  margin-top: 3rem;
-  margin-bottom: 1rem;
 }
-.docs-content > h3 {
-  scroll-margin-top: 100px;
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-size: 1.25rem;
+[id] {
+  scroll-margin-top: calc(var(--haut) + 24px);
+}
+.saut {
+  position: absolute;
+  left: -999px;
+}
+.saut:focus {
+  left: 16px;
+  top: 12px;
+  z-index: 60;
+  background: var(--blanc);
+  color: var(--nuit);
+  padding: 10px 16px;
+}
+
+/* Boutons et liens de la maquette */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: transform 0.16s var(--sortie), background-color 0.16s, box-shadow 0.16s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-or {
+  background: var(--or);
+  color: var(--nuit);
+}
+.btn-nu {
+  box-shadow: inset 0 0 0 1px var(--trait-fort);
+  color: var(--blanc);
+}
+.lien {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 600;
+  color: var(--blanc);
+  text-decoration: underline;
+  text-decoration-color: var(--or);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+@media (hover: hover) {
+  .btn-or:hover {
+    background: var(--or-vif);
+  }
+  .btn-nu:hover {
+    background: var(--voile-fort);
+  }
+  .lien:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* La marque : le bouclier et le nom sur deux lignes */
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--blanc);
+  font-stretch: 75%;
   font-weight: 700;
-  color: #fff;
-  margin-top: 2.25rem;
-  margin-bottom: 0.75rem;
+  font-size: 19px;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+.marque img {
+  width: 42px;
+  height: 42px;
+}
+
+/* Texte des pages de documentation : la lecture longue de la maquette (pages.css, .texte-long) */
+.docs-content > h2,
+.prose-doc-rendered h2 {
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.08;
+  color: var(--blanc);
+  margin: 64px 0 16px;
+}
+.docs-content > h3,
+.prose-doc-rendered h3 {
+  font-size: 22px;
+  color: var(--blanc);
+  margin: 40px 0 10px;
+}
+.prose-doc-rendered h1 {
+  font-size: clamp(34px, 3.4vw, 46px);
+  color: var(--blanc);
+  margin: 64px 0 20px;
 }
 .docs-content > p,
 .docs-content > ul,
-.docs-content > ol {
-  color: var(--gr2);
-  line-height: 1.75;
-  margin-bottom: 1.25rem;
-  font-size: 1rem;
-}
-.docs-content > ul,
-.docs-content > ol {
-  padding-left: 1.5rem;
-}
-.docs-content > ul {
-  list-style-type: disc;
-}
-.docs-content > ol {
-  list-style-type: decimal;
-}
-.docs-content li {
-  margin-bottom: 0.5rem;
-  color: var(--gr2);
-}
-.docs-content code {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--gold);
-  padding: 0.125rem 0.375rem;
-  border-radius: 0.25rem;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.875em;
-  font-weight: 500;
-}
-.docs-content a {
-  color: var(--gold);
-  text-decoration: underline;
-  text-decoration-color: rgba(201, 168, 76, 0.35);
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.15s;
-}
-.docs-content a:hover {
-  text-decoration-color: var(--gold);
-}
-/* Reset auto-styling inside .not-prose wrappers (CTAs, custom cards, etc.) */
-.docs-content .not-prose a {
-  color: inherit;
-  text-decoration: none;
-}
-.docs-content .not-prose a:hover {
-  text-decoration: none;
-}
-.docs-content strong {
-  color: #fff;
-  font-weight: 600;
-}
-.docs-content pre {
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid var(--bd2);
-  border-radius: 0.5rem;
-  padding: 1.25rem;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  overflow-x: auto;
-  margin: 1.5rem 0;
-}
-.docs-content pre code {
-  background: transparent;
-  color: rgba(244, 246, 250, 0.9);
-  padding: 0;
-}
-.docs-content blockquote {
-  border-left: 3px solid var(--gold);
-  padding-left: 1rem;
-  margin: 1.5rem 0;
-  color: var(--gr2);
-  font-style: italic;
-}
-
-/* ═══ Rendered Markdown (whitepaper, etc.) ═══ */
-.prose-doc-rendered h1 {
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-size: 2.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
-  margin-top: 3rem;
-  margin-bottom: 1.5rem;
-  scroll-margin-top: 100px;
-}
-.prose-doc-rendered h2 {
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: #fff;
-  margin-top: 3rem;
-  margin-bottom: 1rem;
-  scroll-margin-top: 100px;
-}
-.prose-doc-rendered h3 {
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #fff;
-  margin-top: 2.25rem;
-  margin-bottom: 0.75rem;
-  scroll-margin-top: 100px;
-}
+.docs-content > ol,
 .prose-doc-rendered p,
 .prose-doc-rendered ul,
 .prose-doc-rendered ol {
-  color: var(--gr2);
-  line-height: 1.75;
-  margin-bottom: 1.25rem;
-  font-size: 1rem;
+  color: var(--lu);
+  line-height: 1.7;
+  margin: 0 0 18px;
 }
+.docs-content > ul,
+.docs-content > ol,
 .prose-doc-rendered ul,
 .prose-doc-rendered ol {
-  padding-left: 1.5rem;
+  padding-left: 1.3em;
 }
+.docs-content > ul,
 .prose-doc-rendered ul {
-  list-style-type: disc;
+  list-style: disc;
 }
+.docs-content > ol,
 .prose-doc-rendered ol {
-  list-style-type: decimal;
+  list-style: decimal;
 }
+.docs-content li,
 .prose-doc-rendered li {
-  margin-bottom: 0.5rem;
+  color: var(--lu);
+  margin-bottom: 8px;
 }
+.docs-content li::marker,
+.prose-doc-rendered li::marker {
+  color: var(--or);
+}
+.docs-content code,
 .prose-doc-rendered code {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--gold);
-  padding: 0.125rem 0.375rem;
-  border-radius: 0.25rem;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.875em;
-  font-weight: 500;
+  background: var(--voile);
+  box-shadow: inset 0 0 0 1px var(--trait-doux);
+  color: var(--or-vif);
+  padding: 0.1em 0.38em;
+  border-radius: 4px;
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
 }
+.docs-content a,
 .prose-doc-rendered a {
-  color: var(--gold);
+  color: var(--blanc);
+  font-weight: 500;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--or);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.16s, color 0.16s;
 }
+@media (hover: hover) {
+  .docs-content a:hover,
+  .prose-doc-rendered a:hover {
+    color: var(--or-vif);
+    text-decoration-color: var(--or-vif);
+  }
+}
+/* les liens bâtis comme des blocs (rangées, fiches) gardent leur propre allure */
+.docs-content .not-prose a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+.docs-content strong,
 .prose-doc-rendered strong {
-  color: #fff;
+  color: var(--blanc);
   font-weight: 600;
+}
+.docs-content pre,
+.prose-doc-rendered pre {
+  background: var(--code-fond);
+  box-shadow: inset 0 0 0 1px var(--trait-doux);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-x: auto;
+  margin: 24px 0;
+}
+.docs-content pre code,
+.prose-doc-rendered pre code {
+  background: none;
+  box-shadow: none;
+  color: var(--lu);
+  padding: 0;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+.docs-content blockquote,
+.prose-doc-rendered blockquote {
+  margin: 24px 0;
+  padding: 2px 0 2px 20px;
+  border-left: 2px solid var(--or);
+  color: var(--gris);
 }
 .prose-doc-rendered table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.5rem 0;
-  font-size: 0.9rem;
+  margin: 24px 0;
+  font-size: 15px;
+  display: block;
+  overflow-x: auto;
 }
 .prose-doc-rendered th,
 .prose-doc-rendered td {
-  border: 1px solid var(--bd2);
-  padding: 0.5rem 0.75rem;
   text-align: left;
+  vertical-align: top;
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--trait-doux);
+  color: var(--lu);
 }
 .prose-doc-rendered th {
-  background: rgba(255, 255, 255, 0.03);
-  font-weight: 700;
-  color: #fff;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-weight: 400;
+  color: var(--gris-nuit);
 }
 .prose-doc-rendered hr {
-  border: none;
-  border-top: 1px solid var(--bd2);
-  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--trait);
+  margin: 40px 0;
 }
 .prose-doc-rendered em {
-  color: rgba(244, 246, 250, 0.85);
-  font-style: italic;
+  color: var(--lu);
 }
+
+/* Blocs de code colorés par Shiki (thème en variables CSS, voir :root) */
+.code pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--barre) transparent;
+  margin: 0;
+  padding: 18px 20px 20px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-x: auto;
+  tab-size: 2;
+}
+.code pre code {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+/* Le ciel de la maquette : des constellations or qui dérivent derrière l'accueil */
+.ciel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* sous le contenu de <main>, qui porte son propre contexte d'empilement */
+  pointer-events: none;
+  background: radial-gradient(95% 90% at 62% 55%, var(--ciel-coeur), var(--nuit));
+}
+
+/* Le tiroir du menu et la recherche : des dialogues natifs, qui s'ouvrent comme les panneaux de la maquette */
+dialog.tiroir,
+dialog.cherche {
+  color: var(--blanc);
+  border: 0;
+  padding: 0;
+}
+dialog.tiroir {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  background: var(--nuit);
+  overscroll-behavior: contain;
+}
+dialog.cherche {
+  width: min(680px, calc(100% - 32px));
+  max-width: none;
+  margin: min(14vh, 120px) auto auto;
+  background: var(--navy);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--trait), 0 30px 70px -20px var(--ombre-forte);
+  overflow: hidden;
+}
+dialog.cherche::backdrop {
+  background: var(--rideau);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open].tiroir,
+  dialog[open].cherche {
+    animation: ouvrir 0.2s var(--sortie);
+  }
+}
+@keyframes ouvrir {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Un écran qui s'écrit : l'appel d'outil de l'accueil, ligne après ligne */
+.ligne {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ligne {
+    opacity: 0;
+    animation: ligne 0.5s var(--sortie) forwards;
+    animation-delay: calc(var(--i) * 0.12s + 0.35s);
+  }
+}
+@keyframes ligne {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .ciel,
+  header[data-barre],
+  aside[data-menu] {
+    display: none !important;
+  }
+}
+
+/* Les utilitaires en dernier : une classe Tailwind (hidden, lg:inline-flex…) l’emporte sur les composants ci-dessus. */
+@tailwind utilities;

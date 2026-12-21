@@ -40,7 +40,7 @@ export function MappingMatrix() {
   return (
     <div className="my-8 rounded-xl border border-white/10 bg-white/[0.02]">
       <div className="flex flex-col gap-4 border-b border-white/10 p-5 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-1 items-center gap-3">
+        <div className="-mx-2 flex flex-1 items-center gap-3 rounded-md px-2 py-1 focus-within:shadow-[inset_0_0_0_1px_#c9a84c]">
           <svg
             className="h-4 w-4 shrink-0 text-navy-50/50"
             viewBox="0 0 20 20"
@@ -53,6 +53,10 @@ export function MappingMatrix() {
           </svg>
           <input
             type="text"
+            aria-label={locale === "fr" ? "Filtrer la matrice" : "Filter the matrix"}
+            autoComplete="off"
+            spellCheck={false}
+            maxLength={80}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
@@ -80,7 +84,8 @@ export function MappingMatrix() {
                 key={s.id}
                 type="button"
                 onClick={() => toggleStandard(s.id)}
-                className={`rounded border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition ${
+                aria-pressed={active}
+                className={`rounded border px-2.5 py-1 text-[14px] transition ${
                   active
                     ? "border-gold/40 bg-gold/10 text-gold"
                     : "border-white/15 text-navy-50/50 hover:border-white/30 hover:text-navy-50/80"
@@ -97,13 +102,13 @@ export function MappingMatrix() {
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-white/10 bg-white/[0.03]">
-              <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-gold/70">
-                {locale === "fr" ? "Fiche ACF®" : "ACF® Fiche"}
+              <th className="px-4 py-3 text-left text-[14px] text-gold/70">
+                {locale === "fr" ? "Fiche ACF" : "ACF Fiche"}
               </th>
               {visibleStandards.map((s) => (
                 <th
                   key={s.id}
-                  className="px-3 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-gold/70"
+                  className="px-3 py-3 text-left text-[14px] text-gold/70"
                   title={s.full}
                 >
                   {locale === "fr" ? s.labelFr : s.labelEn}

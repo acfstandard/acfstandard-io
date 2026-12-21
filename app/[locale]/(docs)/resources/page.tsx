@@ -30,9 +30,9 @@ const CATEGORIES: Category[] = [
     titleEn: "Toolkit cards",
     titleFr: "Fiches du toolkit",
     blurbEn:
-      "The 45 ACF® toolkit cards (Decide ACF-01 to ACF-20, Organise ACF-O1 to ACF-O10, Operate ACF-P1 to ACF-P15), bilingual, served as Markdown. The operational backbone of the standard.",
+      "The 45 ACF toolkit cards (Decide ACF-01 to ACF-20, Organise ACF-O1 to ACF-O10, Operate ACF-P1 to ACF-P15), bilingual, served as Markdown. The operational backbone of the standard.",
     blurbFr:
-      "Les 45 fiches du toolkit ACF® (Décider ACF-01 à ACF-20, Organiser ACF-O1 à ACF-O10, Opérer ACF-P1 à ACF-P15), bilingues, servies en Markdown. La colonne vertébrale opérationnelle du standard.",
+      "Les 45 fiches du toolkit ACF (Décider ACF-01 à ACF-20, Organiser ACF-O1 à ACF-O10, Opérer ACF-P1 à ACF-P15), bilingues, servies en Markdown. La colonne vertébrale opérationnelle du standard.",
   },
   {
     slug: "regulators",
@@ -70,8 +70,8 @@ export default async function ResourcesOverviewPage({
       title={fr ? "Référence des ressources" : "Resources reference"}
       description={
         fr
-          ? "Le serveur acf-mcp expose le corpus ACF® comme ressources MCP : URI canoniques, MIME typés, lectures seules, contenu signé. Chaque ressource est addressable par son URI acf://… et servable dans la langue négociée par le client."
-          : "The acf-mcp server exposes the ACF® corpus as MCP resources, canonical URIs, typed MIME, read-only access, signed content. Every resource is addressable by its acf://… URI and served in the locale negotiated with the client."
+          ? "Le serveur acf-mcp expose le corpus ACF comme ressources MCP : URI canoniques, MIME typés, lectures seules, contenu signé. Chaque ressource est addressable par son URI acf://… et servable dans la langue négociée par le client."
+          : "The acf-mcp server exposes the ACF corpus as MCP resources, canonical URIs, typed MIME, read-only access, signed content. Every resource is addressable by its acf://… URI and served in the locale negotiated with the client."
       }
       badge={fr ? "Ressources MCP" : "MCP resources"}
     >
@@ -114,8 +114,8 @@ export default async function ResourcesOverviewPage({
       <h2 id="by-category">{fr ? "Par catégorie" : "By category"}</h2>
       <p>
         {fr
-          ? "Les ressources ACF® sont organisées en quatre catégories logiques. Cliquez pour la liste exhaustive et un exemple de fetch."
-          : "ACF® resources are organised into four logical categories. Click for the exhaustive list and a fetch example."}
+          ? "Les ressources ACF sont organisées en quatre catégories logiques. Cliquez pour la liste exhaustive et un exemple de fetch."
+          : "ACF resources are organised into four logical categories. Click for the exhaustive list and a fetch example."}
       </p>
       <div className="not-prose mt-4 grid gap-3 md:grid-cols-2">
         {CATEGORIES.map((c) => (
@@ -149,8 +149,8 @@ export default async function ResourcesOverviewPage({
         <li>
           <code>acf://whitepaper</code>{": "}
           {fr
-            ? "le whitepaper fondateur d’ACF® (Markdown)"
-            : "the founding ACF® whitepaper (Markdown)"}
+            ? "le whitepaper fondateur d’ACF (Markdown)"
+            : "the founding ACF whitepaper (Markdown)"}
         </li>
         <li>
           <code>acf://deck</code>{": "}
@@ -198,8 +198,8 @@ export default async function ResourcesOverviewPage({
         <li>
           <code>acf://glossary</code>{": "}
           {fr
-            ? "l’index canonique des termes ACF®"
-            : "the canonical index of ACF® terms"}
+            ? "l’index canonique des termes ACF"
+            : "the canonical index of ACF terms"}
         </li>
         <li>
           <code>acf://meta</code>{": "}

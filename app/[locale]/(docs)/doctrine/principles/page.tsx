@@ -22,7 +22,7 @@ const PRINCIPLES: P[] = [
     bodyEn:
       "Governance frameworks are defined before deployment, not after, and their intensity is proportionate to the criticality of the decisions entrusted to the agent. An agent is not put into service before its framework exists: agentic constitution (cf. ACF-04), mandate (cf. ACF-13), criticality matrix (cf. ACF-03) and stop mechanism (cf. ACF-07). This framework is proportionate: an agent that only suggests does not warrant the same control apparatus as an agent that decides on its own. Over-investing controls on a low-criticality decision wastes resources; under-investing on a critical decision creates regulatory and operational exposure.",
     bodyFr:
-      "Les cadres de gouvernance sont définis avant le déploiement, pas après ; leur intensité est proportionnée à la criticité des décisions confiées à l'agent. Un agent n'est pas mis en service avant que son cadre existe : constitution agentique (cf. ACF-04), mandat (cf. ACF-13), matrice de criticité (cf. ACF-03) et dispositif d'arrêt (cf. ACF-07). Ce cadre est proportionné : un agent qui ne fait que suggérer ne mérite pas le même appareil de contrôle qu'un agent qui décide seul. Surinvestir le contrôle sur une décision peu critique coûte sans bénéfice ; sous-investir sur une décision critique crée une exposition réglementaire et opérationnelle.",
+      "Les cadres de gouvernance sont définis avant le déploiement, pas après ; leur intensité est proportionnée à la criticité des décisions confiées à l'agent. Un agent n'est pas mis en service avant que son cadre de gouvernance existe : constitution agentique (cf. ACF-04), mandat (cf. ACF-13), matrice de criticité (cf. ACF-03) et dispositif d'arrêt (cf. ACF-07). Ce cadre de gouvernance est proportionné : un agent qui ne fait que suggérer ne mérite pas le même appareil de contrôle qu'un agent qui décide seul. Surinvestir le contrôle sur une décision peu critique coûte sans bénéfice ; sous-investir sur une décision critique crée une exposition réglementaire et opérationnelle.",
   },
   {
     code: "P3",
@@ -38,9 +38,9 @@ const PRINCIPLES: P[] = [
     titleEn: "Traceable Accountability",
     titleFr: "Responsabilité traçable",
     bodyEn:
-      "Every autonomous action must be auditable and attributable: any decision can be reconstructed after the fact by pointing to the doctrine, rules and data that produced it, and to the person who authorised it. An agentic decision without a reconstructible audit trail is legally indefensible. ACF® mandates that, at any time T, the organisation can answer the question: 'which doctrine version, which rules and which data produced this decision?'",
+      "Every autonomous action must be auditable and attributable: any decision can be reconstructed after the fact by pointing to the doctrine, rules and data that produced it, and to the person who authorised it. An agentic decision without a reconstructible audit trail is legally indefensible. ACF mandates that, at any time T, the organisation can answer the question: 'which doctrine version, which rules and which data produced this decision?'",
     bodyFr:
-      "Chaque action autonome doit pouvoir être auditée et attribuée : toute décision se reconstitue a posteriori en pointant la doctrine, les règles et les données qui l'ont produite ainsi que le responsable qui l'a autorisée. Une décision agentique sans piste d'audit reconstituable est juridiquement indéfendable. ACF® impose qu'à chaque instant T, l'organisation puisse répondre à la question : « quelle version de la doctrine, quelles règles et quelles données ont produit cette décision ? »",
+      "Chaque action autonome doit pouvoir être auditée et attribuée : toute décision se reconstitue a posteriori en pointant la doctrine, les règles et les données qui l'ont produite ainsi que le responsable qui l'a autorisée. Une décision agentique sans piste d'audit reconstituable est juridiquement indéfendable. ACF impose qu'à chaque instant T, l'organisation puisse répondre à la question : « quelle version de la doctrine, quelles règles et quelles données ont produit cette décision ? »",
   },
 ];
 
@@ -58,8 +58,8 @@ export default async function PrinciplesPage({
       title={fr ? "Les 4 principes fondateurs" : "The 4 founding principles"}
       description={
         fr
-          ? "ACF® repose sur quatre principes fondateurs, indépendants du protocole technique utilisé en sous-couche. Ils s’appliquent à tout système agentique en production, quel que soit le client (Claude, GPT, Gemini, modèle propriétaire) ou le protocole (MCP, ACP, Operator, etc.)."
-          : "ACF® rests on four founding principles, independent of the technical protocol used underneath. They apply to any agentic system in production, regardless of the client (Claude, GPT, Gemini, proprietary model) or the protocol (MCP, ACP, Operator, etc.)."
+          ? "ACF repose sur quatre principes fondateurs, indépendants du protocole technique utilisé en sous-couche. Ils s’appliquent à tout système agentique en production, quel que soit le client (Claude, GPT, Gemini, modèle propriétaire) ou le protocole (MCP, ACP, Operator, etc.)."
+          : "ACF rests on four founding principles, independent of the technical protocol used underneath. They apply to any agentic system in production, regardless of the client (Claude, GPT, Gemini, proprietary model) or the protocol (MCP, ACP, Operator, etc.)."
       }
       badge={fr ? "Doctrine" : "Doctrine"}
     >
@@ -72,7 +72,7 @@ export default async function PrinciplesPage({
       {PRINCIPLES.map((p) => (
         <section key={p.code}>
           <h2 id={p.code.toLowerCase()}>
-            {p.code} · {fr ? p.titleFr : p.titleEn}
+            {p.code}{fr ? " : " : ": "}{fr ? p.titleFr : p.titleEn}
           </h2>
           <p>{fr ? p.bodyFr : p.bodyEn}</p>
         </section>
@@ -81,8 +81,8 @@ export default async function PrinciplesPage({
       <h2 id="why-axiomatic">{fr ? "Pourquoi des axiomes ?" : "Why axiomatic?"}</h2>
       <p>
         {fr
-          ? "Les principes ACF® sont posés comme axiomes, non démontrés à partir d’autre chose, pour qu’une organisation puisse les reconnaître ou les rejeter en bloc. Une discussion sur « doit-on tracer les décisions ? » ne mène pas à un déploiement. Une décision sur « adoptons-nous le cadre ACF® ? » permet d’avancer. C’est une posture méthodologique délibérée."
-          : "ACF® principles are posited as axioms, not derived from anything else, so an organisation can recognise or reject them as a whole. A debate on “should we trace decisions?” does not lead to a deployment. A decision on “do we adopt the ACF® framework?” unblocks the next step. This is a deliberate methodological posture."}
+          ? "Les principes ACF sont posés comme axiomes, non démontrés à partir d’autre chose, pour qu’une organisation puisse les reconnaître ou les rejeter en bloc. Une discussion sur « doit-on tracer les décisions ? » ne mène pas à un déploiement. Une décision sur « adoptons-nous le cadre de gouvernance ACF ? » permet d’avancer. C’est une posture méthodologique délibérée."
+          : "ACF principles are posited as axioms, not derived from anything else, so an organisation can recognise or reject them as a whole. A debate on “should we trace decisions?” does not lead to a deployment. A decision on “do we adopt the ACF framework?” unblocks the next step. This is a deliberate methodological posture."}
       </p>
     </DocsPage>
   );

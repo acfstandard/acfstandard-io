@@ -9,45 +9,46 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Les noms historiques des classes, recâblés sur les couleurs de la maquette (mêmes valeurs que :root dans app/globals.css).
+      // Des hex et non des var() : Tailwind 3 ne sait appliquer une opacité (text-navy-50/80) qu'à une couleur littérale.
       colors: {
-        // Aligned with acfstandard.com (--navy / --navy2 / --navy3 from globals.css)
         navy: {
-          DEFAULT: "#050c1a", // body background — deepest navy
-          50: "#9db0c8",      // body text light (--gr2)
-          100: "#9db0c8",
-          200: "#6b7fa0",      // labels, secondary text (--gr)
-          300: "#6b7fa0",
-          700: "#0d1f3c",      // surface cards (--navy3)
-          800: "#071122",      // surface sections (--navy2)
-          900: "#050c1a",      // base (--navy)
+          DEFAULT: "#050c1a", // --nuit
+          50: "#d3deee", // --lu
+          100: "#d3deee",
+          200: "#a9b8d0", // --gris-nuit
+          300: "#a9b8d0",
+          700: "#0d1f3c", // --navy
+          800: "#071122", // --fond
+          900: "#050c1a",
         },
         gold: {
-          DEFAULT: "#c9a84c",
-          light: "#e8c96a",   // hover state (--gold2)
+          DEFAULT: "#c9a84c", // --or
+          light: "#e8c96a", // --or-vif
           400: "#e8c96a",
-          dim: "rgba(201,168,76,0.14)",
+          dim: "rgba(201,168,76,0.12)",
           glow: "rgba(201,168,76,0.35)",
         },
-        // Border tokens
         bd: {
-          DEFAULT: "rgba(201,168,76,0.2)",  // gold-tinted (--bd)
-          neutral: "rgba(255,255,255,0.07)", // (--bd2)
+          DEFAULT: "rgba(255,255,255,0.16)", // --trait
+          neutral: "rgba(255,255,255,0.10)", // --trait-doux
         },
         gr: {
-          DEFAULT: "#6b7fa0",  // primary gray (--gr)
-          2: "#9db0c8",         // lighter gray (--gr2)
+          DEFAULT: "#a9b8d0", // --gris-nuit
+          2: "#bac7db", // --gris
         },
+        // Signaux de la maquette : vert, orange, rouge (et leurs teintes lisibles en texte sur la nuit)
+        vert: { DEFAULT: "#4be0a0", clair: "#7debbd" },
+        orange: { DEFAULT: "#ff9a3c" },
+        rouge: { DEFAULT: "#ff6b64", clair: "#ff8a84" },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-      },
-      backdropBlur: {
-        nav: "24px",
+        sans: ["var(--sans)"],
+        display: ["var(--sans)"],
+        mono: ["var(--mono)"],
       },
       maxWidth: {
-        page: "1320px",
+        page: "1440px",
       },
     },
   },

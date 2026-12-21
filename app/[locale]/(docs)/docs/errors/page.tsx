@@ -44,8 +44,8 @@ export default async function ErrorsPage({
     >
       <Callout variant="info" locale={fr ? "fr" : "en"}>
         {fr
-          ? "Toutes les erreurs arrivent avec le code JSON-RPC -32603. Il n’y a pas de code d’erreur propre à ACF® : c’est le texte du message qui distingue les cas et il est fait pour être lu par un agent comme par un humain."
-          : "All errors arrive with JSON-RPC code -32603. There is no ACF®-specific error code: the message text tells the cases apart, and it is written to be read by an agent as well as by a human."}
+          ? "Toutes les erreurs arrivent avec le code JSON-RPC -32603. Il n’y a pas de code d’erreur propre à ACF : c’est le texte du message qui distingue les cas et il est fait pour être lu par un agent comme par un humain."
+          : "All errors arrive with JSON-RPC code -32603. There is no ACF-specific error code: the message text tells the cases apart, and it is written to be read by an agent as well as by a human."}
       </Callout>
 
       <h2 id="validation">{fr ? "Paramètres invalides" : "Invalid parameters"}</h2>

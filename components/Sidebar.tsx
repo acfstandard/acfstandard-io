@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import { docsNav } from "@/lib/docs-nav";
@@ -7,40 +8,38 @@ import { docsNav } from "@/lib/docs-nav";
 export function Sidebar() {
   const locale = useLocale() as "en" | "fr";
   const pathname = usePathname();
+  const zone = useRef<HTMLElement>(null);
+
+  // la page ouverte reste visible dans le menu, même tout en bas de la liste
+  useEffect(() => {
+    zone.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+  }, [pathname]);
 
   return (
-    <aside className="sticky top-[72px] hidden h-[calc(100vh-72px)] w-64 shrink-0 overflow-y-auto border-r border-bd px-5 py-10 md:block">
-      <nav className="space-y-8">
+    <aside
+      ref={zone}
+      data-menu
+      className="sticky top-[72px] hidden h-[calc(100vh-72px)] w-[264px] shrink-0 overflow-y-auto overscroll-contain py-10 pr-6 [scrollbar-width:thin] lg:block"
+    >
+      <nav aria-label={locale === "fr" ? "Sommaire de la documentation" : "Documentation contents"} className="space-y-8">
         {docsNav.map((group) => (
           <div key={group.title.en}>
-            <h4 className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
-              {group.title[locale]}
-            </h4>
-            <ul className="space-y-px">
+            <p className="mb-2.5 text-[15px] font-semibold text-gold-light">{group.title[locale]}</p>
+            <ul className="border-l border-white/15">
               {group.items.map((item) => {
-                const active = pathname === item.href;
+                const ici = pathname === item.href;
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`group flex items-center justify-between rounded-md px-2.5 py-1.5 text-[13.5px] transition ${
-                        active
-                          ? "bg-gold/10 text-gold"
-                          : "text-gr-2 hover:bg-white/[0.03] hover:text-white"
-                      }`}
+                      aria-current={ici ? "page" : undefined}
+                      className={`-ml-px block border-l-2 py-[7px] pl-4 text-[15px] leading-snug transition-colors ${
+                        ici
+                          ? "border-gold text-white"
+                          : "border-transparent text-gr-2 hover:border-white/40 hover:text-white"
+                      } ${item.title.en.startsWith("acf.") ? "font-mono text-[14px] [overflow-wrap:anywhere]" : ""}`}
                     >
-                      <span className="truncate">{item.title[locale]}</span>
-                      {item.badge && (
-                        <span
-                          className={`ml-2 shrink-0 rounded border px-1.5 py-px font-mono text-[9px] font-bold uppercase tracking-wider ${
-                            active
-                              ? "border-gold/40 text-gold/80"
-                              : "border-bd-neutral text-gr group-hover:border-bd group-hover:text-gold/80"
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
+                      {item.title[locale]}
                     </Link>
                   </li>
                 );

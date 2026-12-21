@@ -23,7 +23,7 @@ export const STANDARDS: { id: Standard; labelEn: string; labelFr: string; full: 
   { id: "cobit", labelEn: "COBIT 2019", labelFr: "COBIT 2019", full: "ISACA COBIT 2019 framework" },
 ];
 
-// Rows follow the ACF® white paper matrix; titles and summaries are the toolkit
+// Rows follow the ACF white paper matrix; titles and summaries are the toolkit
 // card titles and subtitles (lib/fiches.ts).
 export const MAPPING: MappingRow[] = [
   {
@@ -161,7 +161,7 @@ export const MAPPING: MappingRow[] = [
       code: "ACF-14",
       titleEn: "Responsibility by Design",
       titleFr: "Responsabilité par Design",
-      summaryEn: "Responsibility by Design · embedding accountability from inception",
+      summaryEn: "Responsibility by Design: embedding accountability from inception",
       summaryFr: "Responsibility by Design : concevoir la responsabilité dès l'origine",
     },
     mapping: { "ai-act": "Art. 5 + 13 + 16(b)", "iso-42001": "5.2", "nist-rmf": "GOVERN-1 + MANAGE-1", gdpr: "Art. 5(2) + 24 + 25", cobit: "EDM-01" },
@@ -171,8 +171,8 @@ export const MAPPING: MappingRow[] = [
       code: "ACF-18",
       titleEn: "Guided Case Study",
       titleFr: "Cas Pratique Guidé",
-      summaryEn: "Apply the ACF® framework to a real-world scenario, step by step",
-      summaryFr: "Appliquer le framework ACF® à un scénario réel, étape par étape",
+      summaryEn: "Apply the ACF framework to a real-world scenario, step by step",
+      summaryFr: "Appliquer le framework ACF à un scénario réel, étape par étape",
     },
     mapping: { "ai-act": "Art. 6 + 13", "iso-42001": "7.2 + 7.3", "nist-rmf": "MAP-2", gdpr: "Art. 22", cobit: "BAI-05" },
   },

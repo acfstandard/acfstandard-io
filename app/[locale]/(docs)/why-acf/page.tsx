@@ -16,7 +16,7 @@ const WITH_BULLETS: { fr: string; en: string }[] = [
   { fr: "La promesse de remboursement dépasse le seuil du mandat (ACF-13) : l'agent est suspendu par le kill switch (ACF-07) et l'incident est consigné avant tout redéploiement.", en: "The refund commitment exceeds the mandate threshold (ACF-13): the agent is suspended by the kill switch (ACF-07) and the incident is recorded before any redeploy." },
   { fr: "La signature du contrat fournisseur est une décision en co-décision, pas en autonomie : l'agent prépare, un humain nommé signe, et la décision est inscrite au registre (ACF-09).", en: "Signing the supplier contract is a co-decision, not an autonomous one: the agent prepares, a named human signs, and the decision is entered in the register (ACF-09)." },
   { fr: "L'auditeur reçoit en 30 secondes un PDF signé, mappé sur AI Act, ISO 42001, NIST AI RMF, RGPD et COBIT.", en: "The auditor receives a signed PDF in 30 seconds, mapped to EU AI Act, ISO 42001, NIST AI RMF, GDPR, and COBIT." },
-  { fr: "Votre dépendance est mesurée avant d'automatiser (ACF Sovereignty Score™, fiche ACF-01), et chaque décision agentique reste vérifiable indépendamment des années plus tard.", en: "Your dependence is measured before automating (ACF Sovereignty Score™, card ACF-01), and every agentic decision remains independently verifiable years later." },
+  { fr: "Votre dépendance est mesurée avant d'automatiser (ACF Sovereignty Score, fiche ACF-01), et chaque décision agentique reste vérifiable indépendamment des années plus tard.", en: "Your dependence is measured before automating (ACF Sovereignty Score, card ACF-01), and every agentic decision remains independently verifiable years later." },
 ];
 
 const THREE_ANSWERS = [
@@ -27,14 +27,14 @@ const THREE_ANSWERS = [
 
 const TRUST_PROPERTIES = [
   { titleFr: "Identité signée", titleEn: "Signed identity", bodyFr: "Chaque décision agentique est signée Ed25519 et porte le nom du DDAO qui en répond civilement ; aucune autonomie anonyme n'est admise par le standard.", bodyEn: "Every agentic decision is Ed25519-signed and carries the name of the DDAO who bears civil liability; no anonymous autonomy is permitted by the standard." },
-  { titleFr: "Vérification réplicable", titleEn: "Replicable verification", bodyFr: "La signature Ed25519 des décisions et la doctrine ACF® signée, publiée avec sa clé publique, permettent à un tiers, des années plus tard, de rejouer la vérification sans dépendre de vous.", bodyEn: "The Ed25519 signature of decisions and the signed ACF® doctrine, published with its public key, let a third party, years later, replay the verification without depending on you." },
+  { titleFr: "Vérification réplicable", titleEn: "Replicable verification", bodyFr: "La signature Ed25519 des décisions et la doctrine ACF signée, publiée avec sa clé publique, permettent à un tiers, des années plus tard, de rejouer la vérification sans dépendre de vous.", bodyEn: "The Ed25519 signature of decisions and the signed ACF doctrine, published with its public key, let a third party, years later, replay the verification without depending on you." },
   { titleFr: "Trace rattachée au droit", titleEn: "Trace tied to the law", bodyFr: "La correspondance des fiches avec l'AI Act, l'ISO 42001, le NIST AI RMF, le RGPD et COBIT rattache chaque trace aux obligations qu'elle documente, là où un log technique reste muet.", bodyEn: "The mapping of the cards to the EU AI Act, ISO 42001, NIST AI RMF, GDPR and COBIT ties each trace to the obligations it documents, where a technical log says nothing." },
 ];
 
 const BAND_STYLES = {
-  red:    { border: "border-red-400/40",     bg: "bg-red-400/[0.05]",     label: "text-red-300",     levelFont: "text-red-300"     },
-  yellow: { border: "border-yellow-400/40",  bg: "bg-yellow-400/[0.05]",  label: "text-yellow-300",  levelFont: "text-yellow-300"  },
-  green:  { border: "border-emerald-400/40", bg: "bg-emerald-400/[0.05]", label: "text-emerald-300", levelFont: "text-emerald-300" },
+  red:    { border: "border-rouge/40",     bg: "bg-rouge/[0.05]",     label: "text-rouge-clair",     levelFont: "text-rouge-clair"     },
+  yellow: { border: "border-orange/40",  bg: "bg-orange/[0.05]",  label: "text-orange",  levelFont: "text-orange"  },
+  green:  { border: "border-vert/40", bg: "bg-vert/[0.05]", label: "text-vert-clair", levelFont: "text-vert-clair" },
 };
 
 export default async function WhyAcfPage({
@@ -93,8 +93,8 @@ export default async function WhyAcfPage({
       </h2>
       <div className="not-prose my-8 grid gap-6 md:grid-cols-2">
         {/* Without ACF */}
-        <div className="rounded-xl border border-red-400/40 bg-red-400/[0.05] p-6">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-red-300">
+        <div className="rounded-xl border border-rouge/40 bg-rouge/[0.05] p-6">
+          <p className="text-[14px] text-rouge-clair">
             {fr ? "Sans ACF" : "Without ACF"}
           </p>
           <h3 className="mt-2 font-display text-[20px] font-bold text-white">
@@ -103,7 +103,7 @@ export default async function WhyAcfPage({
           <ul className="mt-5 space-y-3.5">
             {WITHOUT_BULLETS.map((b, i) => (
               <li key={i} className="flex gap-3 text-[14px] leading-relaxed text-gr-2">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-red-400" />
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-rouge" />
                 <span>{fr ? b.fr : b.en}</span>
               </li>
             ))}
@@ -112,7 +112,7 @@ export default async function WhyAcfPage({
 
         {/* With ACF */}
         <div className="rounded-xl border border-gold/40 bg-gold/[0.05] p-6">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
+          <p className="text-[14px] text-gold">
             {fr ? "Avec ACF" : "With ACF"}
           </p>
           <h3 className="mt-2 font-display text-[20px] font-bold text-white">
@@ -142,14 +142,14 @@ export default async function WhyAcfPage({
           const s = BAND_STYLES[a.band];
           return (
             <div key={i} className={`rounded-xl border ${s.border} ${s.bg} p-6`}>
-              <p className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${s.label}`}>
+              <p className={`text-[14px] ${s.label}`}>
                 {fr ? a.levelFr : a.levelEn}
               </p>
               <p className="mt-3 font-display text-[16px] italic text-white">
                 {fr ? a.answerFr : a.answerEn}
               </p>
               <div className="mt-4 border-t border-white/[0.06] pt-4">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-gr">
+                <p className="text-[14px] text-gr">
                   {fr ? "Conséquence" : "Consequence"}
                 </p>
                 <p className={`mt-1 text-[14px] leading-relaxed ${s.levelFont}`}>
@@ -171,8 +171,8 @@ export default async function WhyAcfPage({
       </p>
       <div className="not-prose my-8 grid gap-6 lg:grid-cols-2">
         {/* WITHOUT */}
-        <div className="rounded-xl border border-red-400/40 bg-red-400/[0.04] p-6">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-red-300">
+        <div className="rounded-xl border border-rouge/40 bg-rouge/[0.04] p-6">
+          <p className="text-[14px] text-rouge-clair">
             {fr ? "Sans ACF" : "Without ACF"}
           </p>
           <div className="mt-5 space-y-2">
@@ -195,7 +195,7 @@ export default async function WhyAcfPage({
         </div>
         {/* WITH */}
         <div className="rounded-xl border border-gold/40 bg-gold/[0.04] p-6">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
+          <p className="text-[14px] text-gold">
             {fr ? "Avec ACF" : "With ACF"}
           </p>
           <div className="mt-5 space-y-2">
@@ -236,7 +236,7 @@ export default async function WhyAcfPage({
       <div className="not-prose my-8 grid gap-4 md:grid-cols-3">
         {TRUST_PROPERTIES.map((p, i) => (
           <div key={i} className="rounded-xl border border-bd-neutral bg-navy-700 p-6">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
+            <p className="text-[14px] text-gold">
               {String(i + 1).padStart(2, "0")}
             </p>
             <h3 className="mt-3 font-display text-[16px] font-bold text-white">
@@ -264,8 +264,8 @@ export default async function WhyAcfPage({
       </div>
       <p>
         {fr
-          ? "ACF® est l'infrastructure qui répond oui à cette deuxième question, par construction et non par chance, du jour de la décision au jour où un tiers la conteste."
-          : "ACF® is the infrastructure that answers yes to that second question, by construction and not by luck, from the day the decision is made to the day a third party challenges it."}
+          ? "ACF est l'infrastructure qui répond oui à cette deuxième question, par construction et non par chance, du jour de la décision au jour où un tiers la conteste."
+          : "ACF is the infrastructure that answers yes to that second question, by construction and not by luck, from the day the decision is made to the day a third party challenges it."}
       </p>
 
       <div className="not-prose my-10 flex flex-wrap gap-4">
@@ -273,7 +273,7 @@ export default async function WhyAcfPage({
           href="/sovereignty-score/calculate"
           className="inline-flex items-center gap-2 rounded-lg bg-gold px-7 py-3.5 font-display text-[14px] font-bold text-navy-900 transition hover:bg-gold-light hover:shadow-[0_8px_30px_var(--gold-glow)]"
         >
-          {fr ? "Calculer notre ACF Sovereignty Score™" : "Calculate our ACF Sovereignty Score™"}
+          {fr ? "Calculer notre ACF Sovereignty Score" : "Calculate our ACF Sovereignty Score"}
         </Link>
         <Link
           href="/docs/introduction"

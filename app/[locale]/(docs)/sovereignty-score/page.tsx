@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
+import { CodeBlock } from "@/components/CodeBlock";
 import { DIMENSIONS, SCORING_GUIDE } from "@/lib/sovereignty-score";
 
 export default async function SovereigntyScorePage({
@@ -15,7 +16,7 @@ export default async function SovereigntyScorePage({
 
   return (
     <DocsPage
-      title="ACF Sovereignty Score™"
+      title="ACF Sovereignty Score"
       description={
         fr
           ? "L’indice 0-100 de la fiche ACF-01. Il mesure la dépendance d’une organisation sur 4 dimensions notées chacune de 0 à 25 : technologique, acquisition, décisionnelle et financière. Plus il est élevé, plus l’organisation est exposée."
@@ -27,14 +28,14 @@ export default async function SovereigntyScorePage({
         {fr ? (
           <>
             On ne gouverne bien que ce que l'on a d'abord mesuré. Le{" "}
-            <strong>ACF Sovereignty Score™</strong> ouvre le toolkit ACF® : avant d’agentifier
+            <strong>ACF Sovereignty Score</strong> ouvre le toolkit ACF : avant d’agentifier
             quoi que ce soit, il dit jusqu’où l’organisation a déjà cédé du terrain, de sorte
             que la gouvernance précède l’automatisation.
           </>
         ) : (
           <>
             You can only govern well what you have first measured. The{" "}
-            <strong>ACF Sovereignty Score™</strong> opens the ACF® toolkit: before agentifying
+            <strong>ACF Sovereignty Score</strong> opens the ACF toolkit: before agentifying
             anything, it shows how much ground the organisation has already ceded, so that
             governance comes before automation.
           </>
@@ -54,15 +55,12 @@ export default async function SovereigntyScorePage({
           ? "Chaque dimension est notée de 0 (pleinement autonome) à 25 (totalement dépendant). L’indice est leur somme :"
           : "Each dimension is scored from 0 (fully autonomous) to 25 (fully dependent). The index is their sum:"}
       </p>
-      <pre className="my-6 overflow-x-auto rounded-xl border border-bd-neutral bg-black/40 p-6 font-mono text-[14px] leading-relaxed text-gr-2">
-        <code>{fr
-          ? `Indice de dépendance = technologique + acquisition + décisionnelle + financière
-
-chaque dimension de 0 à 25, indice de 0 à 100`
-          : `Dependence index = technological + acquisition + decisional + financial
-
-each dimension 0 to 25, index 0 to 100`}</code>
-      </pre>
+      <CodeBlock
+        language="text"
+        code={fr
+          ? "Indice de dépendance = technologique + acquisition + décisionnelle + financière\n\nchaque dimension de 0 à 25, indice de 0 à 100"
+          : "Dependence index = technological + acquisition + decisional + financial\n\neach dimension 0 to 25, index 0 to 100"}
+      />
 
       <h2 id="dimensions">{fr ? "Les 4 dimensions de dépendance" : "The 4 dimensions of dependence"}</h2>
       <div className="not-prose my-6 space-y-3">
@@ -70,7 +68,7 @@ each dimension 0 to 25, index 0 to 100`}</code>
           <div key={d.id} className="rounded-xl border border-bd-neutral bg-navy-700 p-5">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="font-display text-[16px] font-bold text-white">{fr ? d.labelFr : d.labelEn}</h3>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-gold">/ 25</span>
+              <span className="text-[14px] text-gold">/ 25</span>
             </div>
             <p className="mt-2 text-[14px] leading-relaxed text-gr-2">{fr ? d.definitionFr : d.definitionEn}</p>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-gr-2">
@@ -89,7 +87,7 @@ each dimension 0 to 25, index 0 to 100`}</code>
       <ul>
         {SCORING_GUIDE.map((g) => (
           <li key={g.range}>
-            <strong>{g.range}</strong> · {fr ? g.fr : g.en}
+            <strong>{g.range}</strong>{fr ? " : " : ": "}{fr ? g.fr : g.en}
           </li>
         ))}
       </ul>
@@ -99,13 +97,13 @@ each dimension 0 to 25, index 0 to 100`}</code>
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-bd-neutral bg-white/[0.03]">
-              <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-gold">
+              <th className="px-4 py-3 text-left text-[14px] text-gold">
                 {fr ? "Indice" : "Index"}
               </th>
-              <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-gold">
+              <th className="px-4 py-3 text-left text-[14px] text-gold">
                 {fr ? "Zone" : "Zone"}
               </th>
-              <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-gold">
+              <th className="px-4 py-3 text-left text-[14px] text-gold">
                 {fr ? "Conduite à tenir" : "What to do"}
               </th>
             </tr>
@@ -151,8 +149,8 @@ each dimension 0 to 25, index 0 to 100`}</code>
       </p>
       <p>
         {fr
-          ? "Le score ne se confond pas avec l’ACF Score® d’acf-score.com, qui est un diagnostic de gouvernance agentique (maturité agentique, gouvernance et souveraineté, politique de décision, système d’agents, exécution et supervision, dépendances externes)."
-          : "The score is distinct from the ACF Score® of acf-score.com, which is an agentic governance diagnostic (agentic maturity, governance and sovereignty, decision policy, agent system, execution and supervision, external dependencies)."}
+          ? "Le score ne se confond pas avec l’ACF Score d’acf-score.com, qui est un diagnostic de gouvernance agentique (maturité agentique, gouvernance et souveraineté, politique de décision, système d’agents, exécution et supervision, dépendances externes)."
+          : "The score is distinct from the ACF Score of acf-score.com, which is an agentic governance diagnostic (agentic maturity, governance and sovereignty, decision policy, agent system, execution and supervision, external dependencies)."}
       </p>
     </DocsPage>
   );

@@ -16,8 +16,8 @@ export default async function IntroductionPage({
       title={fr ? "Introduction" : "Introduction"}
       description={
         fr
-          ? "ACF® (Agentic Commerce Framework®) est le standard ouvert de gouvernance des systèmes agentiques en production. acf-mcp est l’implémentation officielle de référence, exposée comme serveur Model Context Protocol."
-          : "ACF® (Agentic Commerce Framework®) is the open standard for governing agentic systems in production. acf-mcp is the official reference implementation, exposed as a Model Context Protocol server."
+          ? "ACF (Agentic Commerce Framework) est le standard ouvert de gouvernance des systèmes agentiques en production. acf-mcp est l’implémentation officielle de référence, exposée comme serveur Model Context Protocol."
+          : "ACF (Agentic Commerce Framework) is the open standard for governing agentic systems in production. acf-mcp is the official reference implementation, exposed as a Model Context Protocol server."
       }
       badge={fr ? "Démarrer" : "Get started"}
     >
@@ -26,7 +26,7 @@ export default async function IntroductionPage({
         {fr ? (
           <>
             <code>acf-mcp</code> est un serveur <strong>Model Context Protocol</strong> qui
-            expose la doctrine ACF® (4 principes fondateurs, 4 niveaux d’autonomie
+            expose la doctrine ACF (4 principes fondateurs, 4 niveaux d’autonomie
             déléguée, le rôle DDAO et les 45 fiches du toolkit) comme ressources et
             outils natifs consommables par n’importe quel client MCP (Claude Desktop,
             Cursor, Windsurf, Continue, Zed, ou un client custom).
@@ -34,7 +34,7 @@ export default async function IntroductionPage({
         ) : (
           <>
             <code>acf-mcp</code> is a <strong>Model Context Protocol</strong> server that
-            exposes the ACF® doctrine (4 founding principles, 4 delegated autonomy levels,
+            exposes the ACF doctrine (4 founding principles, 4 delegated autonomy levels,
             the DDAO role and the 45 toolkit cards) as resources and tools that
             any MCP client (Claude Desktop, Cursor, Windsurf, Continue, Zed, or a custom
             client) can consume natively.

@@ -148,7 +148,7 @@ const RESPONSE_SAMPLE = `{
   "doctrine_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "regulatory_snapshot": "EU AI Act (Reg. 2024/1689, incl. Digital Omnibus deferral) + GDPR (Reg. 2016/679) + DORA (Reg. 2022/2554) + NIS2 (Dir. 2022/2555) + ISO 42001:2023: as of 2026-06-07",
   "generated_at": "2026-11-01T12:06:31.043Z",
-  "disclaimer": "Preliminary qualification produced by the ACF® deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
+  "disclaimer": "Preliminary qualification produced by the ACF deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
 }`;
 
 export default async function AssessAutonomyToolPage({
@@ -192,8 +192,8 @@ export default async function AssessAutonomyToolPage({
       <h2 id="when-to-use">{fr ? "Quand l’utiliser" : "When to use"}</h2>
       <p>
         {fr
-          ? "Utilisez cet outil quand la seule question qui bloque est : « quel niveau d’autonomie ACF® donner à cet agent ? ». Vous savez déjà ce qu’il fait, vous savez ce qui se passe en cas d’erreur, vous voulez un verdict structuré sur le niveau d’autonomie déléguée (suggestif, co-décision, autonome supervisé, autonome) avec critères go/no-go associés. C’est la version chirurgicale de classify-agent quand seul l’axe autonomie est en débat."
-          : "Use this tool when the only blocking question is: “what ACF® autonomy level should this agent have?”. You already know what it does, you know what happens on error, you want a structured verdict on the delegated autonomy level (advisory, co-decision, supervised autonomous, autonomous) with the associated go/no-go criteria. It is the surgical version of classify-agent when only the autonomy axis is in debate."}
+          ? "Utilisez cet outil quand la seule question qui bloque est : « quel niveau d’autonomie ACF donner à cet agent ? ». Vous savez déjà ce qu’il fait, vous savez ce qui se passe en cas d’erreur, vous voulez un verdict structuré sur le niveau d’autonomie déléguée (suggestif, co-décision, autonome supervisé, autonome) avec critères go/no-go associés. C’est la version chirurgicale de classify-agent quand seul l’axe autonomie est en débat."
+          : "Use this tool when the only blocking question is: “what ACF autonomy level should this agent have?”. You already know what it does, you know what happens on error, you want a structured verdict on the delegated autonomy level (advisory, co-decision, supervised autonomous, autonomous) with the associated go/no-go criteria. It is the surgical version of classify-agent when only the autonomy axis is in debate."}
       </p>
       <p>
         {fr
@@ -263,8 +263,8 @@ export default async function AssessAutonomyToolPage({
           type='{ level: "suggestive"|"co_decision"|"supervised_autonomous"|"autonomous", rationale: string }'
         >
           {fr
-            ? "Niveau ACF® recommandé par l’arbre de décision et sa justification."
-            : "ACF® level recommended by the decision tree and its rationale."}
+            ? "Niveau ACF recommandé par l’arbre de décision et sa justification."
+            : "ACF level recommended by the decision tree and its rationale."}
         </Param>
         <Param
           name="go_no_go_criteria"
@@ -292,8 +292,8 @@ export default async function AssessAutonomyToolPage({
         </Param>
         <Param name="referenced_fiches" type="string[]">
           {fr
-            ? "Fiches ACF® à mobiliser pour le niveau recommandé (ex. ACF-07, ACF-P6, ACF-13, ACF-09)."
-            : "ACF® cards to mobilise for the recommended level (e.g. ACF-07, ACF-P6, ACF-13, ACF-09)."}
+            ? "Fiches ACF à mobiliser pour le niveau recommandé (ex. ACF-07, ACF-P6, ACF-13, ACF-09)."
+            : "ACF cards to mobilise for the recommended level (e.g. ACF-07, ACF-P6, ACF-13, ACF-09)."}
         </Param>
         <Param name="confidence" type='"low" | "medium" | "high"'>
           {fr

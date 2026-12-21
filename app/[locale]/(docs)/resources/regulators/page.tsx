@@ -213,27 +213,27 @@ export default async function RegulatorsResourcesPage({
       title={fr ? "Ressources : Guides régulateurs" : "Resources : Regulator guides"}
       description={
         fr
-          ? "Cinq guides opérationnels : AI Act, RGPD, DORA, NIS2, ISO 42001, qui traduisent le texte régulateur en obligations agentiques cartographiées sur les principes et fiches ACF®. Vingt-deux articles individuellement adressables via l’outil acf.regulation.article."
-          : "Five operational guides: AI Act, GDPR, DORA, NIS2, ISO 42001, that translate regulator text into agentic obligations mapped onto ACF® principles and cards. Twenty-two individually addressable articles through the acf.regulation.article tool."
+          ? "Cinq guides opérationnels : AI Act, RGPD, DORA, NIS2, ISO 42001, qui traduisent le texte régulateur en obligations agentiques cartographiées sur les principes et fiches ACF. Vingt-deux articles individuellement adressables via l’outil acf.regulation.article."
+          : "Five operational guides: AI Act, GDPR, DORA, NIS2, ISO 42001, that translate regulator text into agentic obligations mapped onto ACF principles and cards. Twenty-two individually addressable articles through the acf.regulation.article tool."
       }
       badge={fr ? "Ressources" : "Resources"}
     >
       <Callout variant="warning" locale={fr ? "fr" : "en"}>
         {fr ? (
           <>
-            Les guides ACF® <strong>ne sont pas un conseil juridique</strong>. Le
+            Les guides ACF <strong>ne sont pas un conseil juridique</strong>. Le
             champ <code>text</code> de chaque article est un résumé fidèle, pas
             une reproduction littérale. Le champ <code>mapping</code> /{" "}
-            <code>operational_note</code> est de la doctrine ACF®, pas une lecture
+            <code>operational_note</code> est de la doctrine ACF, pas une lecture
             officielle d’un régulateur. Toute qualification produite par les
             outils REASON est marquée <code>requires_human_review: true</code>.
           </>
         ) : (
           <>
-            ACF® guides are <strong>not legal advice</strong>. Each article’s{" "}
+            ACF guides are <strong>not legal advice</strong>. Each article’s{" "}
             <code>text</code> field is a faithful summary, not the verbatim legal
             text. The <code>mapping</code> / <code>operational_note</code> fields
-            are ACF® doctrine, not an official regulator reading. Any
+            are ACF doctrine, not an official regulator reading. Any
             qualification produced by REASON tools ships marked{" "}
             <code>requires_human_review: true</code>.
           </>
@@ -245,8 +245,8 @@ export default async function RegulatorsResourcesPage({
       </h2>
       <p>
         {fr
-          ? "Cinq ressources guide au niveau régulateur (URIs acf://guide/{slug}) servies en Markdown bilingue. À l’intérieur de chaque guide, vingt-deux articles individuels sont indexés et accessibles par l’outil READ acf.regulation.article. Chaque article expose son texte résumé, sa source officielle, sa date d’applicabilité, et un mapping vers les principes et fiches ACF®."
-          : "Five regulator-level guide resources (URIs acf://guide/{slug}) served as bilingual Markdown. Inside each guide, twenty-two individual articles are indexed and accessed through the acf.regulation.article READ tool. Each article exposes its summary text, its official source, its applicable date, and a mapping onto ACF® principles and cards."}
+          ? "Cinq ressources guide au niveau régulateur (URIs acf://guide/{slug}) servies en Markdown bilingue. À l’intérieur de chaque guide, vingt-deux articles individuels sont indexés et accessibles par l’outil READ acf.regulation.article. Chaque article expose son texte résumé, sa source officielle, sa date d’applicabilité, et un mapping vers les principes et fiches ACF."
+          : "Five regulator-level guide resources (URIs acf://guide/{slug}) served as bilingual Markdown. Inside each guide, twenty-two individual articles are indexed and accessed through the acf.regulation.article READ tool. Each article exposes its summary text, its official source, its applicable date, and a mapping onto ACF principles and cards."}
       </p>
       <p>
         {fr ? (
@@ -277,10 +277,7 @@ export default async function RegulatorsResourcesPage({
       </p>
 
       <h2 id="list">
-        {fr ? "Liste exhaustive" : "Exhaustive list"}{" "}
-        <span className="ml-2 font-mono text-base text-gold/70">
-          {fr ? "5 guides · 22 articles" : "5 guides · 22 articles"}
-        </span>
+        {fr ? "Liste exhaustive" : "Exhaustive list"}
       </h2>
 
       {GUIDES.map((g) => (
@@ -291,36 +288,34 @@ export default async function RegulatorsResourcesPage({
               <code className="font-mono text-[13px] font-semibold text-gold">
                 acf://guide/{g.slug}
               </code>
-              <span className="rounded border border-emerald-400/30 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-300/80">
+              <span className="rounded border border-vert/30 px-1.5 py-0.5 text-[14px] text-vert-clair">
                 Markdown
               </span>
-              <span className="rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-navy-50/65">
+              <span className="rounded border border-white/15 px-1.5 py-0.5 text-[14px] text-navy-50/65">
                 FR + EN
               </span>
             </div>
             <p className="mt-3 text-[14px] leading-relaxed text-navy-50/75">
               <strong className="text-navy-50/90">
-                {fr ? "Périmètre : " : "Scope : "}
+                {fr ? "Périmètre : " : "Scope: "}
               </strong>
               {fr ? g.scopeFr : g.scopeEn}
             </p>
             <p className="mt-1 text-[14px] leading-relaxed text-navy-50/75">
               <strong className="text-navy-50/90">
-                {fr ? "Applicabilité : " : "Applicability : "}
+                {fr ? "Applicabilité : " : "Applicability: "}
               </strong>
               {fr ? g.applicableFr : g.applicableEn}
             </p>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
-              {fr ? "Articles indexés" : "Indexed articles"} ·{" "}
-              {g.articles.length}
+            <p className="mt-3 text-[14px] text-navy-50/50">
+              {fr ? "Articles indexés" : "Indexed articles"}
             </p>
             <ul className="mt-2 space-y-1 text-[14px] text-navy-50/75">
               {g.articles.map((a) => (
-                <li key={a.id} className="flex flex-wrap gap-2">
+                <li key={a.id} className="flex flex-wrap gap-x-3">
                   <code className="font-mono text-[12px] text-gold/85">
                     {g.slug}/{a.id}
                   </code>
-                  <span>—</span>
                   <span>{fr ? a.titleFr : a.titleEn}</span>
                 </li>
               ))}
@@ -334,8 +329,8 @@ export default async function RegulatorsResourcesPage({
       </h2>
       <p>
         {fr
-          ? "La ressource guide donne la lecture opérationnelle complète au niveau du régulateur. Pour cibler un article précis avec son mapping, préférer l’outil acf.regulation.article qui renvoie le texte résumé, la source officielle, la date d’applicabilité, et le mapping ACF® dans une seule réponse signée."
-          : "The guide resource gives the full operational reading at the regulator level. To target a precise article with its mapping, prefer the acf.regulation.article tool which returns the summary text, official source, applicable date, and ACF® mapping in a single signed response."}
+          ? "La ressource guide donne la lecture opérationnelle complète au niveau du régulateur. Pour cibler un article précis avec son mapping, préférer l’outil acf.regulation.article qui renvoie le texte résumé, la source officielle, la date d’applicabilité, et le mapping ACF dans une seule réponse signée."
+          : "The guide resource gives the full operational reading at the regulator level. To target a precise article with its mapping, prefer the acf.regulation.article tool which returns the summary text, official source, applicable date, and ACF mapping in a single signed response."}
       </p>
       <CodeBlock
         language="ts"

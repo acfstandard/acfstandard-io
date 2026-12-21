@@ -282,8 +282,8 @@ export default async function ClaudeDesktopPage({
             {fr ? "Première exécution lente." : "First run is slow."}
           </strong>{" "}
           {fr
-            ? "npx télécharge le paquet la première fois (~3–10 s). Les exécutions suivantes utilisent le cache."
-            : "npx downloads the package on first run (~3–10 s). Subsequent runs hit the cache."}
+            ? "npx télécharge le paquet la première fois (3 à 10 s environ). Les exécutions suivantes utilisent le cache."
+            : "npx downloads the package on first run (about 3 to 10 s). Subsequent runs hit the cache."}
         </li>
       </ul>
     </DocsPage>

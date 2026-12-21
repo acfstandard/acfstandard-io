@@ -1,463 +1,204 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
-import { docsNav } from "@/lib/docs-nav";
 import Fuse from "fuse.js";
+import { docsNav } from "@/lib/docs-nav";
 
-type SearchItem = {
-  href: string;
-  title: string;
-  section: string;
-  badge?: string;
+type Item = { href: string; title: string; section: string };
+
+// Pages hors du menu latéral, trouvables quand même
+const AUTRES = [
+  { href: "/whitepaper", fr: "Livre blanc", en: "Whitepaper" },
+  { href: "/security", fr: "Sécurité", en: "Security" },
+  { href: "/contributing", fr: "Contribuer", en: "Contributing" },
+  { href: "/legal", fr: "Mentions légales", en: "Legal notice" },
+];
+
+const MOTS = {
+  fr: {
+    ouvrir: "Rechercher",
+    titre: "Rechercher dans la documentation",
+    aide: "Un outil, une page ou un sujet",
+    exemple: "Par exemple acf.search, kill switch ou Cursor",
+    vide: (q: string) => `Aucune page ne s’appelle « ${q} ». Essayez un nom d’outil ou un sujet plus court.`,
+    fermer: "Fermer",
+    autres: "Autres pages",
+    touches: "Flèches pour choisir, Entrée pour ouvrir, Échap pour fermer",
+  },
+  en: {
+    ouvrir: "Search",
+    titre: "Search the documentation",
+    aide: "A tool, a page or a topic",
+    exemple: "For example acf.search, kill switch or Cursor",
+    vide: (q: string) => `No page is called “${q}”. Try a tool name or a shorter topic.`,
+    fermer: "Close",
+    autres: "Other pages",
+    touches: "Arrows to choose, Enter to open, Esc to close",
+  },
 };
 
-export function SearchModal() {
-  const router = useRouter();
+export function SearchTrigger() {
   const locale = useLocale() as "en" | "fr";
-  const [open, setOpen] = useState(false);
+  const m = MOTS[locale];
+  const router = useRouter();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [active, setActive] = useState(0);
+  const [mac, setMac] = useState(false);
+  const listId = useId();
 
-  const items: SearchItem[] = useMemo(() => {
-    return docsNav.flatMap((group) =>
-      group.items.map((item) => ({
-        href: item.href,
-        title: item.title[locale],
-        section: group.title[locale],
-        badge: item.badge,
-      })),
-    );
-  }, [locale]);
-
+  const items: Item[] = useMemo(
+    () => [
+      ...docsNav.flatMap((g) => g.items.map((i) => ({ href: i.href, title: i.title[locale], section: g.title[locale] }))),
+      ...AUTRES.map((a) => ({ href: a.href, title: a[locale], section: m.autres })),
+    ],
+    [locale, m.autres],
+  );
   const fuse = useMemo(
-    () =>
-      new Fuse(items, {
-        keys: [
-          { name: "title", weight: 2 },
-          { name: "section", weight: 1 },
-        ],
-        threshold: 0.4,
-        includeScore: true,
-        minMatchCharLength: 1,
-      }),
+    () => new Fuse(items, { keys: [{ name: "title", weight: 2 }, { name: "section", weight: 1 }], threshold: 0.4 }),
     [items],
   );
+  const results = useMemo(
+    () => (query.trim() ? fuse.search(query).slice(0, 14).map((r) => r.item) : items.slice(0, 10)),
+    [query, fuse, items],
+  );
 
-  const results = useMemo(() => {
-    if (!query.trim()) return items.slice(0, 12);
-    return fuse
-      .search(query)
-      .slice(0, 14)
-      .map((r) => r.item);
-  }, [query, fuse, items]);
-
-  const grouped = useMemo(() => {
-    const map = new Map<string, SearchItem[]>();
-    for (const r of results) {
-      const arr = map.get(r.section) ?? [];
-      arr.push(r);
-      map.set(r.section, arr);
-    }
-    return Array.from(map.entries());
-  }, [results]);
-
-  const close = useCallback(() => {
-    setOpen(false);
+  const open = () => {
     setQuery("");
-    setActiveIndex(0);
-  }, []);
-
-  const navigate = useCallback(
-    (href: string) => {
-      close();
-      router.push(href);
-    },
-    [close, router],
-  );
+    setActive(0);
+    dialog.current?.showModal();
+    input.current?.focus();
+  };
+  const go = (href: string) => {
+    dialog.current?.close();
+    router.push(href);
+  };
 
   useEffect(() => {
+    setMac(/mac|iphone|ipad/i.test(navigator.userAgent));
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      const t = e.target as HTMLElement;
+      const typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) {
         e.preventDefault();
-        setOpen(true);
-      } else if (e.key === "Escape" && open) {
-        close();
-      } else if (open && e.key === "ArrowDown") {
-        e.preventDefault();
-        setActiveIndex((i) => Math.min(i + 1, results.length - 1));
-      } else if (open && e.key === "ArrowUp") {
-        e.preventDefault();
-        setActiveIndex((i) => Math.max(i - 1, 0));
-      } else if (open && e.key === "Enter") {
-        e.preventDefault();
-        const item = results[activeIndex];
-        if (item) navigate(item.href);
+        if (!dialog.current?.open) open();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, results, activeIndex, navigate, close]);
+  }, []);
 
+  useEffect(() => setActive(0), [query]);
   useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 10);
+    document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [active, listId]);
+
+  const onInputKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive((i) => Math.min(i + 1, results.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((i) => Math.max(i - 1, 0));
+    } else if (e.key === "Enter" && results[active]) {
+      e.preventDefault();
+      go(results[active].href);
     }
-  }, [open]);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
-
-  if (!open) return null;
-
-  let cursor = -1;
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-[15vh] backdrop-blur-sm"
-      onClick={close}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl overflow-hidden rounded-xl border border-white/15 bg-navy shadow-[0_30px_80px_rgba(0,0,0,0.6)]"
-      >
-        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
-          <svg
-            className="h-4 w-4 text-navy-50/50"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <circle cx="9" cy="9" r="6" />
-            <path d="m17 17-3.5-3.5" />
-          </svg>
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              locale === "fr"
-                ? "Rechercher la doc, les outils, les ressources…"
-                : "Search docs, tools, resources…"
-            }
-            className="flex-1 bg-transparent text-[15px] text-white placeholder:text-navy-50/40 focus:outline-none"
-          />
-          <kbd className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[10px] text-navy-50/60">
-            ESC
-          </kbd>
-        </div>
-        <div className="max-h-[60vh] overflow-y-auto px-3 py-3">
-          {results.length === 0 ? (
-            <div className="py-8 text-center text-sm text-navy-50/50">
-              {locale === "fr" ? "Aucun résultat" : "No results"}
-            </div>
-          ) : (
-            grouped.map(([section, items]) => (
-              <div key={section} className="mb-3 last:mb-0">
-                <p className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-widest text-gold/70">
-                  {section}
-                </p>
-                <ul className="space-y-px">
-                  {items.map((item) => {
-                    cursor++;
-                    const isActive = cursor === activeIndex;
-                    return (
-                      <li key={item.href}>
-                        <button
-                          type="button"
-                          onClick={() => navigate(item.href)}
-                          onMouseEnter={() => setActiveIndex(cursor)}
-                          className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-[14px] transition ${
-                            isActive
-                              ? "bg-gold/10 text-gold"
-                              : "text-navy-50/80 hover:bg-white/[0.04]"
-                          }`}
-                        >
-                          <span className="truncate">{item.title}</span>
-                          <span className="flex shrink-0 items-center gap-2">
-                            {item.badge && (
-                              <span className="rounded border border-white/15 px-1.5 py-px font-mono text-[9px] uppercase tracking-wider text-navy-50/60">
-                                {item.badge}
-                              </span>
-                            )}
-                            {isActive && (
-                              <span className="font-mono text-[10px] text-gold/60">↵</span>
-                            )}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))
-          )}
-        </div>
-        <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.02] px-5 py-2.5 font-mono text-[10px] text-navy-50/50">
-          <div className="flex items-center gap-4">
-            <span>
-              <kbd className="rounded border border-white/15 px-1 py-px">↑↓</kbd>{" "}
-              {locale === "fr" ? "naviguer" : "navigate"}
-            </span>
-            <span>
-              <kbd className="rounded border border-white/15 px-1 py-px">↵</kbd>{" "}
-              {locale === "fr" ? "ouvrir" : "open"}
-            </span>
-            <span>
-              <kbd className="rounded border border-white/15 px-1 py-px">esc</kbd>{" "}
-              {locale === "fr" ? "fermer" : "close"}
-            </span>
-          </div>
-          <span>acfstandard.io</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function SearchTrigger() {
-  const [open, setOpen] = useState(false);
-  const locale = useLocale() as "en" | "fr";
-  const [isMac, setIsMac] = useState(false);
-
-  useEffect(() => {
-    setIsMac(navigator.platform.toLowerCase().includes("mac"));
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen(true);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  };
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
-        className="flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-navy-50/60 transition hover:border-gold/30 hover:text-navy-50"
+        onClick={open}
+        aria-label={m.titre}
+        className="flex min-h-[44px] items-center gap-2.5 rounded-md px-3 text-[15px] text-gr-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)] transition-colors hover:text-white hover:shadow-[inset_0_0_0_1px_#c9a84c] sm:min-w-[190px]"
       >
-        <svg
-          className="h-3.5 w-3.5"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <circle cx="9" cy="9" r="6" />
-          <path d="m17 17-3.5-3.5" />
-        </svg>
-        <span className="hidden sm:inline">
-          {locale === "fr" ? "Rechercher…" : "Search…"}
-        </span>
-        <kbd className="ml-2 hidden rounded border border-white/15 bg-white/5 px-1.5 py-px font-mono text-[10px] text-navy-50/60 sm:inline">
-          {isMac ? "⌘K" : "Ctrl+K"}
+        <Loupe />
+        <span className="hidden sm:inline">{m.ouvrir}</span>
+        <kbd className="ml-auto hidden rounded bg-white/[0.08] px-1.5 py-0.5 text-[12px] text-gr sm:inline">
+          {mac ? "⌘ K" : "Ctrl K"}
         </kbd>
       </button>
-      {open && <SearchModalControlled onClose={() => setOpen(false)} />}
+
+      <dialog
+        ref={dialog}
+        className="cherche"
+        aria-label={m.titre}
+        onClick={(e) => e.target === dialog.current && dialog.current.close()}
+      >
+        <div className="flex items-center gap-3 border-b border-white/15 px-5 focus-within:border-gold">
+          <Loupe />
+          <label htmlFor={`${listId}-q`} className="sr-only">
+            {m.aide}
+          </label>
+          <input
+            ref={input}
+            id={`${listId}-q`}
+            type="text"
+            enterKeyHint="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={onInputKey}
+            placeholder={m.exemple}
+            role="combobox"
+            aria-expanded="true"
+            aria-controls={listId}
+            aria-activedescendant={results[active] ? `${listId}-${active}` : undefined}
+            autoComplete="off"
+            spellCheck={false}
+            maxLength={80}
+            className="min-h-[60px] flex-1 bg-transparent text-[17px] text-white placeholder:text-gr focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={() => dialog.current?.close()}
+            className="min-h-[44px] px-1 text-[15px] font-semibold text-gr-2 hover:text-white"
+          >
+            {m.fermer}
+          </button>
+        </div>
+
+        <div className="max-h-[min(60vh,520px)] overflow-y-auto p-3">
+          {results.length === 0 ? (
+            <p className="px-3 py-8 text-[16px] text-gr-2" role="status">
+              {m.vide(query.trim())}
+            </p>
+          ) : (
+            <ul id={listId} role="listbox" aria-label={m.titre}>
+              {results.map((r, i) => (
+                <li
+                  key={r.href}
+                  id={`${listId}-${i}`}
+                  role="option"
+                  aria-selected={i === active}
+                  onClick={() => go(r.href)}
+                  onMouseMove={() => setActive(i)}
+                  className={`flex cursor-pointer items-baseline justify-between gap-4 rounded-md px-3 py-2.5 ${
+                    i === active ? "bg-white/[0.08]" : ""
+                  }`}
+                >
+                  <span className={`truncate text-[16px] ${i === active ? "text-gold-light" : "text-white"}`}>{r.title}</span>
+                  <span className="shrink-0 text-[14px] text-gr">{r.section}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <p className="hidden border-t border-white/15 px-5 py-3 text-[14px] text-gr sm:block">{m.touches}</p>
+      </dialog>
     </>
   );
 }
 
-function SearchModalControlled({ onClose }: { onClose: () => void }) {
-  const router = useRouter();
-  const locale = useLocale() as "en" | "fr";
-  const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const items: SearchItem[] = useMemo(
-    () =>
-      docsNav.flatMap((group) =>
-        group.items.map((item) => ({
-          href: item.href,
-          title: item.title[locale],
-          section: group.title[locale],
-          badge: item.badge,
-        })),
-      ),
-    [locale],
-  );
-
-  const fuse = useMemo(
-    () =>
-      new Fuse(items, {
-        keys: [
-          { name: "title", weight: 2 },
-          { name: "section", weight: 1 },
-        ],
-        threshold: 0.4,
-        includeScore: true,
-        minMatchCharLength: 1,
-      }),
-    [items],
-  );
-
-  const results = useMemo(() => {
-    if (!query.trim()) return items.slice(0, 12);
-    return fuse
-      .search(query)
-      .slice(0, 14)
-      .map((r) => r.item);
-  }, [query, fuse, items]);
-
-  const grouped = useMemo(() => {
-    const map = new Map<string, SearchItem[]>();
-    for (const r of results) {
-      const arr = map.get(r.section) ?? [];
-      arr.push(r);
-      map.set(r.section, arr);
-    }
-    return Array.from(map.entries());
-  }, [results]);
-
-  useEffect(() => {
-    setTimeout(() => inputRef.current?.focus(), 10);
-  }, []);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        setActiveIndex((i) => Math.min(i + 1, results.length - 1));
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        setActiveIndex((i) => Math.max(i - 1, 0));
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        const item = results[activeIndex];
-        if (item) {
-          onClose();
-          router.push(item.href);
-        }
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, results, activeIndex, router]);
-
-  let cursor = -1;
-
+function Loupe() {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-[15vh] backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl overflow-hidden rounded-xl border border-white/15 bg-navy shadow-[0_30px_80px_rgba(0,0,0,0.6)]"
-      >
-        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
-          <svg
-            className="h-4 w-4 text-navy-50/50"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <circle cx="9" cy="9" r="6" />
-            <path d="m17 17-3.5-3.5" />
-          </svg>
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              locale === "fr"
-                ? "Rechercher la doc, les outils, les ressources…"
-                : "Search docs, tools, resources…"
-            }
-            className="flex-1 bg-transparent text-[15px] text-white placeholder:text-navy-50/40 focus:outline-none"
-          />
-          <kbd className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[10px] text-navy-50/60">
-            ESC
-          </kbd>
-        </div>
-        <div className="max-h-[60vh] overflow-y-auto px-3 py-3">
-          {results.length === 0 ? (
-            <div className="py-8 text-center text-sm text-navy-50/50">
-              {locale === "fr" ? "Aucun résultat" : "No results"}
-            </div>
-          ) : (
-            grouped.map(([section, items]) => (
-              <div key={section} className="mb-3 last:mb-0">
-                <p className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-widest text-gold/70">
-                  {section}
-                </p>
-                <ul className="space-y-px">
-                  {items.map((item) => {
-                    cursor++;
-                    const isActive = cursor === activeIndex;
-                    return (
-                      <li key={item.href}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onClose();
-                            router.push(item.href);
-                          }}
-                          onMouseEnter={() => setActiveIndex(cursor)}
-                          className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-[14px] transition ${
-                            isActive
-                              ? "bg-gold/10 text-gold"
-                              : "text-navy-50/80 hover:bg-white/[0.04]"
-                          }`}
-                        >
-                          <span className="truncate">{item.title}</span>
-                          <span className="flex shrink-0 items-center gap-2">
-                            {item.badge && (
-                              <span className="rounded border border-white/15 px-1.5 py-px font-mono text-[9px] uppercase tracking-wider text-navy-50/60">
-                                {item.badge}
-                              </span>
-                            )}
-                            {isActive && (
-                              <span className="font-mono text-[10px] text-gold/60">↵</span>
-                            )}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))
-          )}
-        </div>
-        <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.02] px-5 py-2.5 font-mono text-[10px] text-navy-50/50">
-          <div className="flex items-center gap-4">
-            <span>
-              <kbd className="rounded border border-white/15 px-1 py-px">↑↓</kbd>{" "}
-              {locale === "fr" ? "naviguer" : "navigate"}
-            </span>
-            <span>
-              <kbd className="rounded border border-white/15 px-1 py-px">↵</kbd>{" "}
-              {locale === "fr" ? "ouvrir" : "open"}
-            </span>
-            <span>
-              <kbd className="rounded border border-white/15 px-1 py-px">esc</kbd>{" "}
-              {locale === "fr" ? "fermer" : "close"}
-            </span>
-          </div>
-          <span>acfstandard.io</span>
-        </div>
-      </div>
-    </div>
+    <svg className="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.6-3.6" />
+    </svg>
   );
 }

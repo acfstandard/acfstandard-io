@@ -1,4 +1,4 @@
-// ACF Sovereignty Score™, as defined by toolkit card ACF-01.
+// ACF Sovereignty Score, as defined by toolkit card ACF-01.
 // Four dependency dimensions, each scored 0-25; the sum (0-100) is a
 // dependence index, the inverse of sovereignty: the higher, the more exposed.
 

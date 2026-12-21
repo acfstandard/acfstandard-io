@@ -18,7 +18,7 @@ await client.connect(transport);
 const mandateText = \`
 Agent: Treasury Settlement Agent
 DDAO: Marie Dupont, Head of Treasury Ops
-ACF® doctrine version: v1.0
+ACF doctrine version: v1.0
 
 Decision perimeter (allowed): reconcile intra-day settlement breaks under 10k EUR, post matching entries to the GL.
 Forbidden actions: any FX trade, any payment instruction outside the pre-approved counterparty list, any change to the ledger structure.
@@ -48,7 +48,7 @@ import asyncio, json
 MANDATE_TEXT = """
 Agent: Treasury Settlement Agent
 DDAO: Marie Dupont, Head of Treasury Ops
-ACF® doctrine version: v1.0
+ACF doctrine version: v1.0
 
 Decision perimeter (allowed): reconcile intra-day settlement breaks under 10k EUR, post matching entries to the GL.
 Forbidden actions: any FX trade, any payment instruction outside the pre-approved counterparty list, any change to the ledger structure.
@@ -177,7 +177,7 @@ const RESPONSE_SAMPLE = `{
   "doctrine_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "regulatory_snapshot": "EU AI Act (Reg. 2024/1689, incl. Digital Omnibus deferral) + GDPR (Reg. 2016/679) + DORA (Reg. 2022/2554) + NIS2 (Dir. 2022/2555) + ISO 42001:2023: as of 2026-06-07",
   "generated_at": "2026-11-01T12:06:31.493Z",
-  "disclaimer": "Preliminary qualification produced by the ACF® deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
+  "disclaimer": "Preliminary qualification produced by the ACF deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
 }`;
 
 export default async function EvaluateAgentMandateToolPage({
@@ -224,13 +224,13 @@ export default async function EvaluateAgentMandateToolPage({
       <h2 id="when-to-use">{fr ? "Quand l’utiliser" : "When to use"}</h2>
       <p>
         {fr
-          ? "Utilisez cet outil quand un mandat d’agent a déjà été rédigé, par une équipe métier, un cabinet, un DDAO, et qu’il faut le passer au filtre ACF® avant signature ou inspection. L’outil applique huit checks regex canoniques sur le texte et calcule un score de conformité 0-100 pondéré, puis tranche en approve / approve_with_changes / reject."
-          : "Use this tool when an agent mandate has already been drafted, by a business team, a law firm, a DDAO, and you need to filter it through ACF® before signature or inspection. The tool applies eight canonical regex checks on the text and computes a weighted 0-100 compliance score, then rules approve / approve_with_changes / reject."}
+          ? "Utilisez cet outil quand un mandat d’agent a déjà été rédigé, par une équipe métier, un cabinet, un DDAO, et qu’il faut le passer au filtre ACF avant signature ou inspection. L’outil applique huit checks regex canoniques sur le texte et calcule un score de conformité 0-100 pondéré, puis tranche en approve / approve_with_changes / reject."
+          : "Use this tool when an agent mandate has already been drafted, by a business team, a law firm, a DDAO, and you need to filter it through ACF before signature or inspection. The tool applies eight canonical regex checks on the text and computes a weighted 0-100 compliance score, then rules approve / approve_with_changes / reject."}
       </p>
       <p>
         {fr
-          ? "La question board que la sortie tranche : « Ce mandat est-il signable en l’état ? » Si non, les required_additions donnent les rédactions à ajouter, fiche ACF® de référence par fiche. Le pénalty automatique sur les placeholders TBD/??? rend les mandats à trous immédiatement rejetables."
-          : "The board-level question the output answers: “Is this mandate signable as-is?” If not, required_additions surfaces the draft text to add, ACF® reference card by card. The automatic penalty on TBD/??? placeholders makes incomplete mandates immediately rejectable."}
+          ? "La question board que la sortie tranche : « Ce mandat est-il signable en l’état ? » Si non, les required_additions donnent les rédactions à ajouter, fiche ACF de référence par fiche. Le pénalty automatique sur les placeholders TBD/??? rend les mandats à trous immédiatement rejetables."
+          : "The board-level question the output answers: “Is this mandate signable as-is?” If not, required_additions surfaces the draft text to add, ACF reference card by card. The automatic penalty on TBD/??? placeholders makes incomplete mandates immediately rejectable."}
       </p>
 
       <h2 id="inputs">{fr ? "Paramètres d’entrée" : "Input parameters"}</h2>
@@ -300,13 +300,13 @@ export default async function EvaluateAgentMandateToolPage({
           type='{ section: string, suggested_text: string, fiche_reference: string }[]'
         >
           {fr
-            ? "Rédactions concrètes à ajouter au mandat, fiche ACF® de référence par section."
-            : "Concrete draft text to add to the mandate, ACF® reference card per section."}
+            ? "Rédactions concrètes à ajouter au mandat, fiche ACF de référence par section."
+            : "Concrete draft text to add to the mandate, ACF reference card per section."}
         </Param>
         <Param name="reference_fiches" type="string[]">
           {fr
-            ? "Fiches ACF® systématiquement mobilisées par cette évaluation (ACF-04, ACF-07, ACF-P6, ACF-13)."
-            : "ACF® cards systematically mobilised by this evaluation (ACF-04, ACF-07, ACF-P6, ACF-13)."}
+            ? "Fiches ACF systématiquement mobilisées par cette évaluation (ACF-04, ACF-07, ACF-P6, ACF-13)."
+            : "ACF cards systematically mobilised by this evaluation (ACF-04, ACF-07, ACF-P6, ACF-13)."}
         </Param>
         <Param name="acf_compliance_score" type="number (0-100)">
           {fr

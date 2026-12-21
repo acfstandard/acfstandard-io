@@ -4,50 +4,26 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import { findAdjacent } from "@/lib/docs-nav";
 
+// Précédent et suivant, à la manière des liens « autres » de la maquette
 export function PrevNext() {
   const locale = useLocale() as "en" | "fr";
-  const pathname = usePathname();
-  const { prev, next } = findAdjacent(pathname);
-
+  const { prev, next } = findAdjacent(usePathname());
   if (!prev && !next) return null;
+  const mots = locale === "fr" ? { prev: "Page précédente", next: "Page suivante", nav: "Pages voisines" } : { prev: "Previous page", next: "Next page", nav: "Adjacent pages" };
 
-  const labels = {
-    en: { prev: "Previous", next: "Next" },
-    fr: { prev: "Précédent", next: "Suivant" },
-  };
+  const carte = (href: string, label: string, titre: string, droite: boolean) => (
+    <Link href={href} className={`group block py-6 ${droite ? "sm:pl-7 sm:text-right" : "sm:pr-7"}`}>
+      <span className="block text-[15px] text-gr-2">{label}</span>
+      <span className="mt-1.5 block text-[24px] font-bold leading-tight tracking-[-0.015em] text-white transition-colors [font-stretch:75%] group-hover:text-gold-light">
+        {titre}
+      </span>
+    </Link>
+  );
 
   return (
-    <nav className="mt-16 grid gap-4 border-t border-white/10 pt-8 md:grid-cols-2">
-      {prev ? (
-        <Link
-          href={prev.href}
-          className="group flex flex-col rounded-lg border border-white/10 bg-white/[0.02] p-5 hover:border-gold/30"
-        >
-          <span className="font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
-            ← {labels[locale].prev}
-          </span>
-          <span className="mt-2 font-display text-base font-semibold text-white group-hover:text-gold">
-            {prev.title[locale]}
-          </span>
-        </Link>
-      ) : (
-        <div />
-      )}
-      {next ? (
-        <Link
-          href={next.href}
-          className="group flex flex-col rounded-lg border border-white/10 bg-white/[0.02] p-5 text-right hover:border-gold/30 md:text-right"
-        >
-          <span className="font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
-            {labels[locale].next} →
-          </span>
-          <span className="mt-2 font-display text-base font-semibold text-white group-hover:text-gold">
-            {next.title[locale]}
-          </span>
-        </Link>
-      ) : (
-        <div />
-      )}
+    <nav aria-label={mots.nav} className="mt-20 grid border-t border-white/15 sm:grid-cols-2 sm:divide-x sm:divide-white/15">
+      {prev ? carte(prev.href, mots.prev, prev.title[locale], false) : <span />}
+      {next ? carte(next.href, mots.next, next.title[locale], true) : <span />}
     </nav>
   );
 }

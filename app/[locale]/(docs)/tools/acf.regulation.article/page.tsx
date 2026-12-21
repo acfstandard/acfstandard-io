@@ -81,8 +81,8 @@ export default async function RegulationArticleToolPage({
       title="acf.regulation.article"
       description={
         fr
-          ? "Récupère le texte vérifié d’un article réglementaire (AI Act, RGPD, DORA, NIS2, ISO 42001) et sa traduction opérationnelle ACF® : principes activés, fiches qui l’opérationnalisent, note de mise en œuvre et date d’application."
-          : "Fetch the verified text of a regulatory article (AI Act, GDPR, DORA, NIS2, ISO 42001) and its operational translation into ACF®: activated principles, cards that operationalise it, implementation note and date of application."
+          ? "Récupère le texte vérifié d’un article réglementaire (AI Act, RGPD, DORA, NIS2, ISO 42001) et sa traduction opérationnelle ACF : principes activés, fiches qui l’opérationnalisent, note de mise en œuvre et date d’application."
+          : "Fetch the verified text of a regulatory article (AI Act, GDPR, DORA, NIS2, ISO 42001) and its operational translation into ACF: activated principles, cards that operationalise it, implementation note and date of application."
       }
       badge="READ"
     >
@@ -107,13 +107,13 @@ export default async function RegulationArticleToolPage({
       <h2 id="when-to-use">{fr ? "Quand l’utiliser" : "When to use"}</h2>
       <p>
         {fr
-          ? "Utilisez cet outil quand un régulateur, un auditeur ou un comité de direction cite un article précis et qu’il faut renvoyer (a) le texte vérifié et (b) sa lecture opérationnelle ACF®. Exemples : « AI Act Art. 9, comment vous le couvrez ? », « RGPD Art. 35, votre AIPD intègre-t-elle l’agent ? », « DORA Art. 28, tiers critiques ? ». L’outil donne en une réponse le texte et le pont vers vos fiches."
-          : "Use this tool when a regulator, auditor or board references a specific article and you have to return (a) the verified text and (b) its ACF® operational reading. Examples: “AI Act Art. 9, how do you cover it?”, “GDPR Art. 35, does your DPIA include the agent?”, “DORA Art. 28, critical third parties?”. The tool returns the text and the bridge to your cards in one shot."}
+          ? "Utilisez cet outil quand un régulateur, un auditeur ou un comité de direction cite un article précis et qu’il faut renvoyer (a) le texte vérifié et (b) sa lecture opérationnelle ACF. Exemples : « AI Act Art. 9, comment vous le couvrez ? », « RGPD Art. 35, votre AIPD intègre-t-elle l’agent ? », « DORA Art. 28, tiers critiques ? ». L’outil donne en une réponse le texte et le pont vers vos fiches."
+          : "Use this tool when a regulator, auditor or board references a specific article and you have to return (a) the verified text and (b) its ACF operational reading. Examples: “AI Act Art. 9, how do you cover it?”, “GDPR Art. 35, does your DPIA include the agent?”, “DORA Art. 28, critical third parties?”. The tool returns the text and the bridge to your cards in one shot."}
       </p>
       <p>
         {fr
-          ? "La sortie a une vocation pédagogique et de cadrage : elle explique quels principes ACF® l’article active et quelles fiches du toolkit l’opérationnalisent. C’est l’angle « traducteur » entre droit dur et opérations, il ne remplace pas un avis juridique."
-          : "The output has a pedagogical and scoping intent: it explains which ACF® principles the article activates and which toolkit cards operationalise it. This is the “translator” angle between hard law and operations, it does not replace legal advice."}
+          ? "La sortie a une vocation pédagogique et de cadrage : elle explique quels principes ACF l’article active et quelles fiches du toolkit l’opérationnalisent. C’est l’angle « traducteur » entre droit dur et opérations, il ne remplace pas un avis juridique."
+          : "The output has a pedagogical and scoping intent: it explains which ACF principles the article activates and which toolkit cards operationalise it. This is the “translator” angle between hard law and operations, it does not replace legal advice."}
       </p>
 
       <h2 id="inputs">{fr ? "Paramètres d’entrée" : "Input parameters"}</h2>
@@ -147,8 +147,8 @@ export default async function RegulationArticleToolPage({
       <h2 id="output">{fr ? "Schéma de sortie" : "Output schema"}</h2>
       <p>
         {fr
-          ? "Un objet JSON : l’article, son résumé, sa référence officielle et sa traduction ACF®."
-          : "A JSON object: the article, its summary, its official reference and its ACF® translation."}
+          ? "Un objet JSON : l’article, son résumé, sa référence officielle et sa traduction ACF."
+          : "A JSON object: the article, its summary, its official reference and its ACF translation."}
       </p>
       <ParamGroup>
         <Param name="regulation" type="string">
@@ -165,8 +165,8 @@ export default async function RegulationArticleToolPage({
         </Param>
         <Param name="mapping" type="{ principles: string[], fiches: string[], operational_note: string }">
           {fr
-            ? "Traduction ACF® : principes activés (P1 à P4), fiches du toolkit qui l’opérationnalisent et note de mise en œuvre."
-            : "ACF® translation: activated principles (P1 to P4), toolkit cards that operationalise it and implementation note."}
+            ? "Traduction ACF : principes activés (P1 à P4), fiches du toolkit qui l’opérationnalisent et note de mise en œuvre."
+            : "ACF translation: activated principles (P1 to P4), toolkit cards that operationalise it and implementation note."}
         </Param>
         <Param name="source" type="string">
           {fr ? "Référence officielle (règlement, directive ou norme, et article)." : "Official reference (regulation, directive or standard, and article)."}

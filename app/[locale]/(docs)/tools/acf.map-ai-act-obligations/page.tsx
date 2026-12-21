@@ -390,7 +390,7 @@ const RESPONSE_SAMPLE = `{
   "doctrine_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "regulatory_snapshot": "EU AI Act (Reg. 2024/1689, incl. Digital Omnibus deferral) + GDPR (Reg. 2016/679) + DORA (Reg. 2022/2554) + NIS2 (Dir. 2022/2555) + ISO 42001:2023: as of 2026-06-07",
   "generated_at": "2026-11-01T12:06:31.068Z",
-  "disclaimer": "Preliminary qualification produced by the ACF® deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
+  "disclaimer": "Preliminary qualification produced by the ACF deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
 }`;
 
 export default async function MapAiActObligationsToolPage({
@@ -458,8 +458,8 @@ export default async function MapAiActObligationsToolPage({
         </Param>
         <Param name="use_case" type="string (10-500)" required>
           {fr
-            ? "Description du cas d’usage. Sert à faire matcher les règles métier internes (recrutement, scoring crédit, etc.) qui ajoutent des fiches ACF® et obligations spécifiques."
-            : "Use-case description. Used to fire internal business rules (recruitment, credit scoring, etc.) that add specific ACF® cards and obligations."}
+            ? "Description du cas d’usage. Sert à faire matcher les règles métier internes (recrutement, scoring crédit, etc.) qui ajoutent des fiches ACF et obligations spécifiques."
+            : "Use-case description. Used to fire internal business rules (recruitment, credit scoring, etc.) that add specific ACF cards and obligations."}
         </Param>
         <Param
           name="provider_or_deployer"
@@ -494,8 +494,8 @@ export default async function MapAiActObligationsToolPage({
           type="{ pre_go_live: Obligation[], continuous: Obligation[], on_incident: Obligation[] }"
         >
           {fr
-            ? "Obligations classées par phase. Chaque Obligation contient article, title, requirement, deadline, fiches ACF® liées, operational_actions, evidence_required et digital_omnibus_deferred."
-            : "Obligations classified by phase. Each Obligation carries article, title, requirement, deadline, linked ACF® fiches, operational_actions, evidence_required, and digital_omnibus_deferred."}
+            ? "Obligations classées par phase. Chaque Obligation contient article, title, requirement, deadline, fiches ACF liées, operational_actions, evidence_required et digital_omnibus_deferred."
+            : "Obligations classified by phase. Each Obligation carries article, title, requirement, deadline, linked ACF fiches, operational_actions, evidence_required, and digital_omnibus_deferred."}
         </Param>
         <Param name="total_count" type="number">
           {fr

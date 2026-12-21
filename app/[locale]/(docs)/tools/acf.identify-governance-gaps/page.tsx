@@ -102,7 +102,7 @@ const RESPONSE_SAMPLE = `{
       "principle": "P1",
       "severity": "medium",
       "description": "Process 'ai_inventory' exists but is undocumented.",
-      "remediation": "Document 'ai_inventory' with the relevant ACF® card.",
+      "remediation": "Document 'ai_inventory' with the relevant ACF card.",
       "fiches": [
         "ACF-02"
       ],
@@ -112,7 +112,7 @@ const RESPONSE_SAMPLE = `{
       "principle": "P2",
       "severity": "medium",
       "description": "Process 'doctrine_published' is missing for P2.",
-      "remediation": "Publish a doctrine note grounded in ACF® v1.0 to the relevant teams.",
+      "remediation": "Publish a doctrine note grounded in ACF v1.0 to the relevant teams.",
       "fiches": [],
       "estimated_effort_days": 5
     },
@@ -167,7 +167,7 @@ const RESPONSE_SAMPLE = `{
       "principle": "P4",
       "severity": "medium",
       "description": "Process 'observability' exists but is undocumented.",
-      "remediation": "Document 'observability' with the relevant ACF® card.",
+      "remediation": "Document 'observability' with the relevant ACF card.",
       "fiches": [
         "ACF-06"
       ],
@@ -255,7 +255,7 @@ const RESPONSE_SAMPLE = `{
   "doctrine_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "regulatory_snapshot": "EU AI Act (Reg. 2024/1689, incl. Digital Omnibus deferral) + GDPR (Reg. 2016/679) + DORA (Reg. 2022/2554) + NIS2 (Dir. 2022/2555) + ISO 42001:2023: as of 2026-06-07",
   "generated_at": "2026-11-01T12:06:31.065Z",
-  "disclaimer": "Preliminary qualification produced by the ACF® deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
+  "disclaimer": "Preliminary qualification produced by the ACF deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
 }`;
 
 export default async function IdentifyGapsToolPage({
@@ -272,8 +272,8 @@ export default async function IdentifyGapsToolPage({
       title="acf.identify-governance-gaps"
       description={
         fr
-          ? "Analyse d’écarts de gouvernance rattachée aux 4 principes ACF® : un inventaire et une liste de processus en entrée ; en sortie, un score de couverture par principe, une liste de gaps priorisés par sévérité, des quick wins et des actions de remédiation en sortie."
-          : "Governance gap analysis tied to the 4 ACF® principles: an inventory and a process list in; out, a coverage score per principle, a list of gaps prioritised by severity, quick wins and remediation actions out."
+          ? "Analyse d’écarts de gouvernance rattachée aux 4 principes ACF : un inventaire et une liste de processus en entrée ; en sortie, un score de couverture par principe, une liste de gaps priorisés par sévérité, des quick wins et des actions de remédiation en sortie."
+          : "Governance gap analysis tied to the 4 ACF principles: an inventory and a process list in; out, a coverage score per principle, a list of gaps prioritised by severity, quick wins and remediation actions out."
       }
       badge="REASON"
     >
@@ -302,8 +302,8 @@ export default async function IdentifyGapsToolPage({
       <h2 id="when-to-use">{fr ? "Quand l’utiliser" : "When to use"}</h2>
       <p>
         {fr
-          ? "Utilisez cet outil quand vous devez répondre à la question board-level : « qu’est-ce qu’ACF® dit qu’on devrait avoir, et qu’on n’a pas ? ». Il prend un inventaire IA (nombre de systèmes, high-risk, GPAI, shadow AI connue) et une liste de processus de gouvernance avec leur statut (existe / documenté), il rend un score de couverture pour chacun des 4 principes (P1 Souveraineté décisionnelle, P2 Gouvernance par conception, P3 Contrôle humain ultime, P4 Responsabilité traçable) et la liste priorisée des trous à combler."
-          : "Use this tool when you must answer the board-level question: “what does ACF® say we should have that we don’t?”. It takes an AI inventory (count of systems, high-risk, GPAI, known shadow AI) and a list of governance processes with their status (exists / documented), returns a coverage score for each of the 4 principles (P1 Decision Sovereignty, P2 Governance by Design, P3 Ultimate Human Control, P4 Traceable Accountability) and the prioritised list of gaps to close."}
+          ? "Utilisez cet outil quand vous devez répondre à la question board-level : « qu’est-ce qu’ACF dit qu’on devrait avoir, et qu’on n’a pas ? ». Il prend un inventaire IA (nombre de systèmes, high-risk, GPAI, shadow AI connue) et une liste de processus de gouvernance avec leur statut (existe / documenté), il rend un score de couverture pour chacun des 4 principes (P1 Souveraineté décisionnelle, P2 Gouvernance par conception, P3 Contrôle humain ultime, P4 Responsabilité traçable) et la liste priorisée des trous à combler."
+          : "Use this tool when you must answer the board-level question: “what does ACF say we should have that we don’t?”. It takes an AI inventory (count of systems, high-risk, GPAI, known shadow AI) and a list of governance processes with their status (exists / documented), returns a coverage score for each of the 4 principles (P1 Decision Sovereignty, P2 Governance by Design, P3 Ultimate Human Control, P4 Traceable Accountability) and the prioritised list of gaps to close."}
       </p>
       <p>
         {fr

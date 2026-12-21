@@ -85,8 +85,8 @@ export default async function FicheLookupToolPage({
       title="acf.fiche.lookup"
       description={
         fr
-          ? "Récupère le contenu d’une des 45 fiches du toolkit ACF® (ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15) : titre, objectif, sections à remplir, famille et lien de la fiche imprimable. Aucune interprétation, le texte de la doctrine signée."
-          : "Fetch the content of one of the 45 ACF® toolkit cards (ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15): title, purpose, sections to fill in, family and link to the printable card. No interpretation, the text of the signed doctrine."
+          ? "Récupère le contenu d’une des 45 fiches du toolkit ACF (ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15) : titre, objectif, sections à remplir, famille et lien de la fiche imprimable. Aucune interprétation, le texte de la doctrine signée."
+          : "Fetch the content of one of the 45 ACF toolkit cards (ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15): title, purpose, sections to fill in, family and link to the printable card. No interpretation, the text of the signed doctrine."
       }
       badge="READ"
     >

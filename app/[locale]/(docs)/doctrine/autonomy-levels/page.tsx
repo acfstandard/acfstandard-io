@@ -41,7 +41,7 @@ const AUTONOMY: Row[] = [
 const MATURITY: Row[] = [
   { code: "N0", nameEn: "Classic automation", nameFr: "Automatisation classique", en: "Fixed rules, no learning.", fr: "Règles fixes, aucun apprentissage." },
   { code: "N1", nameEn: "Assisted agent", nameFr: "Agent assisté", en: "The agent analyses and recommends; the final decision remains human.", fr: "L’agent analyse et recommande ; la décision finale reste humaine." },
-  { code: "N2", nameEn: "Governed agent", nameFr: "Agent gouverné", en: "The agent acts within a defined framework, under active supervision. This is the default target.", fr: "L’agent agit dans un cadre défini, sous supervision active. C’est la cible par défaut." },
+  { code: "N2", nameEn: "Governed agent", nameFr: "Agent gouverné", en: "The agent acts within a defined framework, under active supervision. This is the default target.", fr: "L’agent agit dans un périmètre défini, sous supervision active. C’est la cible par défaut." },
   { code: "N3", nameEn: "Supervised autonomy", nameFr: "Autonomie supervisée", en: "The most mature governance, reserved for specific cases.", fr: "La gouvernance la plus mature, réservée à des cas spécifiques." },
 ];
 
@@ -52,7 +52,7 @@ function Table({ rows, fr, head }: { rows: Row[]; fr: boolean; head: [string, st
         <thead>
           <tr className="border-b border-bd-neutral bg-white/[0.03]">
             {head.map((h) => (
-              <th key={h} className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-gold">{h}</th>
+              <th key={h} className="px-4 py-3 text-left text-[14px] text-gold">{h}</th>
             ))}
           </tr>
         </thead>
@@ -84,8 +84,8 @@ export default async function AutonomyLevelsPage({
       title={fr ? "Autonomie déléguée et maturité de l’agent" : "Delegated autonomy and agent maturity"}
       description={
         fr
-          ? "ACF® distingue deux échelles. L’autonomie déléguée se fixe décision par décision, sur 4 niveaux : suggestif, co-décision, autonome supervisé, autonome. La maturité de l’agent, de N0 à N3, qualifie l’agent dans son ensemble."
-          : "ACF® separates two scales. Delegated autonomy is set decision by decision, on 4 levels: advisory, co-decision, supervised autonomous, autonomous. Agent maturity, from N0 to N3, qualifies the agent as a whole."
+          ? "ACF distingue deux échelles. L’autonomie déléguée se fixe décision par décision, sur 4 niveaux : suggestif, co-décision, autonome supervisé, autonome. La maturité de l’agent, de N0 à N3, qualifie l’agent dans son ensemble."
+          : "ACF separates two scales. Delegated autonomy is set decision by decision, on 4 levels: advisory, co-decision, supervised autonomous, autonomous. Agent maturity, from N0 to N3, qualifies the agent as a whole."
       }
       badge={fr ? "Doctrine" : "Doctrine"}
     >

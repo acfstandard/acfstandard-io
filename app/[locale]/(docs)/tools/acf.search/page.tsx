@@ -78,7 +78,7 @@ const RESPONSE_SAMPLE = `{
     {
       "uri": "acf://framework/ddao",
       "title": "DDAO : Delegated Decision Agent Officer",
-      "snippet": "ACF®-defined governance role that acts as the legal guardian of one or more autonomous AI agents. The DDAO validates the agent mandate (cf. ACF-13), arbitrates escalations that cross defined thresholds, authorises decision-perimeter changes",
+      "snippet": "ACF-defined governance role that acts as the legal guardian of one or more autonomous AI agents. The DDAO validates the agent mandate (cf. ACF-13), arbitrates escalations that cross defined thresholds, authorises decision-perimeter changes",
       "score": 13.615250000000001,
       "category": "ddao",
       "locale": "en"
@@ -108,8 +108,8 @@ export default async function SearchToolPage({
       title="acf.search"
       description={
         fr
-          ? "Recherche plein-texte sur l’ensemble du corpus ACF®, principes, niveaux d’autonomie, DDAO, 45 fiches, guides réglementaires, glossaire, livre blanc. Renvoie une liste classée d’URIs canoniques à lire ensuite."
-          : "Full-text search over the entire ACF® corpus, principles, autonomy levels, DDAO, 45 cards, regulatory guides, glossary, white paper. Returns a ranked list of canonical URIs to read next."
+          ? "Recherche plein-texte sur l’ensemble du corpus ACF, principes, niveaux d’autonomie, DDAO, 45 fiches, guides réglementaires, glossaire, livre blanc. Renvoie une liste classée d’URIs canoniques à lire ensuite."
+          : "Full-text search over the entire ACF corpus, principles, autonomy levels, DDAO, 45 cards, regulatory guides, glossary, white paper. Returns a ranked list of canonical URIs to read next."
       }
       badge="READ"
     >
@@ -134,8 +134,8 @@ export default async function SearchToolPage({
       <h2 id="when-to-use">{fr ? "Quand l’utiliser" : "When to use"}</h2>
       <p>
         {fr
-          ? "Utilisez cet outil quand l’agent doit répondre à une question opérationnelle ou réglementaire et ne sait pas quelle ressource ACF® citer en priorité. La requête peut être un mot-clé technique (« kill switch »), une question métier (« qui doit signer le go-live ? ») ou une référence externe (« GDPR Art. 35 »). La sortie donne les URIs candidats classés par pertinence, pas leur contenu."
-          : "Use this tool when the agent has to answer an operational or regulatory question and does not yet know which ACF® resource to cite. The query can be a technical keyword (“kill switch”), a business question (“who signs the go-live?”) or an external reference (“GDPR Art. 35”). The output gives the candidate URIs ranked by relevance, not their content."}
+          ? "Utilisez cet outil quand l’agent doit répondre à une question opérationnelle ou réglementaire et ne sait pas quelle ressource ACF citer en priorité. La requête peut être un mot-clé technique (« kill switch »), une question métier (« qui doit signer le go-live ? ») ou une référence externe (« GDPR Art. 35 »). La sortie donne les URIs candidats classés par pertinence, pas leur contenu."
+          : "Use this tool when the agent has to answer an operational or regulatory question and does not yet know which ACF resource to cite. The query can be a technical keyword (“kill switch”), a business question (“who signs the go-live?”) or an external reference (“GDPR Art. 35”). The output gives the candidate URIs ranked by relevance, not their content."}
       </p>
       <p>
         {fr
@@ -225,8 +225,8 @@ export default async function SearchToolPage({
         </li>
         <li>
           {fr
-            ? "Liste hits vide : aucun document ne correspond. Reformulez avec le vocabulaire ACF® (fiche, mandat, DDAO, criticité) ou élargissez scope à all."
-            : "Empty hits list: no document matches. Rephrase with ACF® vocabulary (card, mandate, DDAO, criticality) or widen scope to all."}
+            ? "Liste hits vide : aucun document ne correspond. Reformulez avec le vocabulaire ACF (fiche, mandat, DDAO, criticité) ou élargissez scope à all."
+            : "Empty hits list: no document matches. Rephrase with ACF vocabulary (card, mandate, DDAO, criticality) or widen scope to all."}
         </li>
       </ul>
 
@@ -238,8 +238,8 @@ export default async function SearchToolPage({
           </a>
           {": "}
           {fr
-            ? "lire le contenu signé d’une fiche ACF® candidate identifiée par acf.search."
-            : "fetch the signed content of an ACF® fiche candidate identified by acf.search."}
+            ? "lire le contenu signé d’une fiche ACF candidate identifiée par acf.search."
+            : "fetch the signed content of an ACF fiche candidate identified by acf.search."}
         </li>
         <li>
           <a

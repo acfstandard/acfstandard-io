@@ -48,7 +48,7 @@ asyncio.run(main())`;
 const RESPONSE_SAMPLE = `{
   "term": "DDAO",
   "expansion": "Delegated Decision Agent Officer",
-  "definition": "ACF®-defined governance role acting as legal guardian of one or more autonomous AI agents. The DDAO approves the mandate, arbitrates out-of-threshold escalations and carries operational accountability for the agent. Not to be confused with the Chief Data & AI Officer (CDAIO), who creates value from AI: the DDAO is its accountability counterpart, independent as the DPO is from the data controller.",
+  "definition": "ACF-defined governance role acting as legal guardian of one or more autonomous AI agents. The DDAO approves the mandate, arbitrates out-of-threshold escalations and carries operational accountability for the agent. Not to be confused with the Chief Data & AI Officer (CDAIO), who creates value from AI: the DDAO is its accountability counterpart, independent as the DPO is from the data controller.",
   "related": {
     "principles": [
       "P3",
@@ -75,8 +75,8 @@ export default async function GlossaryDefineToolPage({
       title="acf.glossary.define"
       description={
         fr
-          ? "Définition canonique d’un terme du vocabulaire ACF®, un mot ou un acronyme en entrée, une définition signée + ses connexions au reste de la doctrine (principes, fiches) en sortie."
-          : "Canonical definition of an ACF® vocabulary term, one word or acronym in, one signed definition + its connections to the rest of the doctrine (principles, fiches) out."
+          ? "Définition canonique d’un terme du vocabulaire ACF, un mot ou un acronyme en entrée, une définition signée + ses connexions au reste de la doctrine (principes, fiches) en sortie."
+          : "Canonical definition of an ACF vocabulary term, one word or acronym in, one signed definition + its connections to the rest of the doctrine (principles, fiches) out."
       }
       badge="READ"
     >
@@ -103,13 +103,13 @@ export default async function GlossaryDefineToolPage({
       <h2 id="when-to-use">{fr ? "Quand l’utiliser" : "When to use"}</h2>
       <p>
         {fr
-          ? "Utilisez cet outil quand le vocabulaire de gouvernance devient ambigu : qu’est-ce qu’un DDAO ? Que recouvre exactement la Souveraineté Décisionnelle ? Qu’est-ce qui distingue la co-décision de l’autonomie supervisée ? Plutôt que d’improviser une définition (qui dérivera entre deux documents), l’outil renvoie la version canonique signée, le même texte que vous trouverez dans le white paper ACF® et dans les fiches."
-          : "Use this tool when governance vocabulary turns ambiguous: what is a DDAO? What does Decision Sovereignty exactly cover? What separates co-decision from supervised autonomy? Instead of improvising a definition (which will drift between two documents), the tool returns the canonical signed version, the same text you will find in the ACF® white paper and in the fiches."}
+          ? "Utilisez cet outil quand le vocabulaire de gouvernance devient ambigu : qu’est-ce qu’un DDAO ? Que recouvre exactement la Souveraineté Décisionnelle ? Qu’est-ce qui distingue la co-décision de l’autonomie supervisée ? Plutôt que d’improviser une définition (qui dérivera entre deux documents), l’outil renvoie la version canonique signée, le même texte que vous trouverez dans le white paper ACF et dans les fiches."
+          : "Use this tool when governance vocabulary turns ambiguous: what is a DDAO? What does Decision Sovereignty exactly cover? What separates co-decision from supervised autonomy? Instead of improvising a definition (which will drift between two documents), the tool returns the canonical signed version, the same text you will find in the ACF white paper and in the fiches."}
       </p>
       <p>
         {fr
-          ? "La valeur n’est pas la définition seule : ce sont les cross-références. Chaque entrée pointe vers les principes ACF® qu’elle active et les fiches méthodologiques qui l’opérationnalisent. Le glossaire est l’entry-point le plus court vers le reste de la doctrine."
-          : "The value is not the definition alone: it is the cross-references. Each entry points at the ACF® principles it activates and the methodological cards that operationalise it. The glossary is the shortest entry-point into the rest of the doctrine."}
+          ? "La valeur n’est pas la définition seule : ce sont les cross-références. Chaque entrée pointe vers les principes ACF qu’elle active et les fiches méthodologiques qui l’opérationnalisent. Le glossaire est l’entry-point le plus court vers le reste de la doctrine."
+          : "The value is not the definition alone: it is the cross-references. Each entry points at the ACF principles it activates and the methodological cards that operationalise it. The glossary is the shortest entry-point into the rest of the doctrine."}
       </p>
 
       <h2 id="inputs">{fr ? "Paramètres d’entrée" : "Input parameters"}</h2>
@@ -155,8 +155,8 @@ export default async function GlossaryDefineToolPage({
         </Param>
         <Param name="related" type="{ principles: string[], fiches: string[] }">
           {fr
-            ? "Cross-références : codes des principes ACF® (P1 à P4) et des fiches du toolkit liés au terme."
-            : "Cross-references: codes of the ACF® principles (P1 to P4) and toolkit cards tied to the term."}
+            ? "Cross-références : codes des principes ACF (P1 à P4) et des fiches du toolkit liés au terme."
+            : "Cross-references: codes of the ACF principles (P1 to P4) and toolkit cards tied to the term."}
         </Param>
         <Param name="served_locale" type='"en" | "fr"'>
           {fr

@@ -18,8 +18,8 @@ export default async function FichesIndexPage({
       title={fr ? "Les 45 fiches du toolkit" : "The 45 toolkit cards"}
       description={
         fr
-          ? "Le toolkit ACF® compte 45 fiches en 3 familles : Décider (ACF-01 à ACF-20), Organiser (ACF-O1 à ACF-O10) et Opérer (ACF-P1 à ACF-P15). Chacune s’imprime, se remplit, se date et se signe ; le serveur MCP les expose sous l’URI acf://fiche/ACF-XX."
-          : "The ACF® toolkit has 45 cards in three families: Decide (ACF-01 to ACF-20), Organise (ACF-O1 to ACF-O10) and Operate (ACF-P1 to ACF-P15). Each one is printed, filled in, dated and signed; the MCP server exposes them at acf://fiche/ACF-XX."
+          ? "Le toolkit ACF compte 45 fiches en 3 familles : Décider (ACF-01 à ACF-20), Organiser (ACF-O1 à ACF-O10) et Opérer (ACF-P1 à ACF-P15). Chacune s’imprime, se remplit, se date et se signe ; le serveur MCP les expose sous l’URI acf://fiche/ACF-XX."
+          : "The ACF toolkit has 45 cards in three families: Decide (ACF-01 to ACF-20), Organise (ACF-O1 to ACF-O10) and Operate (ACF-P1 to ACF-P15). Each one is printed, filled in, dated and signed; the MCP server exposes them at acf://fiche/ACF-XX."
       }
       badge={fr ? "Doctrine" : "Doctrine"}
     >
@@ -27,13 +27,13 @@ export default async function FichesIndexPage({
         {fr ? (
           <>
             Les fiches vierges se téléchargent gratuitement sur acfstandard.com, en français et
-            en anglais. Elles sont accompagnées du <em>manuel ACF® Toolkit</em> (331 pages) et
+            en anglais. Elles sont accompagnées du <em>manuel ACF Toolkit</em> (331 pages) et
             d'un deck d'introduction.
           </>
         ) : (
           <>
             The blank cards are free to download on acfstandard.com, in French and English.
-            They ship alongside the <em>ACF® Toolkit Manual</em> (331 pages) and an
+            They ship alongside the <em>ACF Toolkit Manual</em> (331 pages) and an
             introduction deck.
           </>
         )}
@@ -42,7 +42,7 @@ export default async function FichesIndexPage({
       {FAMILIES.map((fam) => (
         <section key={fam.id}>
           <h2 id={fam.id}>
-            {fr ? fam.fr : fam.en} · {fam.first} {fr ? "à" : "to"} {fam.last}
+            {fr ? fam.fr : fam.en}, {fam.first} {fr ? "à" : "to"} {fam.last}
           </h2>
           <div className="not-prose my-6 space-y-3">
             {FICHES.filter((f) => f.family === fam.id).map((f) => (

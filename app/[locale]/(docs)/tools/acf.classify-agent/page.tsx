@@ -293,7 +293,7 @@ const RESPONSE_SAMPLE = `{
   "doctrine_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "regulatory_snapshot": "EU AI Act (Reg. 2024/1689, incl. Digital Omnibus deferral) + GDPR (Reg. 2016/679) + DORA (Reg. 2022/2554) + NIS2 (Dir. 2022/2555) + ISO 42001:2023: as of 2026-06-07",
   "generated_at": "2026-11-01T12:06:31.055Z",
-  "disclaimer": "Preliminary qualification produced by the ACF® deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used.",
+  "disclaimer": "Preliminary qualification produced by the ACF deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used.",
   "conversion_cta": "Generate the full auditable PDF report on https://acfstandard.com/compliance?ref=mcp"
 }`;
 
@@ -485,8 +485,8 @@ export default async function ClassifyAgentToolPage({
         </Param>
         <Param name="applicable_fiches" type='{ code: string, why: string }[]'>
           {fr
-            ? "Fiches du toolkit ACF® à mobiliser (parmi les 45 : ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15), avec la raison pour chaque fiche retenue."
-            : "ACF® toolkit cards to mobilise (among the 45: ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15), with the reason for each retained card."}
+            ? "Fiches du toolkit ACF à mobiliser (parmi les 45 : ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15), avec la raison pour chaque fiche retenue."
+            : "ACF toolkit cards to mobilise (among the 45: ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15), with the reason for each retained card."}
         </Param>
         <Param name="recommended_controls" type="string[]">
           {fr
@@ -495,8 +495,8 @@ export default async function ClassifyAgentToolPage({
         </Param>
         <Param name="ddao_controls" type="string[]">
           {fr
-            ? "Mêmes contrôles, vocabulaire canonique ACF® (codes C-AUTONOMY-XX, C-LOG-XX, etc.), destinés au DDAO."
-            : "Same controls in canonical ACF® vocabulary (C-AUTONOMY-XX, C-LOG-XX, etc.), for the DDAO."}
+            ? "Mêmes contrôles, vocabulaire canonique ACF (codes C-AUTONOMY-XX, C-LOG-XX, etc.), destinés au DDAO."
+            : "Same controls in canonical ACF vocabulary (C-AUTONOMY-XX, C-LOG-XX, etc.), for the DDAO."}
         </Param>
         <Param
           name="ddao_escalation"

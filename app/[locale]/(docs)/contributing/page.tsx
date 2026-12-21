@@ -39,14 +39,14 @@ export default async function ContributingPage({
         {fr ? (
           <>
             Le code du serveur et les guides sont ouverts aux PR. La{" "}
-            <strong>doctrine ACF®</strong> (4 principes, 4 niveaux d’autonomie,
+            <strong>doctrine ACF</strong> (4 principes, 4 niveaux d’autonomie,
             45 fiches du toolkit) n’est pas modifiable par PR ouverte :
             elle passe par une procédure de revue mainteneur, décrite plus bas.
           </>
         ) : (
           <>
             The server code and the guides are open to PRs. The{" "}
-            <strong>ACF® doctrine</strong> (4 principles, 4 autonomy levels, 45
+            <strong>ACF doctrine</strong> (4 principles, 4 autonomy levels, 45
             toolkit cards) is not modifiable via open PR: it goes through
             a maintainer-review procedure, described below.
           </>
@@ -172,8 +172,8 @@ export default async function ContributingPage({
       </h2>
       <p>
         {fr
-          ? "La doctrine ACF® n’est pas un dépôt comme un autre : modifier un principe, un niveau d’autonomie ou une fiche méthodologique change la signification de la qualification produite par tous les serveurs en circulation. Toute proposition passe par une procédure dédiée."
-          : "The ACF® doctrine is not just another repo: changing a principle, an autonomy level or a methodological card changes the meaning of the qualification produced by every server in circulation. Every proposal goes through a dedicated procedure."}
+          ? "La doctrine ACF n’est pas un dépôt comme un autre : modifier un principe, un niveau d’autonomie ou une fiche méthodologique change la signification de la qualification produite par tous les serveurs en circulation. Toute proposition passe par une procédure dédiée."
+          : "The ACF doctrine is not just another repo: changing a principle, an autonomy level or a methodological card changes the meaning of the qualification produced by every server in circulation. Every proposal goes through a dedicated procedure."}
       </p>
       <ol>
         <li>
@@ -222,7 +222,7 @@ export default async function ContributingPage({
         </li>
         <li>
           <Link href="/legal">{fr ? "Licences et marques" : "Licences and trademarks"}</Link>{" "}
-          {fr ? "MIT, CC BY-NC-SA, marque ACF®." : "MIT, CC BY-NC-SA, ACF® trademark."}
+          {fr ? "MIT, CC BY-NC-SA, marque ACF." : "MIT, CC BY-NC-SA, ACF trademark."}
         </li>
       </ul>
     </DocsPage>

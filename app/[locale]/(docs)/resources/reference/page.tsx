@@ -18,8 +18,8 @@ export default async function ReferenceResourcesPage({
       title={fr ? "Ressources : référence" : "Resources: reference"}
       description={
         fr
-          ? "Les ressources transverses : index du glossaire ACF®, métadonnées de la doctrine (version, hash, signature, URL d’archive, langues supportées) et bundle d’archive livré avec le paquet. La couche infrastructure du corpus, celle qui permet de vérifier sur quelle doctrine une sortie d’outil s’appuie."
-          : "Cross-cutting resources: ACF® glossary index, doctrine metadata (version, hash, signature, archive URL, supported locales) and the archive bundle shipped with the package. The corpus infrastructure layer, the one that lets you check which doctrine a tool output relies on."
+          ? "Les ressources transverses : index du glossaire ACF, métadonnées de la doctrine (version, hash, signature, URL d’archive, langues supportées) et bundle d’archive livré avec le paquet. La couche infrastructure du corpus, celle qui permet de vérifier sur quelle doctrine une sortie d’outil s’appuie."
+          : "Cross-cutting resources: ACF glossary index, doctrine metadata (version, hash, signature, archive URL, supported locales) and the archive bundle shipped with the package. The corpus infrastructure layer, the one that lets you check which doctrine a tool output relies on."
       }
       badge={fr ? "Ressources" : "Resources"}
     >
@@ -27,7 +27,7 @@ export default async function ReferenceResourcesPage({
         {fr ? (
           <>
             La ressource <code>acf://meta</code> est <strong>le pivot</strong> du
-            modèle de confiance ACF®. Elle expose le <code>content_hash</code> de
+            modèle de confiance ACF. Elle expose le <code>content_hash</code> de
             la doctrine et sa signature Ed25519. Pin-la dans votre pipeline
             d’audit et vous obtenez un point d’entrée unique pour vérifier qu’une
             sortie d’outil correspond à une version de doctrine précise.
@@ -35,7 +35,7 @@ export default async function ReferenceResourcesPage({
         ) : (
           <>
             The <code>acf://meta</code> resource is <strong>the pivot</strong> of
-            the ACF® trust model. It exposes the doctrine{" "}
+            the ACF trust model. It exposes the doctrine{" "}
             <code>content_hash</code> and its Ed25519 signature. Pin it in your
             audit pipeline and you get a single entry point to verify that a tool
             output matches a precise doctrine version.
@@ -48,8 +48,8 @@ export default async function ReferenceResourcesPage({
       </h2>
       <p>
         {fr
-          ? "Trois ressources transverses : (1) acf://glossary, l’index canonique des termes ACF® ; (2) acf://meta, les métadonnées techniques de la doctrine ; (3) le bundle d’archive, un fichier JSON livré dans le paquet npm. Aucune n’est volumineuse : elles tiennent toutes dans un cache client."
-          : "Three cross-cutting resources: (1) acf://glossary, the canonical ACF® term index; (2) acf://meta, the doctrine’s technical metadata; (3) the archive bundle, a JSON file shipped in the npm package. None is bulky: they all fit in a client cache."}
+          ? "Trois ressources transverses : (1) acf://glossary, l’index canonique des termes ACF ; (2) acf://meta, les métadonnées techniques de la doctrine ; (3) le bundle d’archive, un fichier JSON livré dans le paquet npm. Aucune n’est volumineuse : elles tiennent toutes dans un cache client."
+          : "Three cross-cutting resources: (1) acf://glossary, the canonical ACF term index; (2) acf://meta, the doctrine’s technical metadata; (3) the archive bundle, a JSON file shipped in the npm package. None is bulky: they all fit in a client cache."}
       </p>
 
       <h2 id="list">{fr ? "Liste exhaustive" : "Exhaustive list"}</h2>
@@ -60,17 +60,17 @@ export default async function ReferenceResourcesPage({
           <code className="font-mono text-[13px] font-semibold text-gold">
             acf://glossary
           </code>
-          <span className="rounded border border-blue-400/30 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-blue-300/80">
+          <span className="rounded border border-white/25 px-1.5 py-0.5 text-[14px] text-gr-2">
             JSON
           </span>
-          <span className="rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-navy-50/65">
+          <span className="rounded border border-white/15 px-1.5 py-0.5 text-[14px] text-navy-50/65">
             FR + EN
           </span>
         </div>
-        <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
+        <p className="mt-2 text-[14px] text-navy-50/50">
           {fr
-            ? "Index canonique des termes ACF®"
-            : "Canonical index of ACF® terms"}
+            ? "Index canonique des termes ACF"
+            : "Canonical index of ACF terms"}
         </p>
         <p className="mt-1 text-[14px] leading-relaxed text-navy-50/75">
           {fr
@@ -104,14 +104,14 @@ export default async function ReferenceResourcesPage({
           <code className="font-mono text-[13px] font-semibold text-gold">
             acf://meta
           </code>
-          <span className="rounded border border-blue-400/30 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-blue-300/80">
+          <span className="rounded border border-white/25 px-1.5 py-0.5 text-[14px] text-gr-2">
             JSON
           </span>
-          <span className="rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-navy-50/65">
+          <span className="rounded border border-white/15 px-1.5 py-0.5 text-[14px] text-navy-50/65">
             {fr ? "neutre" : "neutral"}
           </span>
         </div>
-        <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
+        <p className="mt-2 text-[14px] text-navy-50/50">
           {fr
             ? "Version, empreinte, signature, URL d’archive prévue, langues servies"
             : "Version, hash, signature, planned archive URL, served locales"}
@@ -131,11 +131,11 @@ export default async function ReferenceResourcesPage({
           <code className="font-mono text-[13px] font-semibold text-gold">
             node_modules/acf-mcp/dist/archive/doctrine-v1.0.json
           </code>
-          <span className="rounded border border-gold/30 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gold/80">
+          <span className="rounded border border-gold/30 px-1.5 py-0.5 text-[14px] text-gold/80">
             JSON
           </span>
         </div>
-        <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
+        <p className="mt-2 text-[14px] text-navy-50/50">
           {fr ? "Livré dans chaque version npm, avec son manifeste" : "Shipped in every npm release, with its manifest"}
         </p>
         <p className="mt-1 text-[14px] leading-relaxed text-navy-50/75">

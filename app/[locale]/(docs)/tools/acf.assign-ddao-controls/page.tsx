@@ -109,7 +109,7 @@ const RESPONSE_SAMPLE = `{
   ],
   "total_count": 7,
   "estimated_total_effort_days": 7,
-  "ddao_summary": "Control set scoped to ACF® supervised_autonomous / risk=high (4 recommended controls, 3 ACF-canonical controls).",
+  "ddao_summary": "Control set scoped to ACF supervised_autonomous / risk=high (4 recommended controls, 3 ACF-canonical controls).",
   "confidence": "medium",
   "assumptions": [
     "Controls are derived from the canonical level × risk mapping; sector-specific overrides not applied in V1.0."
@@ -133,7 +133,7 @@ const RESPONSE_SAMPLE = `{
   "doctrine_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "regulatory_snapshot": "EU AI Act (Reg. 2024/1689, incl. Digital Omnibus deferral) + GDPR (Reg. 2016/679) + DORA (Reg. 2022/2554) + NIS2 (Dir. 2022/2555) + ISO 42001:2023: as of 2026-06-07",
   "generated_at": "2026-11-01T12:06:31.046Z",
-  "disclaimer": "Preliminary qualification produced by the ACF® deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
+  "disclaimer": "Preliminary qualification produced by the ACF deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used."
 }`;
 
 export default async function AssignDdaoControlsToolPage({
@@ -150,8 +150,8 @@ export default async function AssignDdaoControlsToolPage({
       title="acf.assign-ddao-controls"
       description={
         fr
-          ? "Jeu de contrôles ACF® calé sur le niveau d’autonomie et la classe de risque d’un agent, double vocabulaire (recommended_controls en langage métier + ddao_controls canoniques), effort estimé en jours et propriétaires identifiés."
-          : "ACF® control set scoped to an agent’s autonomy level and risk class, dual vocabulary (plain-English recommended_controls + canonical ddao_controls), estimated effort in days, and identified owners."
+          ? "Jeu de contrôles ACF calé sur le niveau d’autonomie et la classe de risque d’un agent, double vocabulaire (recommended_controls en langage métier + ddao_controls canoniques), effort estimé en jours et propriétaires identifiés."
+          : "ACF control set scoped to an agent’s autonomy level and risk class, dual vocabulary (plain-English recommended_controls + canonical ddao_controls), estimated effort in days, and identified owners."
       }
       badge="REASON"
     >
@@ -160,7 +160,7 @@ export default async function AssignDdaoControlsToolPage({
           <>
             La sortie distingue volontairement <code>recommended_controls</code> (langage
             métier pour le sponsor et l’audit) de <code>ddao_controls</code> (vocabulaire
-            canonique ACF® pour le DDAO). Cette dualité est ce qui rend l’assignation
+            canonique ACF pour le DDAO). Cette dualité est ce qui rend l’assignation
             lisible en interne ET défendable en externe.
             <code>requires_human_review</code> reste constant, le DDAO valide la cadence
             réelle avant tout commit.
@@ -169,7 +169,7 @@ export default async function AssignDdaoControlsToolPage({
           <>
             The output deliberately splits <code>recommended_controls</code> (business
             language for sponsor and audit) from <code>ddao_controls</code> (canonical
-            ACF® vocabulary for the DDAO). This duality is what makes the assignment
+            ACF vocabulary for the DDAO). This duality is what makes the assignment
             legible internally AND defensible externally.{" "}
             <code>requires_human_review</code> stays constant, the DDAO validates the
             actual cadence before any commit.
@@ -244,8 +244,8 @@ export default async function AssignDdaoControlsToolPage({
         </Param>
         <Param name="ddao_controls" type="string[]">
           {fr
-            ? "Mêmes contrôles en vocabulaire canonique ACF®, codes ACF-CTRL-XXX, chacun rattaché à sa fiche de référence. Format prêt à coller dans le mandat (ACF-13)."
-            : "Same controls in canonical ACF® vocabulary, codes ACF-CTRL-XXX, each tied to its reference card. Ready to paste into the mandate (ACF-13)."}
+            ? "Mêmes contrôles en vocabulaire canonique ACF, codes ACF-CTRL-XXX, chacun rattaché à sa fiche de référence. Format prêt à coller dans le mandat (ACF-13)."
+            : "Same controls in canonical ACF vocabulary, codes ACF-CTRL-XXX, each tied to its reference card. Ready to paste into the mandate (ACF-13)."}
         </Param>
         <Param name="total_count" type="number">
           {fr

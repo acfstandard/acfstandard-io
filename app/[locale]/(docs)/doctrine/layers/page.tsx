@@ -64,8 +64,8 @@ export default async function LayersPage({
       title={fr ? "Les 4 couches opérationnelles" : "The 4 operational layers"}
       description={
         fr
-          ? "ACF® se déploie sur quatre couches imbriquées (C1 → C4). Chaque couche a son propriétaire et son artefact attendu. Une organisation qui saute une couche obtient un déploiement instable : un C4 sans C1 est un outil sans mandat, un C1 sans C4 est une note sans observabilité."
-          : "ACF® deploys across four nested layers (C1 → C4). Each layer has its owner and expected artifact. Skipping a layer produces an unstable deployment: C4 without C1 is a tool without a mandate, C1 without C4 is a memo without observability."
+          ? "ACF se déploie sur quatre couches imbriquées (C1 → C4). Chaque couche a son propriétaire et son artefact attendu. Une organisation qui saute une couche obtient un déploiement instable : un C4 sans C1 est un outil sans mandat, un C1 sans C4 est une note sans observabilité."
+          : "ACF deploys across four nested layers (C1 → C4). Each layer has its owner and expected artifact. Skipping a layer produces an unstable deployment: C4 without C1 is a tool without a mandate, C1 without C4 is a memo without observability."
       }
       badge={fr ? "Doctrine" : "Doctrine"}
     >
@@ -85,7 +85,7 @@ export default async function LayersPage({
       <h2 id="information-flow">{fr ? "Flux d’information entre couches" : "Cross-layer information flow"}</h2>
       <p>
         {fr
-          ? "C1 produit la charte ; C2 la décline en objectifs ; C3 les instancie en mandats d’agent ; C4 instrumente les KPIs. À l’inverse, C4 remonte les KPIs à C3 pour ajuster les mandats ; C3 remonte les ajustements à C2 pour modifier les seuils ; C2 escalade à C1 quand un seuil de la charte est mis sous pression. C’est cette boucle qui rend le cadre vivant : P4."
+          ? "C1 produit la charte ; C2 la décline en objectifs ; C3 les instancie en mandats d’agent ; C4 instrumente les KPIs. À l’inverse, C4 remonte les KPIs à C3 pour ajuster les mandats ; C3 remonte les ajustements à C2 pour modifier les seuils ; C2 escalade à C1 quand un seuil de la charte est mis sous pression. C’est cette boucle qui rend le cadre de gouvernance vivant : P4."
           : "C1 produces the charter; C2 turns it into objectives; C3 instances them into agent mandates; C4 instruments the KPIs. Conversely, C4 escalates KPIs to C3 to tune mandates; C3 escalates adjustments to C2 to modify thresholds; C2 escalates to C1 when a charter threshold is under pressure. This loop is what keeps the framework alive: P4."}
       </p>
     </DocsPage>

@@ -18,8 +18,8 @@ const TOOLS: Tool[] = [
     badge: "REASON",
     kindEn: "Governance assessment",
     kindFr: "Évaluation de gouvernance",
-    blurbEn: "Turn a free-text use case into a structured ACF® assessment: principles, autonomy, fiches, obligations, first actions.",
-    blurbFr: "Transforme un cas d’usage en évaluation ACF® structurée : principes, autonomie, fiches, obligations, premières actions.",
+    blurbEn: "Turn a free-text use case into a structured ACF assessment: principles, autonomy, fiches, obligations, first actions.",
+    blurbFr: "Transforme un cas d’usage en évaluation ACF structurée : principes, autonomie, fiches, obligations, premières actions.",
   },
   {
     name: "acf.classify-agent",
@@ -42,8 +42,8 @@ const TOOLS: Tool[] = [
     badge: "REASON",
     kindEn: "Gap analysis",
     kindFr: "Analyse de gaps",
-    blurbEn: "What does ACF® say you should have that you don't? Gap analysis tied to the 4 principles, prioritised remediations.",
-    blurbFr: "Ce qu’ACF® dit que vous devriez avoir et que vous n’avez pas. Écarts rattachés aux 4 principes, remédiations priorisées.",
+    blurbEn: "What does ACF say you should have that you don't? Gap analysis tied to the 4 principles, prioritised remediations.",
+    blurbFr: "Ce qu’ACF dit que vous devriez avoir et que vous n’avez pas. Écarts rattachés aux 4 principes, remédiations priorisées.",
   },
   {
     name: "acf.map-ai-act-obligations",
@@ -66,7 +66,7 @@ const TOOLS: Tool[] = [
     badge: "REASON",
     kindEn: "Mandate audit",
     kindFr: "Audit de mandat",
-    blurbEn: "Audit an existing agent mandate against the ACF® reference: strengths, gaps, required additions for sign-off.",
+    blurbEn: "Audit an existing agent mandate against the ACF reference: strengths, gaps, required additions for sign-off.",
     blurbFr: "Audit d’un mandat d’agent existant : forces, manques, ajouts requis pour la signature.",
   },
   {
@@ -74,40 +74,40 @@ const TOOLS: Tool[] = [
     badge: "READ",
     kindEn: "Corpus search",
     kindFr: "Recherche corpus",
-    blurbEn: "Search the full ACF® corpus and rank resources by relevance to the question at hand.",
-    blurbFr: "Cherche dans tout le corpus ACF® et classe les ressources par pertinence vs la question posée.",
+    blurbEn: "Search the full ACF corpus and rank resources by relevance to the question at hand.",
+    blurbFr: "Cherche dans tout le corpus ACF et classe les ressources par pertinence vs la question posée.",
   },
   {
     name: "acf.fiche.lookup",
     badge: "READ",
     kindEn: "Fiche lookup",
     kindFr: "Lookup de fiche",
-    blurbEn: "Retrieve the canonical ACF® methodological card for a specific governance question, with example and related cards.",
-    blurbFr: "Retrouve la fiche méthodologique ACF® canonique pour une question donnée, avec exemple et fiches liées.",
+    blurbEn: "Retrieve the canonical ACF methodological card for a specific governance question, with example and related cards.",
+    blurbFr: "Retrouve la fiche méthodologique ACF canonique pour une question donnée, avec exemple et fiches liées.",
   },
   {
     name: "acf.regulation.article",
     badge: "READ",
     kindEn: "Regulator article",
     kindFr: "Article régulateur",
-    blurbEn: "Verified article text (AI Act, GDPR, DORA, NIS2, ISO 42001) + its operational translation into ACF® principles and fiches.",
-    blurbFr: "Texte d’article vérifié (AI Act, RGPD, DORA, NIS2, ISO 42001) + traduction opérationnelle en principes et fiches ACF®.",
+    blurbEn: "Verified article text (AI Act, GDPR, DORA, NIS2, ISO 42001) + its operational translation into ACF principles and fiches.",
+    blurbFr: "Texte d’article vérifié (AI Act, RGPD, DORA, NIS2, ISO 42001) + traduction opérationnelle en principes et fiches ACF.",
   },
   {
     name: "acf.glossary.define",
     badge: "READ",
     kindEn: "Term definition",
     kindFr: "Définition de terme",
-    blurbEn: "Canonical ACF® definitions: DDAO, Decision Sovereignty, autonomy transitions, kill switch, and the rest of the doctrine.",
-    blurbFr: "Définitions ACF® canoniques : DDAO, Souveraineté Décisionnelle, transitions d’autonomie, kill switch, le reste de la doctrine.",
+    blurbEn: "Canonical ACF definitions: DDAO, Decision Sovereignty, autonomy transitions, kill switch, and the rest of the doctrine.",
+    blurbFr: "Définitions ACF canoniques : DDAO, Souveraineté Décisionnelle, transitions d’autonomie, kill switch, le reste de la doctrine.",
   },
   {
     name: "acf.cite",
     badge: "READ",
     kindEn: "Citation",
     kindFr: "Citation",
-    blurbEn: "Properly formatted citation of ACF® in APA, MLA, Chicago, ISO 690 or BibTeX style for theses, filings, board memos.",
-    blurbFr: "Citation ACF® correctement formatée en APA, MLA, Chicago, ISO 690 ou BibTeX pour thèses, dépôts, notes au CA.",
+    blurbEn: "Properly formatted citation of ACF in APA, MLA, Chicago, ISO 690 or BibTeX style for theses, filings, board memos.",
+    blurbFr: "Citation ACF correctement formatée en APA, MLA, Chicago, ISO 690 ou BibTeX pour thèses, dépôts, notes au CA.",
   },
 ];
 
@@ -139,21 +139,20 @@ export default async function ToolsOverviewPage({
             Tous les outils sont <strong>déterministes</strong>. Lancez le même appel deux
             fois avec la même <code>doctrine_version</code> et vous obtenez exactement la
             même sortie (au timestamp près). C’est ce qui rend chaque réponse vérifiable
-            offline avec la clé publique Ed25519 d’ACF®.
+            offline avec la clé publique Ed25519 d’ACF.
           </>
         ) : (
           <>
             Every tool is <strong>deterministic</strong>. Run the same call twice against
             the same <code>doctrine_version</code> and you get exactly the same output
             (modulo the timestamp). That is what makes every reply verifiable offline
-            against the ACF® Ed25519 public key.
+            against the ACF Ed25519 public key.
           </>
         )}
       </Callout>
 
       <h2 id="reason-tools">
         {fr ? "Outils REASON" : "REASON tools"}{" "}
-        <span className="ml-2 font-mono text-base text-gold/70">×7</span>
       </h2>
       <p>
         {fr
@@ -169,11 +168,11 @@ export default async function ToolsOverviewPage({
           >
             <div className="flex items-center justify-between">
               <code className="font-mono text-sm font-semibold text-gold">{t.name}</code>
-              <span className="rounded border border-gold/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-gold/80">
+              <span className="rounded border border-gold/30 px-1.5 py-0.5 text-[14px] text-gold/80">
                 REASON
               </span>
             </div>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
+            <p className="mt-2 text-[14px] text-navy-50/50">
               {fr ? t.kindFr : t.kindEn}
             </p>
             <p className="mt-2 text-[14px] leading-relaxed text-navy-50/75">
@@ -185,12 +184,11 @@ export default async function ToolsOverviewPage({
 
       <h2 id="read-tools">
         {fr ? "Outils READ" : "READ tools"}{" "}
-        <span className="ml-2 font-mono text-base text-gold/70">×5</span>
       </h2>
       <p>
         {fr
-          ? "Les outils READ donnent un accès direct au corpus ACF® : fiches méthodologiques, articles régulateurs, glossaire. Idéaux pour qu’un agent puisse citer ACF® précisément dans une réponse à l’utilisateur."
-          : "READ tools give direct access to the ACF® corpus: methodological cards, regulator articles, glossary. Ideal for an agent to cite ACF® precisely in a user reply."}
+          ? "Les outils READ donnent un accès direct au corpus ACF : fiches méthodologiques, articles régulateurs, glossaire. Idéaux pour qu’un agent puisse citer ACF précisément dans une réponse à l’utilisateur."
+          : "READ tools give direct access to the ACF corpus: methodological cards, regulator articles, glossary. Ideal for an agent to cite ACF precisely in a user reply."}
       </p>
       <div className="not-prose mt-4 grid gap-3 md:grid-cols-2">
         {read.map((t) => (
@@ -201,11 +199,11 @@ export default async function ToolsOverviewPage({
           >
             <div className="flex items-center justify-between">
               <code className="font-mono text-sm font-semibold text-gold">{t.name}</code>
-              <span className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-navy-50/60">
+              <span className="rounded border border-white/20 px-1.5 py-0.5 text-[14px] text-navy-50/60">
                 READ
               </span>
             </div>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-navy-50/50">
+            <p className="mt-2 text-[14px] text-navy-50/50">
               {fr ? t.kindFr : t.kindEn}
             </p>
             <p className="mt-2 text-[14px] leading-relaxed text-navy-50/75">
@@ -220,8 +218,8 @@ export default async function ToolsOverviewPage({
       </h2>
       <p>
         {fr
-          ? "Quel que soit l’outil, la sortie embarque les mêmes champs de traçabilité, c’est le contrat d’audit d’ACF®."
-          : "Whichever tool, the output embeds the same traceability fields, this is ACF®'s audit contract."}
+          ? "Quel que soit l’outil, la sortie embarque les mêmes champs de traçabilité, c’est le contrat d’audit d’ACF."
+          : "Whichever tool, the output embeds the same traceability fields, this is ACF's audit contract."}
       </p>
       <ul>
         <li>

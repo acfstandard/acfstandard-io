@@ -72,8 +72,8 @@ export default async function KillSwitchPage({
       title={fr ? "Protocole d’arrêt à trois niveaux" : "Three-level kill switch protocol"}
       description={
         fr
-          ? "Un mécanisme d’arrêt agentique efficace n’est pas un simple interrupteur. ACF® spécifie trois niveaux d’interruption avec des temps de réponse mesurés et des procédures d’escalade définies. La fiche ACF-07 (Kill Switch) documente leur mise en œuvre. La fiche ACF-P7 (Test du Dispositif d’Arrêt) l’éprouve chaque trimestre."
-          : "An effective agentic shutdown mechanism is not a single switch. ACF® specifies three interruption levels with measured response times and defined escalation procedures. Card ACF-07 (Kill Switch) documents implementation. Card ACF-P7 (Stop Mechanism Test) tests it every quarter."
+          ? "Un mécanisme d’arrêt agentique efficace n’est pas un simple interrupteur. ACF spécifie trois niveaux d’interruption avec des temps de réponse mesurés et des procédures d’escalade définies. La fiche ACF-07 (Kill Switch) documente leur mise en œuvre. La fiche ACF-P7 (Test du Dispositif d’Arrêt) l’éprouve chaque trimestre."
+          : "An effective agentic shutdown mechanism is not a single switch. ACF specifies three interruption levels with measured response times and defined escalation procedures. Card ACF-07 (Kill Switch) documents implementation. Card ACF-P7 (Stop Mechanism Test) tests it every quarter."
       }
       badge={fr ? "Doctrine" : "Doctrine"}
     >
@@ -113,8 +113,8 @@ export default async function KillSwitchPage({
       <h2 id="design-pattern">{fr ? "Patron d’implémentation" : "Implementation pattern"}</h2>
       <p>
         {fr
-          ? "Les trois niveaux ne sont pas trois interrupteurs distincts mais un même mécanisme avec trois modes. L’implémentation canonique ACF® place un broker entre l’agent et ses outils, toute action de l’agent passe par ce broker, qui peut être basculé en mode L1/L2/L3 par un appel API authentifié (ou un signal système pour L3). Cette architecture permet à la fois la rapidité (le broker ne fait pas de logique métier) et la testabilité (le broker expose une métrique du nombre d’actions en cours)."
-          : "The three levels are not three distinct switches but the same mechanism with three modes. The canonical ACF® implementation places a broker between the agent and its tools, every agent action goes through this broker, which can be flipped to L1/L2/L3 mode via an authenticated API call (or a system signal for L3). This architecture delivers both speed (the broker carries no business logic) and testability (the broker exposes a metric of in-flight actions)."}
+          ? "Les trois niveaux ne sont pas trois interrupteurs distincts mais un même mécanisme avec trois modes. L’implémentation canonique ACF place un broker entre l’agent et ses outils, toute action de l’agent passe par ce broker, qui peut être basculé en mode L1/L2/L3 par un appel API authentifié (ou un signal système pour L3). Cette architecture permet à la fois la rapidité (le broker ne fait pas de logique métier) et la testabilité (le broker expose une métrique du nombre d’actions en cours)."
+          : "The three levels are not three distinct switches but the same mechanism with three modes. The canonical ACF implementation places a broker between the agent and its tools, every agent action goes through this broker, which can be flipped to L1/L2/L3 mode via an authenticated API call (or a system signal for L3). This architecture delivers both speed (the broker carries no business logic) and testability (the broker exposes a metric of in-flight actions)."}
       </p>
 
       <h2 id="quarterly-drill">{fr ? "Exercice trimestriel" : "Quarterly drill"}</h2>

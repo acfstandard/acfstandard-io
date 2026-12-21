@@ -31,11 +31,11 @@ export default async function WhitepaperPage({
 
   return (
     <DocsPage
-      title={fr ? "Livre blanc ACF® V2.1" : "ACF® Whitepaper V2.1"}
+      title={fr ? "Livre blanc ACF V2.1" : "ACF Whitepaper V2.1"}
       description={
         fr
-          ? "Govern. Measure. Prove. Decision Trust Infrastructure pour la décision agentique : 4 principes, 4 couches, autonomie déléguée et maturité N0 à N3, DDAO, 45 fiches, correspondance avec cinq référentiels, ACF Sovereignty Score™, signature Ed25519."
-          : "Govern. Measure. Prove. Decision Trust Infrastructure for agentic decisions: 4 principles, 4 layers, delegated autonomy and N0 to N3 maturity, DDAO, 45 cards, mapping to five standards, ACF Sovereignty Score™, Ed25519 signature."
+          ? "Govern. Measure. Prove. Decision Trust Infrastructure pour la décision agentique : 4 principes, 4 couches, autonomie déléguée et maturité N0 à N3, DDAO, 45 fiches, correspondance avec cinq référentiels, ACF Sovereignty Score, signature Ed25519."
+          : "Govern. Measure. Prove. Decision Trust Infrastructure for agentic decisions: 4 principles, 4 layers, delegated autonomy and N0 to N3 maturity, DDAO, 45 cards, mapping to five standards, ACF Sovereignty Score, Ed25519 signature."
       }
       badge={fr ? "Document" : "Document"}
     >

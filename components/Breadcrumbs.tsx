@@ -4,28 +4,34 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import { docsNav } from "@/lib/docs-nav";
 
-export function Breadcrumbs() {
+// Le fil d'Ariane ; une page hors du menu latéral prend sa rubrique dans `fallback`
+export function Breadcrumbs({ fallback }: { fallback?: string }) {
   const locale = useLocale() as "en" | "fr";
   const pathname = usePathname();
+  const group = docsNav.find((g) => g.items.some((i) => i.href === pathname));
+  const item = group?.items.find((i) => i.href === pathname);
+  const section = group?.title[locale] ?? fallback;
+  if (!section) return null;
 
-  for (const group of docsNav) {
-    const item = group.items.find((i) => i.href === pathname);
-    if (item) {
-      return (
-        <nav
-          aria-label="Breadcrumbs"
-          className="mb-6 flex items-center gap-2 font-mono text-xs text-navy-50/50"
-        >
-          <Link href="/" className="hover:text-gold">
-            acfstandard.io
+  return (
+    <nav aria-label={locale === "fr" ? "Fil d’Ariane" : "Breadcrumbs"} className="mb-5 text-[15px] text-gr">
+      <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <li>
+          <Link href="/" className="hover:text-white">
+            {locale === "fr" ? "Accueil" : "Home"}
           </Link>
-          <span>/</span>
-          <span>{group.title[locale]}</span>
-          <span>/</span>
-          <span className="text-navy-50">{item.title[locale]}</span>
-        </nav>
-      );
-    }
-  }
-  return null;
+        </li>
+        <li aria-hidden="true" className="text-white/30">/</li>
+        <li className={item ? "" : "text-gr-2"}>{section}</li>
+        {item && (
+          <>
+            <li aria-hidden="true" className="text-white/30">/</li>
+            <li aria-current="page" className="text-gr-2">
+              {item.title[locale]}
+            </li>
+          </>
+        )}
+      </ol>
+    </nav>
+  );
 }

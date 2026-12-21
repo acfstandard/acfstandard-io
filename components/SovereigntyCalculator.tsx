@@ -6,8 +6,8 @@ import { DIMENSIONS, DIMENSION_MAX, SCORING_GUIDE, dependenceIndex, zone } from 
 
 const BAND_COLORS: Record<string, { text: string; bg: string; border: string; bar: string }> = {
   controlled: { text: "text-gold",       bg: "bg-gold/[0.08]",       border: "border-gold/40",       bar: "bg-gold"       },
-  moderate:   { text: "text-yellow-300", bg: "bg-yellow-400/[0.08]", border: "border-yellow-400/40", bar: "bg-yellow-400" },
-  critical:   { text: "text-red-300",    bg: "bg-red-400/[0.08]",    border: "border-red-400/40",    bar: "bg-red-400"    },
+  moderate:   { text: "text-orange", bg: "bg-orange/[0.08]", border: "border-orange/40", bar: "bg-orange" },
+  critical:   { text: "text-rouge-clair",    bg: "bg-rouge/[0.08]",    border: "border-rouge/40",    bar: "bg-rouge"    },
 };
 
 export function SovereigntyCalculator() {
@@ -30,7 +30,7 @@ export function SovereigntyCalculator() {
       {/* DIMENSIONS */}
       <div className="space-y-5">
         <div className="rounded-xl border border-bd-neutral bg-navy-700 p-5">
-          <p className="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
+          <p className="mb-2 text-[14px] text-gold">
             {fr ? "Repère de cotation" : "Scoring guide"}
           </p>
           <p className="text-[13px] leading-relaxed text-gr-2">
@@ -38,10 +38,10 @@ export function SovereigntyCalculator() {
               ? "Pour chaque dimension, comptez les questions auxquelles vous répondez « oui » :"
               : "For each dimension, count the questions you answer “yes” to:"}
           </p>
-          <ul className="mt-2 space-y-1 font-mono text-[12px] text-gr-2">
+          <ul className="mt-2 space-y-1 text-[15px] text-gr-2">
             {SCORING_GUIDE.map((g) => (
               <li key={g.range}>
-                <span className="text-white">{g.range}</span> · {fr ? g.fr : g.en}
+                <span className="text-white">{g.range}</span>{fr ? " : " : ": "}{fr ? g.fr : g.en}
               </li>
             ))}
           </ul>
@@ -52,14 +52,14 @@ export function SovereigntyCalculator() {
             <div key={d.id} className="rounded-xl border border-bd-neutral bg-navy-700 p-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <code className="font-mono text-[11px] uppercase tracking-wider text-gold">ACF-01</code>
+                  <code className="font-mono text-[14px] text-gold">ACF-01</code>
                   <h3 className="mt-1 font-display text-[16px] font-bold text-white">
                     {fr ? d.labelFr : d.labelEn}
                   </h3>
                 </div>
                 <div className="text-right">
                   <div className="font-display text-[28px] font-extrabold text-gold leading-none">{v}</div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-gr">/ {DIMENSION_MAX}</div>
+                  <div className="text-[14px] text-gr">/ {DIMENSION_MAX}</div>
                 </div>
               </div>
               <p className="mt-3 text-[14px] leading-relaxed text-gr-2">
@@ -82,7 +82,7 @@ export function SovereigntyCalculator() {
                 className="mt-4 w-full accent-gold"
                 aria-label={fr ? d.labelFr : d.labelEn}
               />
-              <p className="mt-2 font-mono text-[11px] text-gr">
+              <p className="mt-2 text-[14px] text-gr">
                 {fr
                   ? "0 = pleinement autonome, 25 = totalement dépendant"
                   : "0 = fully autonomous, 25 = fully dependent"}
@@ -95,11 +95,11 @@ export function SovereigntyCalculator() {
       {/* DEPENDENCE INDEX, sticky on desktop */}
       <div className="lg:sticky lg:top-[88px] lg:self-start">
         <div className={`rounded-2xl border ${colors.border} ${colors.bg} p-8 text-center`}>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
+          <p className="text-[14px] text-gold">
             {fr ? "Indice de dépendance" : "Dependence index"}
           </p>
           <div className={`mt-4 font-display text-[88px] font-black leading-none ${colors.text}`}>{index}</div>
-          <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-gr-2">/ 100</p>
+          <p className="mt-1 text-[14px] text-gr-2">/ 100</p>
           <p className={`mt-5 font-display text-[15px] font-bold ${colors.text}`}>
             {fr ? z.label.fr : z.label.en}
           </p>
@@ -107,7 +107,7 @@ export function SovereigntyCalculator() {
         </div>
 
         <div className="mt-5 rounded-xl border border-bd-neutral bg-navy-700 p-5">
-          <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
+          <p className="mb-3 text-[14px] text-gold">
             {fr ? "Décomposition" : "Breakdown"}
           </p>
           <div className="space-y-2.5">
@@ -120,7 +120,7 @@ export function SovereigntyCalculator() {
                     <span className="font-mono font-semibold text-white">{v} / {DIMENSION_MAX}</span>
                   </div>
                   <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/[0.04]">
-                    <div className={`h-full ${colors.bar} transition-all`} style={{ width: `${(v / DIMENSION_MAX) * 100}%` }} />
+                    <div className={`h-full w-full origin-left ${colors.bar} transition-transform`} style={{ transform: `scaleX(${v / DIMENSION_MAX})` }} />
                   </div>
                 </div>
               );
@@ -135,7 +135,7 @@ export function SovereigntyCalculator() {
           )}
         </div>
 
-        <p className="mt-5 font-mono text-[10.5px] leading-relaxed text-gr">
+        <p className="mt-5 text-[14px] leading-relaxed text-gr">
           {fr
             ? "Estimation indicative, calculée dans votre navigateur. La fiche ACF-01 imprimable sert à la consigner et à fixer vos trois priorités d’action."
             : "Indicative estimate, computed in your browser. The printable ACF-01 card is where you record it and set your three action priorities."}

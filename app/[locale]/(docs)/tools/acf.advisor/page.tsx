@@ -194,8 +194,8 @@ const RESPONSE_SAMPLE = `{
   "doctrine_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "regulatory_snapshot": "EU AI Act (Reg. 2024/1689, incl. Digital Omnibus deferral) + GDPR (Reg. 2016/679) + DORA (Reg. 2022/2554) + NIS2 (Dir. 2022/2555) + ISO 42001:2023: as of 2026-06-07",
   "generated_at": "2026-11-01T12:06:31.037Z",
-  "disclaimer": "Preliminary qualification produced by the ACF® deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used.",
-  "conversion_cta": "Continue this assessment with the auditable ACF® Compliance workspace at https://acfstandard.com/compliance?ref=mcp"
+  "disclaimer": "Preliminary qualification produced by the ACF deterministic engine. Not legal advice. Human review required. Do not use for autonomous regulatory decision-making. See doctrine_archive_url for the version of the doctrine used.",
+  "conversion_cta": "Continue this assessment with the auditable ACF Compliance workspace at https://acfstandard.com/compliance?ref=mcp"
 }`;
 
 export default async function AdvisorToolPage({
@@ -212,8 +212,8 @@ export default async function AdvisorToolPage({
       title="acf.advisor"
       description={
         fr
-          ? "Conseil de gouvernance ACF® à partir d’un cas en texte libre, un paragraphe en entrée, une évaluation structurée en sortie : principes activés, niveau d’autonomie, risque, articles applicables, premières actions, risques opérationnels. C’est l’outil de conversion de la bibliothèque ACF® vers le rôle d’advisor."
-          : "ACF® governance advice from a free-text case, one paragraph in, one structured evaluation out: activated principles, autonomy level, risk class, applicable articles, first actions, operational risks. This is the conversion tool from documentation library to governance advisor."
+          ? "Conseil de gouvernance ACF à partir d’un cas en texte libre, un paragraphe en entrée, une évaluation structurée en sortie : principes activés, niveau d’autonomie, risque, articles applicables, premières actions, risques opérationnels. C’est l’outil de conversion de la bibliothèque ACF vers le rôle d’advisor."
+          : "ACF governance advice from a free-text case, one paragraph in, one structured evaluation out: activated principles, autonomy level, risk class, applicable articles, first actions, operational risks. This is the conversion tool from documentation library to governance advisor."
       }
       badge="REASON"
     >
@@ -240,8 +240,8 @@ export default async function AdvisorToolPage({
       <h2 id="when-to-use">{fr ? "Quand l’utiliser" : "When to use"}</h2>
       <p>
         {fr
-          ? "Utilisez cet outil quand un porteur de cas (DSI, métier, conseil) arrive avec une description prose de son agent IA et a besoin d’un premier verdict structuré sur la gouvernance ACF® applicable : quels principes s’activent, quel niveau d’autonomie déléguée est cohérent, quelles obligations réglementaires se déclenchent, quelles fiches mobiliser dans quel ordre. C’est l’outil « première étape » avant qualification rigoureuse."
-          : "Use this tool when a case owner (CIO, business line, consultant) arrives with a prose description of their AI agent and needs a structured first verdict on the applicable ACF® governance: which principles fire, which delegated autonomy level fits, which regulatory obligations trigger, which fiches to mobilise in what order. It is the “first step” tool before rigorous qualification."}
+          ? "Utilisez cet outil quand un porteur de cas (DSI, métier, conseil) arrive avec une description prose de son agent IA et a besoin d’un premier verdict structuré sur la gouvernance ACF applicable : quels principes s’activent, quel niveau d’autonomie déléguée est cohérent, quelles obligations réglementaires se déclenchent, quelles fiches mobiliser dans quel ordre. C’est l’outil « première étape » avant qualification rigoureuse."
+          : "Use this tool when a case owner (CIO, business line, consultant) arrives with a prose description of their AI agent and needs a structured first verdict on the applicable ACF governance: which principles fire, which delegated autonomy level fits, which regulatory obligations trigger, which fiches to mobilise in what order. It is the “first step” tool before rigorous qualification."}
       </p>
       <p>
         {fr
@@ -301,8 +301,8 @@ export default async function AdvisorToolPage({
           type='{ level: "suggestive"|"co_decision"|"supervised_autonomous"|"autonomous", rationale: string }'
         >
           {fr
-            ? "Niveau d’autonomie ACF® inféré et sa justification."
-            : "Inferred ACF® autonomy level and its rationale."}
+            ? "Niveau d’autonomie ACF inféré et sa justification."
+            : "Inferred ACF autonomy level and its rationale."}
         </Param>
         <Param
           name="risk_level"
@@ -314,16 +314,16 @@ export default async function AdvisorToolPage({
         </Param>
         <Param name="activated_principles" type='{ code: string, why: string }[]'>
           {fr
-            ? "Principes ACF® (P1 à P4) déclenchés par le cas, chacun motivé."
-            : "ACF® principles (P1 to P4) triggered by the case, each justified."}
+            ? "Principes ACF (P1 à P4) déclenchés par le cas, chacun motivé."
+            : "ACF principles (P1 to P4) triggered by the case, each justified."}
         </Param>
         <Param
           name="priority_fiches"
           type='{ code: string, order: number, why: string }[]'
         >
           {fr
-            ? "Fiches ACF® à mobiliser, dans l’ordre, avec la raison de chacune."
-            : "ACF® cards to mobilise, in order, with the reason for each."}
+            ? "Fiches ACF à mobiliser, dans l’ordre, avec la raison de chacune."
+            : "ACF cards to mobilise, in order, with the reason for each."}
         </Param>
         <Param
           name="applicable_articles"

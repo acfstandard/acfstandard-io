@@ -48,11 +48,11 @@ async def main():
 asyncio.run(main())`;
 
 const RESPONSE_SAMPLE = `{
-  "citation": "Dorange, V. (2026). Agentic Commerce Framework® (ACF®): acf://fiche/ACF-04. ACF Standard. https://acfstandard.com/toolkit/en/ACF-04_agentic-constitution.pdf",
+  "citation": "Dorange, V. (2026). Agentic Commerce Framework (ACF): acf://fiche/ACF-04. ACF Standard. https://acfstandard.com/toolkit/en/ACF-04_agentic-constitution.pdf",
   "structured": {
     "author": "Dorange, V.",
     "year": "2026",
-    "title": "Agentic Commerce Framework® (ACF®): acf://fiche/ACF-04",
+    "title": "Agentic Commerce Framework (ACF): acf://fiche/ACF-04",
     "url": "https://acfstandard.com/toolkit/en/ACF-04_agentic-constitution.pdf"
   }
 }`;
@@ -71,8 +71,8 @@ export default async function CiteToolPage({
       title="acf.cite"
       description={
         fr
-          ? "Génère une citation académique d’une ressource ACF® dans le style demandé : APA, MLA, Chicago, ISO 690 ou BibTeX. URI en entrée, citation formatée + version structurée en sortie."
-          : "Generates an academic citation of an ACF® resource in the requested style: APA, MLA, Chicago, ISO 690 or BibTeX. URI in, formatted citation + structured version out."
+          ? "Génère une citation académique d’une ressource ACF dans le style demandé : APA, MLA, Chicago, ISO 690 ou BibTeX. URI en entrée, citation formatée + version structurée en sortie."
+          : "Generates an academic citation of an ACF resource in the requested style: APA, MLA, Chicago, ISO 690 or BibTeX. URI in, formatted citation + structured version out."
       }
       badge="READ"
     >
@@ -99,8 +99,8 @@ export default async function CiteToolPage({
       <h2 id="when-to-use">{fr ? "Quand l’utiliser" : "When to use"}</h2>
       <p>
         {fr
-          ? "Utilisez cet outil quand un livrable doit référencer ACF® de manière formelle : une thèse universitaire, un dossier de conformité soumis à un régulateur, un mémo board, un papier académique. Une citation maison dérive, versions, dates, attributions, et fait perdre la traçabilité. L’outil garantit que toutes les citations d’une même ressource pointent vers la même version figée."
-          : "Use this tool when a deliverable must reference ACF® formally: a university thesis, a compliance filing submitted to a regulator, a board memo, an academic paper. A hand-rolled citation drifts, versions, dates, attribution, and traceability breaks. The tool guarantees that every citation of a given resource points at the same frozen version."}
+          ? "Utilisez cet outil quand un livrable doit référencer ACF de manière formelle : une thèse universitaire, un dossier de conformité soumis à un régulateur, un mémo board, un papier académique. Une citation maison dérive, versions, dates, attributions, et fait perdre la traçabilité. L’outil garantit que toutes les citations d’une même ressource pointent vers la même version figée."
+          : "Use this tool when a deliverable must reference ACF formally: a university thesis, a compliance filing submitted to a regulator, a board memo, an academic paper. A hand-rolled citation drifts, versions, dates, attribution, and traceability breaks. The tool guarantees that every citation of a given resource points at the same frozen version."}
       </p>
       <p>
         {fr
@@ -111,8 +111,8 @@ export default async function CiteToolPage({
       <h2 id="inputs">{fr ? "Paramètres d’entrée" : "Input parameters"}</h2>
       <p>
         {fr
-          ? "Trois champs. La ressource est désignée par son URI ACF® (acf://…), pas par un slug humain : c’est ce qui assure la stabilité de la citation à travers le temps."
-          : "Three fields. The resource is addressed by its ACF® URI (acf://…), not by a human slug: this is what keeps the citation stable over time."}
+          ? "Trois champs. La ressource est désignée par son URI ACF (acf://…), pas par un slug humain : c’est ce qui assure la stabilité de la citation à travers le temps."
+          : "Three fields. The resource is addressed by its ACF URI (acf://…), not by a human slug: this is what keeps the citation stable over time."}
       </p>
       <ParamGroup>
         <Param name="uri" type="string (acf://…)" required>

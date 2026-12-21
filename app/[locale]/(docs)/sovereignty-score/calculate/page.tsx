@@ -15,7 +15,7 @@ export default async function CalculatePage({
 
   return (
     <DocsPage
-      title={fr ? "Calculez votre ACF Sovereignty Score™" : "Calculate your ACF Sovereignty Score™"}
+      title={fr ? "Calculez votre ACF Sovereignty Score" : "Calculate your ACF Sovereignty Score"}
       description={
         fr
           ? "Notez chacune des 4 dimensions de dépendance de la fiche ACF-01, de 0 à 25, en vous aidant de ses deux questions. L’indice et sa zone se mettent à jour à chaque réglage. Aucune donnée ne quitte votre navigateur."

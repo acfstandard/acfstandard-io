@@ -1,472 +1,225 @@
+import type { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Topbar } from "@/components/Topbar";
-import { HeroVisual } from "@/components/HeroVisual";
+import { Footer } from "@/components/Footer";
+import { Ciel } from "@/components/Ciel";
+import { CodeBlock, highlight } from "@/components/CodeBlock";
 
 type Params = { locale: string };
 
-export default async function Home({ params }: { params: Promise<Params> }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-  const t = await getTranslations("home");
-  const tn = await getTranslations("nav");
-  const tt = await getTranslations("tools");
-
-  const rich = {
-    code: (chunks: React.ReactNode) => (
-      <code className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.875em] font-medium text-gold">
-        {chunks}
-      </code>
-    ),
-    strong: (chunks: React.ReactNode) => (
-      <strong className="font-semibold text-white">{chunks}</strong>
-    ),
-  };
-
-  const tools: [string, string][] = [
-    ["acf.advisor", tt("advisor")],
-    ["acf.classify-agent", tt("classifyAgent")],
-    ["acf.assess-autonomy", tt("assessAutonomy")],
-    ["acf.identify-governance-gaps", tt("identifyGovernanceGaps")],
-    ["acf.map-ai-act-obligations", tt("mapAiActObligations")],
-    ["acf.assign-ddao-controls", tt("assignDdaoControls")],
-    ["acf.evaluate-agent-mandate", tt("evaluateAgentMandate")],
-    ["acf.map-to-standards", tt("mapToStandards")],
-  ];
-
-  return (
-    <>
-      <Topbar
-        labels={{
-          github: tn("github"),
-          docs: tn("docs"),
-          tools: tn("tools"),
-          signatures: tn("signatures"),
-          whitepaper: tn("whitepaper"),
-        }}
-      />
-
-      {/* ═══ HERO ═══ */}
-      <section className="relative overflow-hidden">
-        {/* Gold grid backdrop */}
-        <div
-          className="absolute inset-0 opacity-60"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(201,168,76,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.05) 1px,transparent 1px)",
-            backgroundSize: "60px 60px",
-            maskImage:
-              "radial-gradient(ellipse 90% 80% at 50% 50%,black 20%,transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 90% 80% at 50% 50%,black 20%,transparent 100%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-page px-6 pb-16 pt-10 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-bd bg-gold-dim px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-gold">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />
-                {t("tagline")}
-              </div>
-              <h1 className="display-h1 mt-6 text-[clamp(40px,5vw,72px)] text-white">
-                {t("title1")}
-                <br />
-                <span className="text-gold">{t("title2")}</span>
-                <span className="acf-cursor" />
-              </h1>
-              <p className="mt-6 max-w-2xl font-display text-[18px] font-semibold leading-[1.5] text-white md:text-[20px]">
-                {t("subhero")}
-              </p>
-              <p className="mt-6 max-w-2xl text-[15.5px] leading-[1.75] text-gr-2">
-                {t.rich("intro_p1", rich)}
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3.5">
-                <Link
-                  href="/docs/quickstart"
-                  className="inline-flex items-center gap-2 rounded-lg bg-gold px-7 py-3.5 font-display text-[14px] font-bold text-navy-900 transition hover:bg-gold-light hover:shadow-[0_8px_30px_var(--gold-glow)]"
-                >
-                  {t("cta_primary")}
-                </Link>
-                <Link
-                  href="/why-acf"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.18] px-7 py-3.5 font-display text-[14px] font-semibold text-white transition hover:border-gold hover:text-gold"
-                >
-                  {locale === "fr" ? "Pourquoi ACF en 90 s →" : "Why ACF in 90 s →"}
-                </Link>
-              </div>
-            </div>
-
-            {/* Animated hero visual, central ACF orb + 4 satellites, .com style */}
-            <div className="hidden lg:block">
-              <HeroVisual />
-            </div>
-          </div>
-
-          {/* Stats row */}
-          <div className="mt-14 grid grid-cols-2 overflow-hidden rounded-xl border border-bd bg-navy-700/50 md:grid-cols-4">
-            {[
-              { value: "13", label: locale === "fr" ? "Outils MCP" : "MCP tools" },
-              { value: "79", label: locale === "fr" ? "Ressources MCP" : "MCP resources" },
-              { value: "45", label: locale === "fr" ? "Fiches du toolkit" : "Toolkit cards" },
-              { value: "Ed25519", label: locale === "fr" ? "Doctrine signée" : "Signed doctrine" },
-            ].map((s, i) => (
-              <div
-                key={s.label}
-                className={`px-3 py-5 text-center transition hover:bg-gold-dim ${i < 3 ? "border-r border-bd" : ""} ${i >= 2 ? "border-t border-bd md:border-t-0" : ""}`}
-              >
-                <div className="font-display text-[28px] font-extrabold leading-none text-gold md:text-[32px]">
-                  {s.value}
-                </div>
-                <div className="mt-2 font-mono text-[10px] uppercase tracking-wider text-gr">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ ACF HIERARCHY ═══ */}
-      <section className="border-y border-bd-neutral">
-        <div className="mx-auto max-w-page px-6 py-16 lg:px-8">
-          <p className="eyebrow mb-3 text-center">
-            {locale === "fr" ? "Une infrastructure, quatre manifestations" : "One infrastructure, four manifestations"}
-          </p>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-display text-[clamp(22px,2.5vw,32px)] font-bold leading-[1.2] text-white">
-              {locale === "fr"
-                ? "ACF® est le standard. Tout le reste en est une manifestation."
-                : "ACF® is the standard. Everything else is a manifestation of it."}
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-3 md:grid-cols-4">
-            {[
-              {
-                key: "score",
-                role: locale === "fr" ? "La métrique" : "The metric",
-                name: "ACF Sovereignty Score™",
-                desc: locale === "fr" ? "Indice 0-100 de dépendance, sur 4 dimensions : technologique, acquisition, décisionnelle, financière (fiche ACF-01)." : "0-100 dependence index across 4 dimensions: technological, acquisition, decisional, financial (card ACF-01).",
-                href: "/sovereignty-score",
-              },
-              {
-                key: "compliance",
-                role: locale === "fr" ? "La preuve" : "The proof",
-                name: "ACF Compliance",
-                desc: locale === "fr" ? "La plateforme qui produit la trace de chaque décision, vérifiable indépendamment. Registre signé Ed25519, empreintes SHA-256." : "The platform that produces the trace of every decision, independently verifiable. Ed25519-signed register, SHA-256 hashes.",
-                href: "https://compliance.acfstandard.com",
-                external: true,
-              },
-              {
-                key: "mcp",
-                role: locale === "fr" ? "Le moteur" : "The engine",
-                name: "acf-mcp",
-                desc: locale === "fr" ? "Serveur MCP officiel. 13 outils, 79 ressources, doctrine signée Ed25519." : "Official MCP server. 13 tools, 79 resources, Ed25519-signed doctrine.",
-                href: "/docs/introduction",
-              },
-              {
-                key: "doctrine",
-                role: locale === "fr" ? "La doctrine" : "The doctrine",
-                name: locale === "fr" ? "45 fiches × 4 principes × 4 niveaux d’autonomie" : "45 cards × 4 principles × 4 autonomy levels",
-                desc: locale === "fr" ? "Le corpus opérationnel. Cartographié sur AI Act / ISO 42001 / NIST / RGPD / COBIT." : "The operational corpus. Mapped to AI Act / ISO 42001 / NIST / GDPR / COBIT.",
-                href: "/doctrine/principles",
-              },
-            ].map((m) => {
-              const inner = (
-                <>
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
-                    {m.role}
-                  </p>
-                  <h3 className="mt-2.5 font-display text-[15px] font-bold leading-tight text-white">
-                    {m.name}
-                  </h3>
-                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-gr-2">{m.desc}</p>
-                </>
-              );
-              return m.external ? (
-                <a
-                  key={m.key}
-                  href={m.href}
-                  target="_blank"
-                  rel="noopener"
-                  className="group rounded-xl border border-bd-neutral bg-navy-700 p-5 transition hover:-translate-y-1 hover:border-gold"
-                >
-                  {inner}
-                </a>
-              ) : (
-                <Link
-                  key={m.key}
-                  href={m.href as never}
-                  className="group rounded-xl border border-bd-neutral bg-navy-700 p-5 transition hover:-translate-y-1 hover:border-gold"
-                >
-                  {inner}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ WHY ACF EXECUTIVE STRIP ═══ */}
-      <section className="border-y border-bd bg-navy-800">
-        <div className="mx-auto max-w-page px-6 py-12 lg:px-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex-1">
-              <p className="eyebrow mb-2">
-                {locale === "fr" ? "Pour les dirigeants" : "For executives"}
-              </p>
-              <p className="text-[16px] leading-[1.65] text-gr-2 md:text-[17px]">
-                {locale === "fr"
-                  ? "« Montrez-moi, maintenant, la trace cryptographique de la décision prise par votre agent IA à 3h14 du matin. » : Votre auditeur, le 2 décembre 2027."
-                  : "“Show me, right now, the cryptographic trace of the decision your AI agent took at 3:14 AM.”: Your auditor, December 2, 2027."}
-              </p>
-            </div>
-            <Link
-              href="/why-acf"
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-gold px-6 py-3 font-display text-[13.5px] font-bold text-gold transition hover:bg-gold hover:text-navy-900"
-            >
-              {locale === "fr" ? "Pourquoi ACF existe →" : "Why ACF exists →"}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ SOVEREIGNTY SCORE™ HIGHLIGHT ═══ */}
-      <section className="border-y border-bd bg-gradient-to-b from-navy-800 to-navy-900">
-        <div className="mx-auto max-w-page px-6 py-20 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
-            <div>
-              <p className="eyebrow mb-4">
-                {locale === "fr" ? "Le KPI manquant" : "The missing KPI"}
-              </p>
-              <h2 className="display-h2 text-[clamp(28px,3.5vw,46px)] text-white">
-                ACF Sovereignty Score
-                <span className="ml-1 align-super font-mono text-[0.5em] text-gold">™</span>
-              </h2>
-              <div className="mt-3.5 h-[3px] w-11 bg-gradient-to-r from-gold to-transparent" />
-              <p className="mt-7 max-w-xl text-[16px] leading-[1.75] text-gr-2">
-                {locale === "fr"
-                  ? "Tout le monde mesure son ROI, son NPS, son CAC. Personne ne mesure la souveraineté décisionnelle conservée sur ses agents IA. C’est exactement ce sur quoi les régulateurs vont demander des comptes à partir de décembre 2027."
-                  : "Every organisation measures its ROI, NPS, CAC. None measures the decisional sovereignty retained over its AI agents. That is exactly what regulators will start asking for from December 2027."}
-              </p>
-              <p className="mt-3 max-w-xl text-[16px] leading-[1.75] text-gr-2">
-                {locale === "fr" ? (
-                  <>
-                    Le <strong className="font-semibold text-white">ACF Sovereignty Score™</strong>{" "}
-                    mesure en 0-100 la dépendance de l’organisation sur 4 dimensions,
-                    technologique, acquisition, décisionnelle et financière, avant
-                    toute automatisation.
-                  </>
-                ) : (
-                  <>
-                    The <strong className="font-semibold text-white">ACF Sovereignty Score™</strong>{" "}
-                    measures on 0-100 the organisation’s dependence across 4 dimensions,
-                    technological, acquisition, decisional and financial, before any
-                    automation.
-                  </>
-                )}
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3.5">
-                <Link
-                  href="/sovereignty-score/calculate"
-                  className="inline-flex items-center gap-2 rounded-lg bg-gold px-7 py-3.5 font-display text-[14px] font-bold text-navy-900 transition hover:bg-gold-light hover:shadow-[0_8px_30px_var(--gold-glow)]"
-                >
-                  {locale === "fr" ? "Calculer le mien →" : "Calculate mine →"}
-                </Link>
-                <Link
-                  href="/sovereignty-score"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.18] px-7 py-3.5 font-display text-[14px] font-semibold text-white transition hover:border-gold hover:text-gold"
-                >
-                  {locale === "fr" ? "La méthodologie" : "The methodology"}
-                </Link>
-              </div>
-            </div>
-
-            {/* Mini score gauge */}
-            <div className="relative mx-auto w-full max-w-md rounded-2xl border border-gold/30 bg-gold-dim p-10 text-center">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
-                {locale === "fr" ? "Exemple, agent de scoring crédit" : "Example, credit-scoring agent"}
-              </p>
-              <div className="mt-6 font-display text-[110px] font-black leading-none text-gold">
-                47
-              </div>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-gr-2">/ 100</p>
-              <p className="mt-5 font-display text-[15px] font-bold text-gold">
-                {locale === "fr" ? "Contrôle fragile" : "Fragile control"}
-              </p>
-              <p className="mt-4 font-mono text-[10.5px] leading-relaxed text-gr">
-                {locale === "fr"
-                  ? "Kill switch présent mais jamais testé · pas de DDAO nommé · journal non-signé"
-                  : "Kill switch exists but never tested · no named DDAO · unsigned log"}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ QUICKSTART ═══ */}
-      <section id="quickstart" className="border-y border-bd-neutral bg-navy-800">
-        <div className="mx-auto max-w-page px-6 py-24 lg:px-8">
-          <p className="eyebrow mb-4">{t("quickstart_eyebrow")}</p>
-          <h2 className="display-h2 text-[clamp(28px,3.5vw,46px)] text-white">
-            {t("quickstart_title")}
-          </h2>
-          <div className="mt-3.5 h-[3px] w-11 bg-gradient-to-r from-gold to-transparent" />
-          <p className="mt-7 max-w-2xl text-[16px] leading-[1.75] text-gr-2">
-            {t.rich("quickstart_body", rich)}
-          </p>
-          <pre className="mt-8 overflow-x-auto rounded-xl border border-bd-neutral bg-black/40 p-6 font-mono text-[13.5px] leading-relaxed text-gr-2">
-            <code>{`{
+const CONFIG = `{
   "mcpServers": {
     "acf": {
       "command": "npx",
       "args": ["-y", "acf-mcp"]
     }
   }
-}`}</code>
-          </pre>
-          <p className="mt-6 font-mono text-[12px] text-gr">
-            {t.rich("quickstart_meta", rich)}
-          </p>
-        </div>
-      </section>
+}`;
 
-      {/* ═══ TOOLS ═══ */}
-      <section id="tools">
-        <div className="mx-auto max-w-page px-6 py-24 lg:px-8">
-          <p className="eyebrow mb-4">{t("tools_eyebrow")}</p>
-          <h2 className="display-h2 text-[clamp(28px,3.5vw,46px)] text-white">
-            {t("tools_title")}
-          </h2>
-          <div className="mt-3.5 h-[3px] w-11 bg-gradient-to-r from-gold to-transparent" />
-          <p className="mt-7 max-w-2xl text-[16px] leading-[1.75] text-gr-2">
-            {t.rich("tools_body", rich)}
-          </p>
-          <div className="mt-12 grid gap-3 md:grid-cols-2">
-            {tools.map(([name, desc]) => (
-              <Link
-                key={name}
-                href={`/tools/${name}` as never}
-                className="group rounded-xl border border-bd-neutral bg-navy-700 p-6 transition hover:-translate-y-1 hover:border-gold hover:shadow-[0_20px_50px_rgba(0,0,0,.3)]"
-              >
-                <div className="flex items-center justify-between">
-                  <code className="font-mono text-[13.5px] font-bold text-gold">{name}</code>
-                  <span className="rounded border border-gold/30 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-gold/80">
-                    REASON
-                  </span>
-                </div>
-                <p className="mt-3 text-[14px] leading-[1.65] text-gr-2">{desc}</p>
-              </Link>
-            ))}
+// Extraits de l'exemple documenté sur /tools/acf.classify-agent : l'appel, puis 4 champs de la réponse
+const APPEL = `acf.classify-agent({
+  "name": "B2B lead-qualification agent",
+  "human_approval_required": "sometimes",
+  "external_actions": "limited_write"
+})`;
+const REPONSE = `{
+  "autonomy_level": { "level": "supervised_autonomous" },
+  "criticality": { "score": "medium" },
+  "requires_human_review": true,
+  "doctrine_signature": "ed25519:…"
+}`;
+
+const OUTILS: [string, string][] = [
+  ["acf.advisor", "advisor"],
+  ["acf.classify-agent", "classifyAgent"],
+  ["acf.assess-autonomy", "assessAutonomy"],
+  ["acf.identify-governance-gaps", "identifyGovernanceGaps"],
+  ["acf.map-ai-act-obligations", "mapAiActObligations"],
+  ["acf.assign-ddao-controls", "assignDdaoControls"],
+  ["acf.evaluate-agent-mandate", "evaluateAgentMandate"],
+  ["acf.map-to-standards", "mapToStandards"],
+];
+
+const CLIENTS = [
+  ["/integrations/claude-desktop", "Claude Desktop"],
+  ["/integrations/cursor", "Cursor"],
+  ["/integrations/windsurf", "Windsurf"],
+  ["/integrations/continue", "Continue"],
+  ["/integrations/zed", "Zed"],
+] as const;
+
+export default async function Home({ params }: { params: Promise<Params> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const fr = locale === "fr";
+  const t = await getTranslations("home");
+  const tt = await getTranslations("tools");
+
+  const rich = {
+    code: (c: ReactNode) => <code className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[0.86em] text-gold-light">{c}</code>,
+    strong: (c: ReactNode) => <strong className="font-semibold text-white">{c}</strong>,
+    lien: (c: ReactNode) => (
+      <a href={`https://acfstandard.com/${locale}`} className="lien !p-0">
+        {c}
+      </a>
+    ),
+  };
+  const [appel, reponse] = await Promise.all([highlight(APPEL, "typescript", 0), highlight(REPONSE, "json", 6)]);
+
+  const plus = [
+    { href: "/doctrine/principles", k: "doctrine" },
+    { href: "/mappings", k: "corr" },
+    { href: "/whitepaper", k: "lb" },
+    { href: "/sovereignty-score", k: "score" },
+    { href: "https://github.com/acfstandard/acf-mcp", k: "code", ext: true },
+    { href: "/why-acf", k: "why" },
+  ];
+
+  return (
+    <>
+      <Topbar />
+      <main id="contenu" className="relative z-[1]">
+        {/* Premier écran : la promesse à gauche, l'appel d'outil à droite, le ciel derrière */}
+        <section className="flex min-h-[min(calc(100svh-72px),880px)] flex-col">
+          <div className="mx-auto grid w-full max-w-page flex-1 items-center gap-x-14 gap-y-12 px-[var(--marge)] py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <div>
+              <h1 className="text-[clamp(44px,5.6vw,84px)] leading-[0.98] tracking-[-0.022em] text-white">
+                <span className="block">{t("h1a")}</span> <span className="block">{t("h1b")}</span>
+              </h1>
+              <p className="mt-8 max-w-[24em] text-[21px] font-semibold leading-snug text-white">{t("quoi")}</p>
+              <p className="mt-3 max-w-[30em] text-[18px] leading-relaxed text-navy-50">{t("pitch")}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/docs/quickstart" className="btn btn-or w-full sm:w-auto">
+                  {t("cta_primary")}
+                </Link>
+                <Link href="/docs/introduction" className="btn btn-nu w-full sm:w-auto">
+                  {t("cta_secondary")}
+                </Link>
+              </div>
+            </div>
+
+            <figure className="code overflow-hidden rounded-xl [&_pre]:pt-3 [&_pre]:text-[13.5px] bg-navy-700/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14),0_30px_70px_-24px_rgba(0,0,0,0.7)]">
+              <figcaption className="flex min-h-[48px] items-center justify-between gap-4 border-b border-white/10 px-5 text-[15px]">
+                <span className="font-semibold text-white">{t("ecran")}</span>
+                <span className="font-mono text-[13px] text-gr">stdio</span>
+              </figcaption>
+              <p className="px-5 pt-4 text-[14px] font-semibold text-gold-light">{t("ecran_appel")}</p>
+              <div dangerouslySetInnerHTML={{ __html: appel }} />
+              <p className="border-t border-white/10 px-5 pt-4 text-[14px] font-semibold text-[#7debbd]">{t("ecran_reponse")}</p>
+              <div dangerouslySetInnerHTML={{ __html: reponse }} />
+            </figure>
           </div>
-        </div>
-      </section>
 
-      {/* ═══ SIGNATURES ═══ */}
-      <section id="signatures" className="border-y border-bd-neutral bg-navy-800">
-        <div className="mx-auto max-w-page px-6 py-24 lg:px-8">
-          <p className="eyebrow mb-4">{t("signatures_eyebrow")}</p>
-          <h2 className="display-h2 text-[clamp(28px,3.5vw,46px)] text-white">
-            {t("signatures_title")}
-          </h2>
-          <div className="mt-3.5 h-[3px] w-11 bg-gradient-to-r from-gold to-transparent" />
-          <p className="mt-7 max-w-2xl text-[16px] leading-[1.75] text-gr-2">
-            {t.rich("signatures_body", rich)}
-          </p>
-          <div className="mt-10 rounded-xl border border-bd bg-gold-dim p-7">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-gold">
-              {t("signatures_pubkey_label")}
-            </p>
-            <pre className="mt-3 overflow-x-auto font-mono text-[14px] leading-relaxed text-white">
-              <code>MCowBQYDK2VwAyEAojtKfh20SGGV63LMETjZBXRWo2tY0viAYziG/y3/L0s=</code>
-            </pre>
-            <p className="mt-4 text-[14px] text-gr-2">
-              {t.rich("signatures_pubkey_note", rich)}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ RESOURCES ═══ */}
-      <section>
-        <div className="mx-auto max-w-page px-6 py-24 lg:px-8">
-          <p className="eyebrow mb-4">{t("resources_eyebrow")}</p>
-          <h2 className="display-h2 text-[clamp(28px,3.5vw,46px)] text-white">
-            {t("resources_title")}
-          </h2>
-          <div className="mt-3.5 h-[3px] w-11 bg-gradient-to-r from-gold to-transparent" />
-          <div className="mt-12 grid gap-3 md:grid-cols-3">
-            <Link
-              href={"/whitepaper" as never}
-              className="group rounded-xl border border-bd-neutral bg-navy-700 p-7 transition hover:-translate-y-1 hover:border-gold"
-            >
-              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-gold">
-                {t("resources_whitepaper_label")}
-              </p>
-              <h3 className="mt-3 font-display text-[18px] font-bold text-white">
-                {t("resources_whitepaper_title")}
-              </h3>
-              <p className="mt-2 text-[14px] leading-[1.65] text-gr-2">
-                {t("resources_whitepaper_body")}
-              </p>
-            </Link>
-            <a
-              href="https://github.com/acfstandard/acf-mcp"
-              target="_blank"
-              rel="noopener"
-              className="group rounded-xl border border-bd-neutral bg-navy-700 p-7 transition hover:-translate-y-1 hover:border-gold"
-            >
-              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-gold">
-                {t("resources_source_label")}
-              </p>
-              <h3 className="mt-3 font-display text-[18px] font-bold text-white">
-                {t("resources_source_title")}
-              </h3>
-              <p className="mt-2 text-[14px] leading-[1.65] text-gr-2">
-                {t("resources_source_body")}
-              </p>
-            </a>
-            <Link
-              href={"/mappings" as never}
-              className="group rounded-xl border border-bd-neutral bg-navy-700 p-7 transition hover:-translate-y-1 hover:border-gold"
-            >
-              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-gold">
-                {t("resources_matrix_label")}
-              </p>
-              <h3 className="mt-3 font-display text-[18px] font-bold text-white">
-                {t("resources_matrix_title")}
-              </h3>
-              <p className="mt-2 text-[14px] leading-[1.65] text-gr-2">
-                {t("resources_matrix_body")}
-              </p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ FOOTER ═══ */}
-      <footer className="border-t border-bd bg-navy-800">
-        <div className="mx-auto max-w-page px-6 py-12 lg:px-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-gr">
-              {t("footer_copyright")}
-            </p>
-            <div className="flex flex-wrap gap-6 font-mono text-[12px] text-gr">
-              <a href="https://acfstandard.com" className="transition hover:text-gold">
-                acfstandard.com
-              </a>
-              <a
-                href="https://compliance.acfstandard.com"
-                className="transition hover:text-gold"
-              >
-                ACF Compliance
-              </a>
-              <a href="https://acf-score.com" className="transition hover:text-gold">
-                ACF Score
-              </a>
+          <div className="border-t border-white/15">
+            <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-8 gap-y-1 px-[var(--marge)] py-2 text-[15px] text-gr-2">
+              <p>{t.rich("version", rich)}</p>
+              <div className="ml-auto">
+                <Ciel pause={t("pause")} reprise={t("reprise")} />
+              </div>
             </div>
           </div>
-        </div>
-      </footer>
+        </section>
+
+        {/* Installer */}
+        <section id="installer" className="border-t border-white/10 bg-navy-700/80 py-[clamp(72px,9vw,128px)]">
+          <div className="mx-auto grid max-w-page items-start gap-x-16 gap-y-10 px-[var(--marge)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <div>
+              <h2 className="text-[clamp(34px,4vw,56px)] leading-[1.02] text-white">{t("install_titre")}</h2>
+              <p className="mt-5 max-w-[34em] text-[18px] leading-relaxed text-gr-2">{t.rich("install_texte", rich)}</p>
+              <p className="mt-9 text-[16px] font-semibold text-gold-light">{t("install_clients")}</p>
+              <ul className="mt-2 flex flex-wrap gap-x-6">
+                {CLIENTS.map(([href, nom]) => (
+                  <li key={href}>
+                    <Link href={href} className="lien">
+                      {nom}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/docs/quickstart" className="btn btn-nu mt-8">
+                {t("install_suite")}
+              </Link>
+            </div>
+            <CodeBlock code={CONFIG} language="json" filename="claude_desktop_config.json" />
+          </div>
+        </section>
+
+        {/* Les outils */}
+        <section className="border-t border-white/10 bg-navy-800/80 py-[clamp(72px,9vw,128px)]">
+          <div className="mx-auto max-w-page px-[var(--marge)]">
+            <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+              <h2 className="text-[clamp(34px,4vw,56px)] leading-[1.02] text-white">{t("outils_titre")}</h2>
+              <p className="text-[18px] leading-relaxed text-gr-2">{t.rich("outils_texte", rich)}</p>
+            </div>
+            <ul className="mt-14 grid border-t border-white/15 md:grid-cols-2 md:gap-x-14">
+              {OUTILS.map(([nom, cle]) => (
+                <li key={nom} className="border-b border-white/15">
+                  <Link href={`/tools/${nom}`} className="group block py-5">
+                    <code className="font-mono text-[16px] font-semibold text-gold-light group-hover:underline group-hover:underline-offset-4">{nom}</code>
+                    <span className="mt-1 block text-[16px] text-navy-50">{tt(cle)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/tools" className="lien mt-8">
+              {t("outils_tous")}
+            </Link>
+          </div>
+        </section>
+
+        {/* Les signatures */}
+        <section className="border-t border-white/10 bg-navy-700/80 py-[clamp(72px,9vw,128px)]">
+          <div className="mx-auto grid max-w-page items-center gap-x-16 gap-y-10 px-[var(--marge)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <div>
+              <h2 className="text-[clamp(34px,4vw,56px)] leading-[1.02] text-white">{t("sig_titre")}</h2>
+              <p className="mt-5 max-w-[34em] text-[18px] leading-relaxed text-gr-2">{t.rich("sig_texte", rich)}</p>
+              <ul className="mt-6 flex flex-wrap gap-x-6">
+                <li><Link href="/signatures/verify-node" className="lien">{fr ? "Vérifier en Node.js" : "Verify in Node.js"}</Link></li>
+                <li><Link href="/signatures/verify-python" className="lien">{fr ? "Vérifier en Python" : "Verify in Python"}</Link></li>
+                <li><Link href="/signatures/verify-go" className="lien">{fr ? "Vérifier en Go" : "Verify in Go"}</Link></li>
+              </ul>
+            </div>
+            <div className="rounded-[10px] bg-[var(--papier)] p-[clamp(24px,3vw,40px)] text-[var(--encre)] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.7)]">
+              <p className="text-[16px] font-semibold">{t("sig_cle")}</p>
+              <p className="mt-4 break-all font-mono text-[clamp(15px,1.5vw,19px)] leading-relaxed">MCowBQYDK2VwAyEAojtKfh20SGGV63LMETjZBXRWo2tY0viAYziG/y3/L0s=</p>
+              <p className="mt-5 border-t border-[#ded6c2] pt-4 text-[16px] leading-relaxed text-[#46566f] [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-[var(--encre)]">
+                {t.rich("sig_note", { ...rich, code: (c: ReactNode) => <code>{c}</code> })}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Pour aller plus loin : les liens « autres » de la maquette */}
+        <section className="border-t border-white/10 bg-navy-800/80 py-[clamp(72px,9vw,128px)]">
+          <div className="mx-auto max-w-page px-[var(--marge)]">
+            <h2 className="text-[clamp(34px,4vw,56px)] leading-[1.02] text-white">{t("plus_titre")}</h2>
+            <p className="mt-4 text-[18px] text-gr-2">{t.rich("plus_intro", rich)}</p>
+            <ul className="mt-12 grid border-t border-white/15 md:grid-cols-3">
+              {plus.map((p, i) => {
+                const contenu = (
+                  <>
+                    <span className="block text-[28px] font-bold leading-tight tracking-[-0.015em] text-white transition-colors [font-stretch:75%] group-hover:text-gold-light">{t(`${p.k}_t`)}</span>
+                    <span className="mt-2 block text-[17px] text-gr-2">{t(`${p.k}_d`)}</span>
+                    <span className="mt-4 inline-block font-semibold underline decoration-gold decoration-2 underline-offset-[6px] group-hover:decoration-[3px]">{t(`${p.k}_a`)}</span>
+                  </>
+                );
+                const cls = `group block h-full py-7 md:px-7 ${i % 3 === 0 ? "md:pl-0" : "md:border-l md:border-white/15"} border-b border-white/15`;
+                return (
+                  <li key={p.k}>
+                    {p.ext ? (
+                      <a href={p.href} target="_blank" rel="noopener noreferrer" className={cls}>{contenu}</a>
+                    ) : (
+                      <Link href={p.href} className={cls}>{contenu}</Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      </main>
+      <Footer />
     </>
   );
 }

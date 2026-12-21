@@ -19,8 +19,8 @@ export default async function PublicKeyHistoryPage({
       title={fr ? "Historique des clés publiques" : "Public key history"}
       description={
         fr
-          ? "ACF® considère sa racine de confiance comme une obligation publique. Toute rotation est annoncée ici, datée, et la version d’acf-mcp à laquelle elle s’applique est explicite."
-          : "ACF® treats its root of trust as a public obligation. Every rotation is announced here, dated, and tied to the explicit acf-mcp version it applies to."
+          ? "ACF considère sa racine de confiance comme une obligation publique. Toute rotation est annoncée ici, datée, et la version d’acf-mcp à laquelle elle s’applique est explicite."
+          : "ACF treats its root of trust as a public obligation. Every rotation is announced here, dated, and tied to the explicit acf-mcp version it applies to."
       }
       badge={fr ? "Signatures" : "Signatures"}
     >
@@ -86,8 +86,8 @@ export default async function PublicKeyHistoryPage({
         </li>
         <li>
           {fr
-            ? "La clé privée est conservée hors-ligne dans un coffre sous contrôle direct de l’éditeur d’ACF® (Vincent Dorange)."
-            : "The private key is held offline in a vault under direct control of the ACF® publisher (Vincent Dorange)."}
+            ? "La clé privée est conservée hors-ligne dans un coffre sous contrôle direct de l’éditeur d’ACF (Vincent Dorange)."
+            : "The private key is held offline in a vault under direct control of the ACF publisher (Vincent Dorange)."}
         </li>
         <li>
           {fr

@@ -13,11 +13,11 @@ export default async function GdprMappingPage({
   const fr = locale === "fr";
   return (
     <DocsPage
-      title={fr ? "ACF® × RGPD" : "ACF® × GDPR"}
+      title={fr ? "ACF × RGPD" : "ACF × GDPR"}
       description={
         fr
-          ? "Mapping des 17 fiches ACF® de la famille Décider sur les articles RGPD pivots pour les systèmes agentiques, notamment Art. 22 (décision automatisée individuelle), Art. 30 (registre), Art. 35 (AIPD), Art. 37-39 (DPO)."
-          : "Mapping of the 17 ACF® cards of the Decide family to the GDPR articles pivotal for agentic systems, notably Art. 22 (automated individual decisions), Art. 30 (records), Art. 35 (DPIA), Art. 37-39 (DPO)."
+          ? "Mapping des 17 fiches ACF de la famille Décider sur les articles RGPD pivots pour les systèmes agentiques, notamment Art. 22 (décision automatisée individuelle), Art. 30 (registre), Art. 35 (AIPD), Art. 37-39 (DPO)."
+          : "Mapping of the 17 ACF cards of the Decide family to the GDPR articles pivotal for agentic systems, notably Art. 22 (automated individual decisions), Art. 30 (records), Art. 35 (DPIA), Art. 37-39 (DPO)."
       }
       badge={fr ? "Correspondance" : "Mapping"}
     >

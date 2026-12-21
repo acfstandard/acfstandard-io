@@ -34,8 +34,8 @@ export default async function LegalPage({
       title={fr ? "Mentions légales et licences" : "Legal notice and licences"}
       description={
         fr
-          ? "Le code acf-mcp est sous licence MIT. La doctrine et les supports pédagogiques sont sous Creative Commons BY-NC-SA. Les marques ACF®, Agentic Commerce Framework® et Souveraineté Agentique® appartiennent à Vincent Dorange, l’usage commercial du nom requiert une autorisation écrite."
-          : "The acf-mcp code is MIT-licensed. The doctrine and the pedagogical materials are Creative Commons BY-NC-SA. The trademarks ACF®, Agentic Commerce Framework® and Souveraineté Agentique® belong to Vincent Dorange, commercial use of the name requires written permission."
+          ? "Le code acf-mcp est sous licence MIT. La doctrine et les supports pédagogiques sont sous Creative Commons BY-NC-SA. Les marques ACF, Agentic Commerce Framework et Souveraineté Agentique appartiennent à Vincent Dorange, l’usage commercial du nom requiert une autorisation écrite."
+          : "The acf-mcp code is MIT-licensed. The doctrine and the pedagogical materials are Creative Commons BY-NC-SA. The trademarks ACF, Agentic Commerce Framework and Souveraineté Agentique belong to Vincent Dorange, commercial use of the name requires written permission."
       }
       badge={fr ? "Mentions légales" : "Legal notice"}
     >
@@ -75,7 +75,7 @@ export default async function LegalPage({
       <p>
         {fr ? (
           <>
-            Le livre blanc ACF®, les 45 fiches du toolkit et l’ensemble des
+            Le livre blanc ACF, les 45 fiches du toolkit et l’ensemble des
             supports pédagogiques sont distribués sous{" "}
             <a
               href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
@@ -90,7 +90,7 @@ export default async function LegalPage({
           </>
         ) : (
           <>
-            The ACF® white paper, the 45 toolkit cards and all
+            The ACF white paper, the 45 toolkit cards and all
             pedagogical materials are distributed under{" "}
             <a
               href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
@@ -116,20 +116,20 @@ export default async function LegalPage({
       </p>
       <ul>
         <li>
-          <strong>ACF®</strong>{" "}
+          <strong>ACF</strong>{" "}
           {fr
             ? "et"
             : "and"}{" "}
-          <strong>Agentic Commerce Framework®</strong>
+          <strong>Agentic Commerce Framework</strong>
         </li>
         <li>
-          <strong>Souveraineté Agentique®</strong>
+          <strong>Souveraineté Agentique</strong>
         </li>
       </ul>
       <p>
         {fr
-          ? "Vous pouvez mentionner ces noms à des fins descriptives ou pour décrire votre adoption du standard (par exemple : « agent conforme ACF® v1.0 »). Tout usage commercial du nom ACF® dans une offre, un produit, un service ou une marque dérivée requiert une autorisation écrite préalable."
-          : "You may mention these names for descriptive purposes or to describe your adoption of the standard (e.g. “ACF® v1.0-compliant agent”). Any commercial use of the ACF® name in an offer, a product, a service or a derivative mark requires prior written permission."}
+          ? "Vous pouvez mentionner ces noms à des fins descriptives ou pour décrire votre adoption du standard (par exemple : « agent conforme ACF v1.0 »). Tout usage commercial du nom ACF dans une offre, un produit, un service ou une marque dérivée requiert une autorisation écrite préalable."
+          : "You may mention these names for descriptive purposes or to describe your adoption of the standard (e.g. “ACF v1.0-compliant agent”). Any commercial use of the ACF name in an offer, a product, a service or a derivative mark requires prior written permission."}
       </p>
       <p>
         {fr

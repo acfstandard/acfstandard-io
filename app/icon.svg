@@ -1,0 +1,5 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 5 L90 18 L90 50 Q90 80 50 95 Q10 80 10 50 L10 18 Z" fill="#0E1F3D" stroke="#c9a84c" stroke-width="4"/>
+  <path d="M50 12 L84 23 L84 50 Q84 76 50 88 Q16 76 16 50 L16 23 Z" fill="none" stroke="#e8c96a" stroke-width="1" opacity="0.5"/>
+  <text x="50" y="62" font-family="Arial Black, Arial" font-size="26" font-weight="900" fill="white" text-anchor="middle">ACF</text>
+</svg>

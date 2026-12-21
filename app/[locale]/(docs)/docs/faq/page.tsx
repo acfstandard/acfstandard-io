@@ -48,8 +48,8 @@ export default async function FaqPage({
       </h3>
       <p>
         {fr
-          ? "Parce que la valeur du serveur est précisément l’auditabilité de sa sortie. Un LLM produit des sorties non reproductibles. La doctrine ACF® a besoin d’une chaîne de causalité vérifiable entre l’entrée d’un agent et la qualification produite. C’est incompatible avec un LLM."
-          : "Because the server’s value is precisely the auditability of its output. An LLM produces non-reproducible outputs. The ACF® doctrine needs a verifiable chain of causality between an agent’s input and the qualification produced. That is incompatible with an LLM."}
+          ? "Parce que la valeur du serveur est précisément l’auditabilité de sa sortie. Un LLM produit des sorties non reproductibles. La doctrine ACF a besoin d’une chaîne de causalité vérifiable entre l’entrée d’un agent et la qualification produite. C’est incompatible avec un LLM."
+          : "Because the server’s value is precisely the auditability of its output. An LLM produces non-reproducible outputs. The ACF doctrine needs a verifiable chain of causality between an agent’s input and the qualification produced. That is incompatible with an LLM."}
       </p>
 
       <h3 id="q-doctrine-versioned">
@@ -183,8 +183,8 @@ export default async function FaqPage({
       </h3>
       <p>
         {fr
-          ? "Hors périmètre du serveur. La doctrine ACF® est versionnée et signée par un mainteneur ; une dérivée signée par une autre clé n’est plus ACF®. Si votre cas justifie un changement de doctrine, ouvrez une issue."
-          : "Out of the server’s scope. The ACF® doctrine is versioned and signed by a maintainer; a derivative signed by another key is no longer ACF®. If your case warrants a doctrine change, open an issue."}
+          ? "Hors périmètre du serveur. La doctrine ACF est versionnée et signée par un mainteneur ; une dérivée signée par une autre clé n’est plus ACF. Si votre cas justifie un changement de doctrine, ouvrez une issue."
+          : "Out of the server’s scope. The ACF doctrine is versioned and signed by a maintainer; a derivative signed by another key is no longer ACF. If your case warrants a doctrine change, open an issue."}
       </p>
     </DocsPage>
   );
