@@ -2,10 +2,10 @@
   "schema": "acf-doctrine-manifest/1",
   "framework_version": "1.0",
   "rules_version": "2026-06",
-  "content_build": "2026-11-01T12:05:51.719Z",
+  "content_build": "2026-11-02T21:46:10.971Z",
   "permanent_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
-  "content_hash": "sha256:119819463363cde0649504ab8ed5a96982fdb8506441f2c5e76e7e3c3feb77f1",
-  "doctrine_signature": "ed25519:3R0oIiqL3KgdVAemSy4oEprbUZnRWE4OEQQgD+2JnMzKhAL2xrmYjwrwbpkbew0T5B4YKvEYkycWFQ+paADFCQ==",
+  "content_hash": "sha256:175a85d58f8f4a217d893b6d5714a22f7e0a6302de54bdbef67b8d82b07966ae",
+  "doctrine_signature": "ed25519:KzUAbmkob3858ciCHHwMqYtqlfPrQ5eptkB8jGMzcAF+vXLaXi/dKSYxtsKU7yL7oR12KwX5cFbhLXK3kPTbBw==",
   "doctrine_public_key": "MCowBQYDK2VwAyEAojtKfh20SGGV63LMETjZBXRWo2tY0viAYziG/y3/L0s=",
   "file_count": 148,
   "files": [
@@ -379,7 +379,7 @@
     },
     {
       "path": "framework/autonomy-levels.json",
-      "sha256": "sha256:4542f8fc863fbc1d591d5b6992485a0c00c2155aeac1492452d4f76064bcf6c8"
+      "sha256": "sha256:33cc1970f065998c2e1bc4219ce104ef5336635cc9603549d3a824ecb25351c2"
     },
     {
       "path": "framework/ddao.json",
@@ -391,7 +391,7 @@
     },
     {
       "path": "glossary/en.json",
-      "sha256": "sha256:0d324f697b1abcbc9cb876b86ec0159210fb180cf34ae4849d64fd18274bee83"
+      "sha256": "sha256:3723b0b7c4d548e05b25d4f9f7f0660945920dc99115cc51785b4146b6526a5d"
     },
     {
       "path": "glossary/fr.json",
@@ -443,15 +443,15 @@
     },
     {
       "path": "manual/en/part-01.md",
-      "sha256": "sha256:cb030d6765dc233a1a59eb3669784e2418849a197a52ae0840cea8f8c9768390"
+      "sha256": "sha256:f286fc8beeafbb05befd3c077b267b149f414458167bbf7532dccaaa486c57f2"
     },
     {
       "path": "manual/en/part-02.md",
-      "sha256": "sha256:1b482b0a5c932782014f92aba8a4c8a8534d89567881137c0444d7785dbc76ae"
+      "sha256": "sha256:23c834f7459bde8aa947a9033686fd77491643d80d98e76a3ea7aa6b1b98c56f"
     },
     {
       "path": "manual/en/part-03.md",
-      "sha256": "sha256:3257a73b0564e6581dd18e60ab982bdd7c8fe89c88ce363462094a8aa2728863"
+      "sha256": "sha256:87dc77f9d09c03cf0e9de5869009a6d8b5fc3e710ce11998cb12c2caa6f0884a"
     },
     {
       "path": "manual/en/part-04.md",
@@ -467,7 +467,7 @@
     },
     {
       "path": "manual/en/part-07.md",
-      "sha256": "sha256:0a9e67014c120066713dea98a558366289a5b18b803e5159b4b69f91f1621f9f"
+      "sha256": "sha256:6a36c6ba107e35505cfef6aa02c7bcaf21691eef4be9f4aac364424b4305b798"
     },
     {
       "path": "manual/en/part-08.md",
@@ -475,11 +475,11 @@
     },
     {
       "path": "manual/en/part-09.md",
-      "sha256": "sha256:5b159edd2cb9563ae3c85d333ef3031869c0e9b62ec744e5ed235395873899dd"
+      "sha256": "sha256:71f238bcd957a9e55401972fef80476b902c2c98288489fa13597f45c0909c01"
     },
     {
       "path": "manual/en/part-10.md",
-      "sha256": "sha256:926a339ad4031dcff0582d28791d9b0885a095c3e1ffa023f2c583a5c7696b00"
+      "sha256": "sha256:b845e8e27ba5b805ea2cb4759ac61713eaf7be4e3a41499edb602bd6d1ad8fce"
     },
     {
       "path": "manual/en/part-11.md",
@@ -595,7 +595,7 @@
     },
     {
       "path": "whitepaper/en.md",
-      "sha256": "sha256:f3647fdaf4083e92a8dfefbecb45b86a3ebfd2029f24c51a61504c34283eba14"
+      "sha256": "sha256:18602590e68720defed769699c1e8966ffec07dd946a37e841105e0aa661491d"
     },
     {
       "path": "whitepaper/fr.md",
