@@ -24,14 +24,14 @@ const MOTS = {
 export function Marque({ docs }: { docs?: string }) {
   return (
     <Link href="/" className="marque">
-      <img src="/acf-shield.svg" alt="ACF" width={42} height={42} />
+      <img src="/acf-lettres.png" alt="ACF" width={94} height={35} />
       <span>
         Agentic Commerce
         <br />
         Framework
       </span>
       {docs && (
-        <span className="ml-1 hidden border-l border-white/25 pl-4 text-[17px] font-semibold tracking-normal text-gr-2 [font-stretch:100%] sm:inline">
+        <span className="ml-1 hidden border-l border-white/25 pl-4 text-[17px] font-semibold tracking-normal text-gr-2 [font-stretch:100%] sm:inline min-[1360px]:max-[1559px]:hidden">
           {docs}
         </span>
       )}
@@ -64,7 +64,7 @@ export function Topbar() {
                 key={l.href}
                 href={l.href}
                 aria-current={ici ? "page" : undefined}
-                className={`py-3 text-[16px] underline-offset-[6px] transition-colors hover:text-white hover:underline ${
+                className={`whitespace-nowrap py-3 text-[16px] underline-offset-[6px] transition-colors hover:text-white hover:underline ${
                   ici ? "text-white underline decoration-gold decoration-2" : "text-gr-2"
                 }`}
               >

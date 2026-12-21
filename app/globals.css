@@ -194,7 +194,7 @@ pre {
   }
 }
 
-/* La marque : le bouclier et le nom sur deux lignes */
+/* La marque : les lettres ACF du logo et le nom sur deux lignes ; le pied montre le logo complet */
 .marque {
   display: flex;
   align-items: center;
@@ -208,8 +208,13 @@ pre {
   white-space: nowrap;
 }
 .marque img {
-  width: 42px;
-  height: 42px;
+  width: auto;
+  height: 35px;
+}
+.marque img.logo-complet {
+  width: 240px;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Texte des pages de documentation : la lecture longue de la maquette (pages.css, .texte-long) */

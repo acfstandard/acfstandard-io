@@ -70,12 +70,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-page gap-x-6 gap-y-10 px-[var(--marge)] sm:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_repeat(4,minmax(0,3fr))]">
         <div className="sm:col-span-2 lg:col-span-1">
           <Link href="/" className="marque">
-            <img src="/acf-shield.svg" alt="ACF" width={42} height={42} />
-            <span>
-              Agentic Commerce
-              <br />
-              Framework
-            </span>
+            <img src="/acf-logo-web.png" alt="ACF, Agentic Commerce Framework" width={240} height={122} className="logo-complet" />
           </Link>
           <p className="mt-4 text-[16px]">{l === "fr" ? "Gouverner. Mesurer. Prouver." : "Govern. Measure. Prove."}</p>
           <ul className="mt-5 flex gap-2.5">
