@@ -128,8 +128,8 @@ export default async function ToolsOverviewPage({
       title={fr ? "Référence des outils" : "Tools reference"}
       description={
         fr
-          ? "Le serveur acf-mcp expose douze outils MCP, sept REASON (raisonnement déterministe signé sur la doctrine) et cinq READ (lecture des ressources du corpus). Aucun outil n’appelle de LLM en interne ; chaque sortie embarque doctrine_signature, doctrine_hash, doctrine_version et generated_at."
-          : "The acf-mcp server exposes twelve MCP tools, seven REASON (deterministic reasoning signed against the doctrine) and five READ (corpus resource lookup). No tool calls an internal LLM; every output embeds doctrine_signature, doctrine_hash, doctrine_version and generated_at."
+          ? "Le serveur acf-mcp expose 13 outils MCP, 8 REASON (raisonnement déterministe signé sur la doctrine) et 5 READ (lecture des ressources du corpus). Aucun outil n’appelle de LLM en interne ; chaque sortie embarque doctrine_signature, doctrine_hash, doctrine_version et generated_at."
+          : "The acf-mcp server exposes 13 MCP tools, 8 REASON (deterministic reasoning signed against the doctrine) and 5 READ (corpus resource lookup). No tool calls an internal LLM; every output embeds doctrine_signature, doctrine_hash, doctrine_version and generated_at."
       }
       badge={fr ? "Outils MCP" : "MCP tools"}
     >
