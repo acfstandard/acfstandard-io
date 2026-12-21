@@ -389,7 +389,6 @@ The server ships with a family of deterministic reasoning tools (REASON tools), 
 6. `acf.assign-ddao-controls`: recommended DDAO controls per level and risk
 7. `acf.evaluate-agent-mandate`: eight-check audit of an existing mandate
 8. `acf.map-to-standards`: the EU AI Act, GDPR, DORA, NIS2 and ISO/IEC 42001 articles each ACF card connects to, and the reverse
-8. `acf.map-to-standards`: ACF × existing frameworks correspondence for a given case
 
 Every REASON tool output is signed (`doctrine_version`, `doctrine_hash`, `doctrine_archive_url`, `regulatory_snapshot`, `generated_at`) and explicitly positioned as preliminary qualification, not legal advice: `requires_human_review: true` is constant.
 

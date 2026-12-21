@@ -24,7 +24,7 @@
     "ecran": "Un appel d’outil et sa réponse",
     "ecran_appel": "Appel",
     "ecran_reponse": "Réponse, extrait",
-    "version": "<strong>acf-mcp 2.0.1</strong> sur npm, inscrit au registre MCP sous <code>io.github.acfstandard/acf-mcp</code>",
+    "version": "<strong>acf-mcp 2.0.2</strong> sur npm, inscrit au registre MCP sous <code>io.github.acfstandard/acf-mcp</code>",
     "pause": "Mettre en pause",
     "reprise": "Relancer",
     "install_titre": "Installer acf-mcp dans votre client IA",

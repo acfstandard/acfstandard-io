@@ -128,8 +128,8 @@ const RESPONSE_SAMPLE = `{
     }
   ],
   "doctrine_version": "ACF framework v1.0 / rules 2026-06",
-  "doctrine_hash": "sha256:119819463363cde0649504ab8ed5a96982fdb8506441f2c5e76e7e3c3feb77f1",
-  "doctrine_signature": "ed25519:3R0oIiqL3Kgd…",
+  "doctrine_hash": "sha256:175a85d58f8f4a217d893b6d5714a22f7e0a6302de54bdbef67b8d82b07966ae",
+  "doctrine_signature": "ed25519:KzUAbmkob385…",
   "doctrine_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "regulatory_snapshot": "EU AI Act (Reg. 2024/1689, incl. Digital Omnibus deferral) + GDPR (Reg. 2016/679) + DORA (Reg. 2022/2554) + NIS2 (Dir. 2022/2555) + ISO 42001:2023: as of 2026-06-07",
   "generated_at": "2026-11-01T12:06:31.046Z",

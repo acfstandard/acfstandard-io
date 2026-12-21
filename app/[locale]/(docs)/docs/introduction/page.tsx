@@ -56,8 +56,8 @@ export default async function IntroductionPage({
         </li>
         <li>
           {fr
-            ? "5 outils READ (search, get-resource, list-fiches, regulation-article, glossary)"
-            : "5 READ tools (search, get-resource, list-fiches, regulation-article, glossary)"}
+            ? "5 outils READ : acf.search, acf.fiche.lookup, acf.regulation.article, acf.glossary.define, acf.cite"
+            : "5 READ tools: acf.search, acf.fiche.lookup, acf.regulation.article, acf.glossary.define, acf.cite"}
         </li>
         <li>
           {fr

@@ -21,7 +21,7 @@ const PINNED_CONFIG = `{
   "mcpServers": {
     "acf": {
       "command": "npx",
-      "args": ["-y", "acf-mcp@2.0.1"]
+      "args": ["-y", "acf-mcp@2.0.2"]
     }
   }
 }`;

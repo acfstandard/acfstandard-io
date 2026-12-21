@@ -133,7 +133,7 @@ const RESPONSE_SAMPLE = `{
     "iso-42001"
   ],
   "doctrine_version": "1.0",
-  "doctrine_hash": "sha256:119819463363cde0649504ab8ed5a96982fdb8506441f2c5e76e7e3c3feb77f1",
+  "doctrine_hash": "sha256:175a85d58f8f4a217d893b6d5714a22f7e0a6302de54bdbef67b8d82b07966ae",
   "permanent_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "regulatory_snapshot": "AI Act (Reg. (EU) 2024/1689) incl. Digital Omnibus deferrals; GDPR (Reg. (EU) 2016/679); DORA (Reg. (EU) 2022/2554); NIS2 (Dir. (EU) 2022/2555); ISO/IEC 42001:2023: as interpreted on 2026-06-07",
   "served_locale": "en",

@@ -389,7 +389,6 @@ Le serveur embarque une famille d'outils de raisonnement déterministes (outils 
 6. `acf.assign-ddao-controls` : contrôles DDAO recommandés selon le niveau et le risque
 7. `acf.evaluate-agent-mandate` : audit en huit contrôles d'un mandat existant
 8. `acf.map-to-standards` : articles de l'EU AI Act, du RGPD, de DORA, de NIS2 et d'ISO/IEC 42001 auxquels se rattache chaque fiche ACF, et réciproquement
-8. `acf.map-to-standards` : correspondance entre ACF et les référentiels existants pour un cas donné
 
 Chaque sortie d'outil REASON est signée (`doctrine_version`, `doctrine_hash`, `doctrine_archive_url`, `regulatory_snapshot`, `generated_at`) et explicitement positionnée comme qualification préliminaire, non comme conseil juridique : `requires_human_review: true` est constant.
 

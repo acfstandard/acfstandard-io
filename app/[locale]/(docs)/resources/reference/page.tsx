@@ -150,16 +150,16 @@ export default async function ReferenceResourcesPage({
       </h2>
       <p>
         {fr
-          ? "Ce que acf://meta renvoie (valeurs réelles d’acf-mcp 2.0.1) :"
-          : "What acf://meta returns (real values of acf-mcp 2.0.1):"}
+          ? "Ce que acf://meta renvoie (valeurs réelles d’acf-mcp 2.0.2) :"
+          : "What acf://meta returns (real values of acf-mcp 2.0.2):"}
       </p>
       <CodeBlock
         language="json"
         filename="meta.json"
         code={`{
   "framework_version": "1.0",
-  "content_build": "2026-11-01T11:15:31.220Z",
-  "content_hash": "sha256:119819463363cde0649504ab8ed5a96982fdb8506441f2c5e76e7e3c3feb77f1",
+  "content_build": "2026-11-01T23:44:16.817Z",
+  "content_hash": "sha256:175a85d58f8f4a217d893b6d5714a22f7e0a6302de54bdbef67b8d82b07966ae",
   "permanent_archive_url": "https://acfstandard.io/archive/doctrine/v1.0/doctrine-v1.0.json",
   "rules_version": "2026-06",
   "locales": [
@@ -167,7 +167,7 @@ export default async function ReferenceResourcesPage({
     "en"
   ],
   "fallback_locale": "en",
-  "doctrine_signature": "ed25519:3R0oIiqL3KgdVAemSy4oEprbUZnRWE4OEQQgD+2JnMzKhAL2xrmYjwrwbpkbew0T5B4YKvEYkycWFQ+paADFCQ==",
+  "doctrine_signature": "ed25519:KzUAbmkob3858ciCHHwMqYtqlfPrQ5eptkB8jGMzcAF+vXLaXi/dKSYxtsKU7yL7oR12KwX5cFbhLXK3kPTbBw==",
   "doctrine_public_key": "MCowBQYDK2VwAyEAojtKfh20SGGV63LMETjZBXRWo2tY0viAYziG/y3/L0s="
 }`}
       />

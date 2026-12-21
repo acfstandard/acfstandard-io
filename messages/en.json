@@ -24,7 +24,7 @@
     "ecran": "A tool call and its reply",
     "ecran_appel": "Call",
     "ecran_reponse": "Reply, excerpt",
-    "version": "<strong>acf-mcp 2.0.1</strong> on npm, listed in the MCP registry as <code>io.github.acfstandard/acf-mcp</code>",
+    "version": "<strong>acf-mcp 2.0.2</strong> on npm, listed in the MCP registry as <code>io.github.acfstandard/acf-mcp</code>",
     "pause": "Pause",
     "reprise": "Resume",
     "install_titre": "Install acf-mcp in your AI client",
