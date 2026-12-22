@@ -24,7 +24,7 @@ const MOTS = {
 export function Marque() {
   return (
     <Link href="/" className="marque">
-      <img src="/acf-logo-barre.png" alt="ACF, Agentic Commerce Framework" width={324} height={44} />
+      <img src="/acf-logo-barre.png" alt="ACF, Agentic Commerce Framework" width={280} height={38} />
       <span className="marque-r" aria-hidden="true">®</span>
     </Link>
   );

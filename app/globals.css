@@ -208,13 +208,13 @@ pre {
   white-space: nowrap;
 }
 .marque img {
-  width: min(324px, 100vw - 226px);
+  width: min(280px, 100vw - 226px);
   height: auto;
 }
 /* sous 480 px, la langue passe dans le menu : le logo garde une taille lisible */
 @media (max-width: 479px) {
   .marque img {
-    width: calc(100vw - 176px);
+    width: min(280px, 100vw - 176px);
   }
 }
 .marque-r {
