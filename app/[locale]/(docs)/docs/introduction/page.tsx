@@ -28,7 +28,7 @@ export default async function IntroductionPage({
           <>
             <code>acf-mcp</code> est un serveur <strong>Model Context Protocol</strong> qui
             expose la doctrine ACF (4 principes fondateurs, 4 niveaux d’autonomie
-            déléguée, le rôle DDAO et les 45 fiches du toolkit) comme ressources et
+            déléguée, le rôle DDAO et les fiches du toolkit) comme ressources et
             outils natifs consommables par n’importe quel client MCP (Claude Desktop,
             Cursor, Windsurf, Continue, Zed, ou un client custom).
           </>
@@ -36,7 +36,7 @@ export default async function IntroductionPage({
           <>
             <code>acf-mcp</code> is a <strong>Model Context Protocol</strong> server that
             exposes the ACF doctrine (4 founding principles, 4 delegated autonomy levels,
-            the DDAO role and the 45 toolkit cards) as resources and tools that
+            the DDAO role and the toolkit cards) as resources and tools that
             any MCP client (Claude Desktop, Cursor, Windsurf, Continue, Zed, or a custom
             client) can consume natively.
           </>
@@ -62,8 +62,8 @@ export default async function IntroductionPage({
         </li>
         <li>
           {fr
-            ? "79 ressources MCP (livre blanc, 45 fiches, 5 guides réglementaires, manuel, deck, glossaire), issues d’une doctrine signée Ed25519"
-            : "79 MCP resources (white paper, 45 cards, 5 regulatory guides, manual, deck, glossary), from an Ed25519-signed doctrine"}
+            ? "Les ressources MCP (livre blanc, fiches du toolkit, guides réglementaires, manuel, deck, glossaire), issues d’une doctrine signée Ed25519"
+            : "The MCP resources (white paper, toolkit cards, regulatory guides, manual, deck, glossary), from an Ed25519-signed doctrine"}
         </li>
         <li>
           {fr
@@ -98,7 +98,7 @@ export default async function IntroductionPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/docs/introduction", fr ? "Introduction" : "Introduction", fr
+  return metaPage(locale, "/docs/introduction", fr ? "Introduction à acf-mcp" : "Introduction to acf-mcp", fr
           ? "ACF (Agentic Commerce Framework) est le standard ouvert de gouvernance des systèmes agentiques en production. acf-mcp est l’implémentation officielle de référence, exposée comme serveur Model Context Protocol."
           : "ACF (Agentic Commerce Framework) is the open standard for governing agentic systems in production. acf-mcp is the official reference implementation, exposed as a Model Context Protocol server.");
 }

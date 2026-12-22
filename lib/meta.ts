@@ -20,6 +20,8 @@ export function metaPage(locale: string, chemin: string, titre: string, descript
       siteName: "acfstandard.io",
       locale: locale === "fr" ? "fr_FR" : "en_US",
       type: chemin === "/" ? "website" : "article",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
+    twitter: { card: "summary_large_image" },
   };
 }

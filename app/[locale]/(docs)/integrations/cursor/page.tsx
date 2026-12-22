@@ -298,7 +298,7 @@ export default async function CursorPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/integrations/cursor", "Cursor", fr
+  return metaPage(locale, "/integrations/cursor", fr ? "Installer acf-mcp dans Cursor" : "Set up acf-mcp in Cursor", fr
           ? "Ajoutez acf-mcp à Cursor pour que son agent appelle les outils de gouvernance ACF directement dans votre IDE."
           : "Add acf-mcp to Cursor so its agent can call ACF governance tools directly inside your IDE.");
 }

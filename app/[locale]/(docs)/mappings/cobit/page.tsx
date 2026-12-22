@@ -35,7 +35,7 @@ export default async function CobitMappingPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/mappings/cobit", fr ? "ACF × COBIT 2019" : "ACF × COBIT 2019", fr
+  return metaPage(locale, "/mappings/cobit", fr ? "L'ACF et COBIT 2019" : "The ACF and COBIT 2019", fr
           ? "Mapping des 17 fiches ACF de la famille Décider sur les objectifs de gouvernance et de management COBIT 2019. C’est le pont entre la gouvernance agentique et l’audit IT classique de votre organisation."
           : "Mapping of the 17 ACF cards of the Decide family to the COBIT 2019 governance and management objectives. This is the bridge between agentic governance and your organisation’s classical IT audit.");
 }

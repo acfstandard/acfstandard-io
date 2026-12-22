@@ -35,7 +35,7 @@ export default async function AiActMappingPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/mappings/ai-act", fr ? "ACF × EU AI Act" : "ACF × EU AI Act", fr
+  return metaPage(locale, "/mappings/ai-act", fr ? "L'ACF et l'AI Act, article par article" : "The ACF and the EU AI Act, article by article", fr
           ? "Mapping conservateur des 17 fiches ACF de la famille Décider sur l’article principal de l’EU AI Act qu’elles opérationnalisent. Pour la vue multi-référentiel et le filtre interactif, voir /mappings."
           : "Conservative mapping of the 17 ACF cards of the Decide family to the principal EU AI Act article they operationalise. For the multi-standard view and interactive filter, see /mappings.");
 }

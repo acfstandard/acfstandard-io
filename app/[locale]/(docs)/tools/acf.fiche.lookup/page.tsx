@@ -86,8 +86,8 @@ export default async function FicheLookupToolPage({
       title="acf.fiche.lookup"
       description={
         fr
-          ? "Récupère le contenu d’une des 45 fiches du toolkit ACF (ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15) : titre, objectif, sections à remplir, famille et lien de la fiche imprimable. Aucune interprétation, le texte de la doctrine signée."
-          : "Fetch the content of one of the 45 ACF toolkit cards (ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15): title, purpose, sections to fill in, family and link to the printable card. No interpretation, the text of the signed doctrine."
+          ? "Récupère le contenu d’une des fiches du toolkit ACF (ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15) : titre, objectif, sections à remplir, famille et lien de la fiche imprimable. Aucune interprétation, le texte de la doctrine signée."
+          : "Fetch the content of one of the ACF toolkit cards (ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15): title, purpose, sections to fill in, family and link to the printable card. No interpretation, the text of the signed doctrine."
       }
       badge="READ"
     >
@@ -220,8 +220,8 @@ export default async function FicheLookupToolPage({
       <ul>
         <li>
           {fr
-            ? "Code invalide : toute valeur hors du format des 45 fiches (y compris l’ancien ACF-00) fait échouer la validation des paramètres ; l’erreur JSON-RPC indique le champ code."
-            : "Invalid code: any value outside the format of the 45 cards (including the former ACF-00) fails parameter validation; the JSON-RPC error names the code field."}
+            ? "Code invalide : toute valeur hors du format des codes de fiche (y compris l’ancien ACF-00) fait échouer la validation des paramètres ; l’erreur JSON-RPC indique le champ code."
+            : "Invalid code: any value outside the format of the card codes (including the former ACF-00) fails parameter validation; the JSON-RPC error names the code field."}
         </li>
         <li>
           {fr
@@ -269,7 +269,7 @@ export default async function FicheLookupToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.fiche.lookup", "acf.fiche.lookup", fr
-          ? "Récupère le contenu d’une des 45 fiches du toolkit ACF (ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15) : titre, objectif, sections à remplir, famille et lien de la fiche imprimable. Aucune interprétation, le texte de la doctrine signée."
-          : "Fetch the content of one of the 45 ACF toolkit cards (ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15): title, purpose, sections to fill in, family and link to the printable card. No interpretation, the text of the signed doctrine.");
+  return metaPage(locale, "/tools/acf.fiche.lookup", fr ? "acf.fiche.lookup, outil MCP" : "acf.fiche.lookup, MCP tool", fr
+          ? "Récupère le contenu d’une des fiches du toolkit ACF (ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15) : titre, objectif, sections à remplir, famille et lien de la fiche imprimable. Aucune interprétation, le texte de la doctrine signée."
+          : "Fetch the content of one of the ACF toolkit cards (ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15): title, purpose, sections to fill in, family and link to the printable card. No interpretation, the text of the signed doctrine.");
 }

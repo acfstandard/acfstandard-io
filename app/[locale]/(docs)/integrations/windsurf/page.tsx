@@ -297,7 +297,7 @@ export default async function WindsurfPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/integrations/windsurf", "Windsurf", fr
+  return metaPage(locale, "/integrations/windsurf", fr ? "Installer acf-mcp dans Windsurf" : "Set up acf-mcp in Windsurf", fr
           ? "Connectez acf-mcp à Windsurf (Codeium) pour que Cascade dispose des outils de gouvernance ACF dans ses workflows agentiques."
           : "Connect acf-mcp to Windsurf (Codeium) so Cascade has ACF governance tools available in its agentic workflows.");
 }

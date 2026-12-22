@@ -192,8 +192,8 @@ export default async function MapToStandardsToolPage({
       <ParamGroup>
         <Param name="fiche_id" type='"ACF-01" .. "ACF-20" | "ACF-O1" .. "ACF-O10" | "ACF-P1" .. "ACF-P15"'>
           {fr
-            ? "Code d’une des 45 fiches. Absent, l’outil renvoie toutes les fiches que la correspondance cite."
-            : "Code of one of the 45 cards. When absent, the tool returns every card the mapping cites."}
+            ? "Code d’une des fiches. Absent, l’outil renvoie toutes les fiches que la correspondance cite."
+            : "Code of one of the cards. When absent, the tool returns every card the mapping cites."}
         </Param>
         <Param name="regulations" type='("ai-act" | "gdpr" | "dora" | "nis2" | "iso-42001")[]'>
           {fr
@@ -257,8 +257,8 @@ export default async function MapToStandardsToolPage({
       <ul>
         <li>
           {fr
-            ? "Paramètres invalides : fiche_id hors des 45 codes (y compris l’ancien ACF-00) ou référentiel inconnu. L’appel échoue avec une erreur JSON-RPC dont le message liste les champs en cause."
-            : "Invalid parameters: fiche_id outside the 45 codes (including the former ACF-00) or unknown standard. The call fails with a JSON-RPC error whose message lists the offending fields."}
+            ? "Paramètres invalides : fiche_id hors des codes de fiche (y compris l’ancien ACF-00) ou référentiel inconnu. L’appel échoue avec une erreur JSON-RPC dont le message liste les champs en cause."
+            : "Invalid parameters: fiche_id outside the card codes (including the former ACF-00) or unknown standard. The call fails with a JSON-RPC error whose message lists the offending fields."}
         </li>
         <li>
           {fr
@@ -291,7 +291,7 @@ export default async function MapToStandardsToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.map-to-standards", "acf.map-to-standards", fr
+  return metaPage(locale, "/tools/acf.map-to-standards", fr ? "acf.map-to-standards, outil MCP" : "acf.map-to-standards, MCP tool", fr
           ? "Index inversé entre les fiches du toolkit ACF et les articles des référentiels externes (AI Act, RGPD, DORA, NIS2, ISO/IEC 42001) : pour une fiche, les articles qu’elle opérationnalise ; sans fiche, l’inventaire complet des fiches citées par la correspondance."
           : "Reverse index between the ACF toolkit cards and the articles of the external standards (AI Act, GDPR, DORA, NIS2, ISO/IEC 42001): for one card, the articles it operationalises; without a card, the full inventory of the cards the mapping cites.");
 }

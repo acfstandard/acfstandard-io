@@ -630,7 +630,7 @@ export default async function MapAiActObligationsToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.map-ai-act-obligations", "acf.map-ai-act-obligations", fr
+  return metaPage(locale, "/tools/acf.map-ai-act-obligations", fr ? "acf.map-ai-act-obligations, outil MCP" : "acf.map-ai-act-obligations, MCP tool", fr
           ? "Énumération exhaustive des obligations AI Act applicables à un cas d’usage qualifié, ventilées par phase de cycle de vie (pre-go-live / continu / incident), avec articles, échéances (incluant les reports Digital Omnibus), actions opérationnelles et preuves attendues."
           : "Exhaustive enumeration of the AI Act obligations applicable to a qualified use case, split by lifecycle phase (pre-go-live / continuous / on-incident), with articles, deadlines (including Digital Omnibus deferrals), operational actions, and expected evidence.");
 }

@@ -35,7 +35,7 @@ export default async function NistMappingPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/mappings/nist-ai-rmf", fr ? "ACF × NIST AI RMF" : "ACF × NIST AI RMF", fr
+  return metaPage(locale, "/mappings/nist-ai-rmf", fr ? "L'ACF et le NIST AI RMF" : "The ACF and the NIST AI RMF", fr
           ? "Mapping des 17 fiches ACF de la famille Décider sur les fonctions et sous-fonctions du NIST AI Risk Management Framework 1.0 (GOVERN, MAP, MEASURE, MANAGE)."
           : "Mapping of the 17 ACF cards of the Decide family to the functions and sub-functions of the NIST AI Risk Management Framework 1.0 (GOVERN, MAP, MEASURE, MANAGE).");
 }

@@ -109,8 +109,8 @@ export default async function SearchToolPage({
       title="acf.search"
       description={
         fr
-          ? "Recherche plein-texte sur l’ensemble du corpus ACF, principes, niveaux d’autonomie, DDAO, 45 fiches, guides réglementaires, glossaire, livre blanc. Renvoie une liste classée d’URIs canoniques à lire ensuite."
-          : "Full-text search over the entire ACF corpus, principles, autonomy levels, DDAO, 45 cards, regulatory guides, glossary, white paper. Returns a ranked list of canonical URIs to read next."
+          ? "Recherche plein-texte sur l’ensemble du corpus ACF, principes, niveaux d’autonomie, DDAO, fiches du toolkit, guides réglementaires, glossaire, livre blanc. Renvoie une liste classée d’URIs canoniques à lire ensuite."
+          : "Full-text search over the entire ACF corpus, principles, autonomy levels, DDAO, toolkit cards, regulatory guides, glossary, white paper. Returns a ranked list of canonical URIs to read next."
       }
       badge="READ"
     >
@@ -270,7 +270,7 @@ export default async function SearchToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.search", "acf.search", fr
-          ? "Recherche plein-texte sur l’ensemble du corpus ACF, principes, niveaux d’autonomie, DDAO, 45 fiches, guides réglementaires, glossaire, livre blanc. Renvoie une liste classée d’URIs canoniques à lire ensuite."
-          : "Full-text search over the entire ACF corpus, principles, autonomy levels, DDAO, 45 cards, regulatory guides, glossary, white paper. Returns a ranked list of canonical URIs to read next.");
+  return metaPage(locale, "/tools/acf.search", fr ? "acf.search, outil MCP" : "acf.search, MCP tool", fr
+          ? "Recherche plein-texte sur l’ensemble du corpus ACF, principes, niveaux d’autonomie, DDAO, fiches du toolkit, guides réglementaires, glossaire, livre blanc. Renvoie une liste classée d’URIs canoniques à lire ensuite."
+          : "Full-text search over the entire ACF corpus, principles, autonomy levels, DDAO, toolkit cards, regulatory guides, glossary, white paper. Returns a ranked list of canonical URIs to read next.");
 }

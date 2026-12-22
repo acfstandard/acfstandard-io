@@ -237,7 +237,7 @@ export default async function CiteToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.cite", "acf.cite", fr
+  return metaPage(locale, "/tools/acf.cite", fr ? "acf.cite, outil MCP" : "acf.cite, MCP tool", fr
           ? "Génère une citation académique d’une ressource ACF dans le style demandé : APA, MLA, Chicago, ISO 690 ou BibTeX. URI en entrée, citation formatée + version structurée en sortie."
           : "Generates an academic citation of an ACF resource in the requested style: APA, MLA, Chicago, ISO 690 or BibTeX. URI in, formatted citation + structured version out.");
 }

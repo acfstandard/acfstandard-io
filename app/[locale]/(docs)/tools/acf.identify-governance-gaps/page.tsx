@@ -503,7 +503,7 @@ export default async function IdentifyGapsToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.identify-governance-gaps", "acf.identify-governance-gaps", fr
+  return metaPage(locale, "/tools/acf.identify-governance-gaps", fr ? "acf.identify-governance-gaps, outil MCP" : "acf.identify-governance-gaps, MCP tool", fr
           ? "Analyse d’écarts de gouvernance rattachée aux 4 principes ACF : un inventaire et une liste de processus en entrée ; en sortie, un score de couverture par principe, une liste de gaps priorisés par sévérité, des quick wins et des actions de remédiation en sortie."
           : "Governance gap analysis tied to the 4 ACF principles: an inventory and a process list in; out, a coverage score per principle, a list of gaps prioritised by severity, quick wins and remediation actions out.");
 }

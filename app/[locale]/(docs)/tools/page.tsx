@@ -271,7 +271,7 @@ export default async function ToolsOverviewPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools", fr ? "Référence des outils" : "Tools reference", fr
+  return metaPage(locale, "/tools", fr ? "Les outils d'acf-mcp" : "acf-mcp tools", fr
           ? "Le serveur acf-mcp expose 13 outils MCP, 8 REASON (raisonnement déterministe signé sur la doctrine) et 5 READ (lecture des ressources du corpus). Aucun outil n’appelle de LLM en interne ; chaque sortie embarque doctrine_signature, doctrine_hash, doctrine_version et generated_at."
           : "The acf-mcp server exposes 13 MCP tools, 8 REASON (deterministic reasoning signed against the doctrine) and 5 READ (corpus resource lookup). No tool calls an internal LLM; every output embeds doctrine_signature, doctrine_hash, doctrine_version and generated_at.");
 }

@@ -1,4 +1,4 @@
-// The 45 cards of the ACF toolkit, generated from the printable cards
+// The cards of the ACF toolkit, generated from the printable cards
 // published on acfstandard.com (titles, subtitles and purpose as printed).
 
 export type FicheFamily = "decide" | "organise" | "operate";

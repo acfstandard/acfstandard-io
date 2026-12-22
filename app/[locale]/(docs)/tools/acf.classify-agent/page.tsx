@@ -486,8 +486,8 @@ export default async function ClassifyAgentToolPage({
         </Param>
         <Param name="applicable_fiches" type='{ code: string, why: string }[]'>
           {fr
-            ? "Fiches du toolkit ACF à mobiliser (parmi les 45 : ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15), avec la raison pour chaque fiche retenue."
-            : "ACF toolkit cards to mobilise (among the 45: ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15), with the reason for each retained card."}
+            ? "Fiches du toolkit ACF à mobiliser (ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15), avec la raison pour chaque fiche retenue."
+            : "ACF toolkit cards to mobilise (ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15), with the reason for each retained card."}
         </Param>
         <Param name="recommended_controls" type="string[]">
           {fr
@@ -617,7 +617,7 @@ export default async function ClassifyAgentToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.classify-agent", "acf.classify-agent", fr
+  return metaPage(locale, "/tools/acf.classify-agent", fr ? "acf.classify-agent, outil MCP" : "acf.classify-agent, MCP tool", fr
           ? "Qualification préliminaire d’un agent IA avant go-live, dix champs énumérés en entrée, une évaluation structurée en sortie : niveau d’autonomie, criticité, rôle AI Act, obligations applicables, contrôles DDAO, sign-offs requis."
           : "Pre-go-live qualification of an AI agent, ten qualified-enum input fields, one structured output: autonomy level, criticality, AI Act role, applicable obligations, DDAO controls, required sign-offs.");
 }

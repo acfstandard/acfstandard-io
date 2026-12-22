@@ -268,7 +268,7 @@ export default async function RegulationArticleToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.regulation.article", "acf.regulation.article", fr
+  return metaPage(locale, "/tools/acf.regulation.article", fr ? "acf.regulation.article, outil MCP" : "acf.regulation.article, MCP tool", fr
           ? "Récupère le texte vérifié d’un article réglementaire (AI Act, RGPD, DORA, NIS2, ISO 42001) et sa traduction opérationnelle ACF : principes activés, fiches qui l’opérationnalisent, note de mise en œuvre et date d’application."
           : "Fetch the verified text of a regulatory article (AI Act, GDPR, DORA, NIS2, ISO 42001) and its operational translation into ACF: activated principles, cards that operationalise it, implementation note and date of application.");
 }

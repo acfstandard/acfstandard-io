@@ -13,6 +13,9 @@ const OR_VIF = "#e8c96a";
 const GRIS = "#bac7db";
 
 export default async function OG() {
+  // Le vrai logo de l'ACF, pas le bouclier
+  const octets = new Uint8Array(await (await fetch(new URL("../public/acf-logo-barre.png", import.meta.url))).arrayBuffer());
+  const logo = `data:image/png;base64,${btoa(octets.reduce((t, o) => t + String.fromCharCode(o), ""))}`;
   return new ImageResponse(
     (
       <div
@@ -30,30 +33,7 @@ export default async function OG() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "22px" }}>
-          <div style={{ display: "flex", position: "relative", width: "64px", height: "64px" }}>
-            <svg width="64" height="64" viewBox="0 0 100 100">
-              <path d="M50 5 L90 18 L90 50 Q90 80 50 95 Q10 80 10 50 L10 18 Z" fill="#0E1F3D" stroke={OR} strokeWidth="4" />
-              <path d="M50 12 L84 23 L84 50 Q84 76 50 88 Q16 76 16 50 L16 23 Z" fill="none" stroke={OR_VIF} strokeWidth="1" opacity="0.5" />
-            </svg>
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                paddingTop: "4px",
-                fontSize: "17px",
-                fontWeight: 800,
-              }}
-            >
-              ACF
-            </div>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: "24px", fontWeight: 700, lineHeight: 1.1 }}>
-            <span>Agentic Commerce</span>
-            <span>Framework</span>
-          </div>
+          <img src={logo} height={64} width={471} alt="" />
           <span style={{ marginLeft: "18px", paddingLeft: "22px", borderLeft: "1px solid rgba(255,255,255,0.2)", fontSize: "24px", color: GRIS }}>
             Documentation
           </span>

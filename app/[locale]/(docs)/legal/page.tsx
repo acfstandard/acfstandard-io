@@ -76,7 +76,7 @@ export default async function LegalPage({
       <p>
         {fr ? (
           <>
-            Le livre blanc ACF, les 45 fiches du toolkit et l’ensemble des
+            Le livre blanc ACF, les fiches du toolkit et l’ensemble des
             supports pédagogiques sont distribués sous{" "}
             <a
               href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
@@ -91,7 +91,7 @@ export default async function LegalPage({
           </>
         ) : (
           <>
-            The ACF white paper, the 45 toolkit cards and all
+            The ACF white paper, the toolkit cards and all
             pedagogical materials are distributed under{" "}
             <a
               href="https://creativecommons.org/licenses/by-nc-sa/4.0/"

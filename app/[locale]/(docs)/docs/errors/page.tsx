@@ -139,7 +139,7 @@ export default async function ErrorsPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/docs/errors", fr ? "Erreurs" : "Errors", fr
+  return metaPage(locale, "/docs/errors", fr ? "Les erreurs d'acf-mcp" : "acf-mcp errors", fr
           ? "Ce que renvoie acf-mcp quand un appel échoue : une erreur JSON-RPC dont le message dit précisément ce qui ne va pas. Le serveur ne devine jamais une valeur à votre place."
           : "What acf-mcp returns when a call fails: a JSON-RPC error whose message states precisely what is wrong. The server never guesses a value for you.");
 }

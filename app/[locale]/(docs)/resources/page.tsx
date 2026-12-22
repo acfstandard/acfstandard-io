@@ -7,7 +7,6 @@ import { CodeBlock } from "@/components/CodeBlock";
 
 type Category = {
   slug: "doctrine" | "fiches" | "regulators" | "reference";
-  count: string;
   titleEn: string;
   titleFr: string;
   blurbEn: string;
@@ -17,7 +16,6 @@ type Category = {
 const CATEGORIES: Category[] = [
   {
     slug: "doctrine",
-    count: "×27",
     titleEn: "Doctrine",
     titleFr: "Doctrine",
     blurbEn:
@@ -27,17 +25,15 @@ const CATEGORIES: Category[] = [
   },
   {
     slug: "fiches",
-    count: "×45",
     titleEn: "Toolkit cards",
     titleFr: "Fiches du toolkit",
     blurbEn:
-      "The 45 ACF toolkit cards (Decide ACF-01 to ACF-20, Organise ACF-O1 to ACF-O10, Operate ACF-P1 to ACF-P15), bilingual, served as Markdown. The operational backbone of the standard.",
+      "The ACF toolkit cards (Decide ACF-01 to ACF-20, Organise ACF-O1 to ACF-O10, Operate ACF-P1 to ACF-P15), bilingual, served as Markdown. The operational backbone of the standard.",
     blurbFr:
-      "Les 45 fiches du toolkit ACF (Décider ACF-01 à ACF-20, Organiser ACF-O1 à ACF-O10, Opérer ACF-P1 à ACF-P15), bilingues, servies en Markdown. La colonne vertébrale opérationnelle du standard.",
+      "Les fiches du toolkit ACF (Décider ACF-01 à ACF-20, Organiser ACF-O1 à ACF-O10, Opérer ACF-P1 à ACF-P15), bilingues, servies en Markdown. La colonne vertébrale opérationnelle du standard.",
   },
   {
     slug: "regulators",
-    count: "×5",
     titleEn: "Regulator guides",
     titleFr: "Guides régulateurs",
     blurbEn:
@@ -47,7 +43,6 @@ const CATEGORIES: Category[] = [
   },
   {
     slug: "reference",
-    count: "×3",
     titleEn: "Reference",
     titleFr: "Référence",
     blurbEn:
@@ -125,12 +120,9 @@ export default async function ResourcesOverviewPage({
             href={`/resources/${c.slug}` as never}
             className="group rounded-lg border border-white/10 bg-white/[0.03] p-5 transition hover:border-gold/30"
           >
-            <div className="flex items-center justify-between">
-              <span className="font-display text-lg font-semibold text-white">
-                {fr ? c.titleFr : c.titleEn}
-              </span>
-              <span className="font-mono text-sm text-gold/70">{c.count}</span>
-            </div>
+            <span className="font-display text-lg font-semibold text-white">
+              {fr ? c.titleFr : c.titleEn}
+            </span>
             <p className="mt-2 text-[14px] leading-relaxed text-navy-50/75">
               {fr ? c.blurbFr : c.blurbEn}
             </p>
@@ -187,8 +179,8 @@ export default async function ResourcesOverviewPage({
         <li>
           <code>acf://fiche/{`{ACF-01..ACF-20 | ACF-O1..ACF-O10 | ACF-P1..ACF-P15}`}</code>{": "}
           {fr
-            ? "une des 45 fiches du toolkit (Markdown)"
-            : "one of the 45 toolkit cards (Markdown)"}
+            ? "une des fiches du toolkit (Markdown)"
+            : "one of the toolkit cards (Markdown)"}
         </li>
         <li>
           <code>acf://guide/{`{ai-act|gdpr|dora|nis2|iso-42001}`}</code>{": "}
@@ -273,7 +265,7 @@ console.log(contents[0].text);       // served_locale header + card body`}
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/resources", fr ? "Référence des ressources" : "Resources reference", fr
+  return metaPage(locale, "/resources", fr ? "Les ressources d'acf-mcp" : "acf-mcp resources", fr
           ? "Le serveur acf-mcp expose le corpus ACF comme ressources MCP : URI canoniques, MIME typés, lectures seules, contenu signé. Chaque ressource est addressable par son URI acf://… et servable dans la langue négociée par le client."
           : "The acf-mcp server exposes the ACF corpus as MCP resources, canonical URIs, typed MIME, read-only access, signed content. Every resource is addressable by its acf://… URI and served in the locale negotiated with the client.");
 }

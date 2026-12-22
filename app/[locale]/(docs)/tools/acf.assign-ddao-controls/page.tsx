@@ -382,7 +382,7 @@ export default async function AssignDdaoControlsToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.assign-ddao-controls", "acf.assign-ddao-controls", fr
+  return metaPage(locale, "/tools/acf.assign-ddao-controls", fr ? "acf.assign-ddao-controls, outil MCP" : "acf.assign-ddao-controls, MCP tool", fr
           ? "Jeu de contrôles ACF calé sur le niveau d’autonomie et la classe de risque d’un agent, double vocabulaire (recommended_controls en langage métier + ddao_controls canoniques), effort estimé en jours et propriétaires identifiés."
           : "ACF control set scoped to an agent’s autonomy level and risk class, dual vocabulary (plain-English recommended_controls + canonical ddao_controls), estimated effort in days, and identified owners.");
 }

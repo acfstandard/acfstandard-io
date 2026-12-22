@@ -130,7 +130,7 @@ export const docsNav: NavGroup[] = [
         href: "/doctrine/kill-switch",
       },
       {
-        title: { en: "45 cards", fr: "45 fiches" },
+        title: { en: "Toolkit cards", fr: "Fiches du toolkit" },
         href: "/doctrine/fiches",
       },
     ],

@@ -39,14 +39,14 @@ export default async function CalculatePage({
             Reportez l’indice et les notes par dimension sur la fiche ACF-01 imprimable, puis
             fixez trois actions sur la dimension la plus dépendante. L’étape suivante du
             toolkit est la Carte Décisionnelle (ACF-02), suivie de la Matrice de Criticité
-            (ACF-03). Voir les <Link href="/doctrine/fiches">45 fiches</Link>.
+            (ACF-03). Voir les <Link href="/doctrine/fiches">fiches</Link>.
           </>
         ) : (
           <>
             Record the index and the per-dimension scores on the printable ACF-01 card, then
             set three actions on the most dependent dimension. The next step in the toolkit
             is the Decision Map (ACF-02), followed by the Criticality Matrix (ACF-03). See
-            the <Link href="/doctrine/fiches">45 cards</Link>.
+            the <Link href="/doctrine/fiches">cards</Link>.
           </>
         )}
       </p>

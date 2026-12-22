@@ -140,8 +140,8 @@ export default async function CustomClientPage({
         <li>
           <strong>Resources</strong>{": "}
           {fr
-            ? "79 ressources (livre blanc, 45 fiches, 5 guides réglementaires, manuel, deck, glossaire). Voir la "
-            : "79 resources (white paper, 45 cards, 5 regulatory guides, manual, deck, glossary). See the "}
+            ? "Les ressources : livre blanc, fiches du toolkit, guides réglementaires, manuel, deck, glossaire. Voir la "
+            : "The resources: white paper, toolkit cards, regulatory guides, manual, deck, glossary. See the "}
           <a href={fr ? "/fr/resources" : "/resources"}>{fr ? "référence ressources" : "resources reference"}</a>.
         </li>
         <li>

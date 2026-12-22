@@ -72,7 +72,7 @@ export default async function AuthenticationPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/docs/authentication", fr ? "Authentification" : "Authentication", fr
+  return metaPage(locale, "/docs/authentication", fr ? "L'authentification dans acf-mcp" : "Authentication in acf-mcp", fr
           ? "acf-mcp ne demande aucune authentification : c’est un serveur local, lancé par votre client MCP sur votre propre poste, qui ne détient aucune donnée sensible."
           : "acf-mcp requires no authentication: it is a local server, started by your MCP client on your own machine, that holds no sensitive data.");
 }

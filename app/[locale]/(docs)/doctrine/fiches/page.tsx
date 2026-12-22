@@ -16,11 +16,11 @@ export default async function FichesIndexPage({
 
   return (
     <DocsPage
-      title={fr ? "Les 45 fiches du toolkit" : "The 45 toolkit cards"}
+      title={fr ? "Les fiches du toolkit" : "The toolkit cards"}
       description={
         fr
-          ? "Le toolkit ACF compte 45 fiches en 3 familles : Décider (ACF-01 à ACF-20), Organiser (ACF-O1 à ACF-O10) et Opérer (ACF-P1 à ACF-P15). Chacune s’imprime, se remplit, se date et se signe ; le serveur MCP les expose sous l’URI acf://fiche/ACF-XX."
-          : "The ACF toolkit has 45 cards in three families: Decide (ACF-01 to ACF-20), Organise (ACF-O1 to ACF-O10) and Operate (ACF-P1 to ACF-P15). Each one is printed, filled in, dated and signed; the MCP server exposes them at acf://fiche/ACF-XX."
+          ? "Le toolkit ACF range ses fiches en 3 familles : Décider (ACF-01 à ACF-20), Organiser (ACF-O1 à ACF-O10) et Opérer (ACF-P1 à ACF-P15). Chacune s’imprime, se remplit, se date et se signe ; le serveur MCP les expose sous l’URI acf://fiche/ACF-XX."
+          : "The ACF toolkit sorts its cards into 3 families: Decide (ACF-01 to ACF-20), Organise (ACF-O1 to ACF-O10) and Operate (ACF-P1 to ACF-P15). Each one is printed, filled in, dated and signed; the MCP server exposes them at acf://fiche/ACF-XX."
       }
       badge={fr ? "Doctrine" : "Doctrine"}
     >
@@ -148,7 +148,7 @@ export default async function FichesIndexPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/doctrine/fiches", fr ? "Les 45 fiches du toolkit" : "The 45 toolkit cards", fr
-          ? "Le toolkit ACF compte 45 fiches en 3 familles : Décider (ACF-01 à ACF-20), Organiser (ACF-O1 à ACF-O10) et Opérer (ACF-P1 à ACF-P15). Chacune s’imprime, se remplit, se date et se signe ; le serveur MCP les expose sous l’URI acf://fiche/ACF-XX."
-          : "The ACF toolkit has 45 cards in three families: Decide (ACF-01 to ACF-20), Organise (ACF-O1 to ACF-O10) and Operate (ACF-P1 to ACF-P15). Each one is printed, filled in, dated and signed; the MCP server exposes them at acf://fiche/ACF-XX.");
+  return metaPage(locale, "/doctrine/fiches", fr ? "Les fiches du toolkit" : "The toolkit cards", fr
+          ? "Le toolkit ACF range ses fiches en 3 familles : Décider (ACF-01 à ACF-20), Organiser (ACF-O1 à ACF-O10) et Opérer (ACF-P1 à ACF-P15). Chacune s’imprime, se remplit, se date et se signe ; le serveur MCP les expose sous l’URI acf://fiche/ACF-XX."
+          : "The ACF toolkit sorts its cards into 3 families: Decide (ACF-01 to ACF-20), Organise (ACF-O1 to ACF-O10) and Operate (ACF-P1 to ACF-P15). Each one is printed, filled in, dated and signed; the MCP server exposes them at acf://fiche/ACF-XX.");
 }

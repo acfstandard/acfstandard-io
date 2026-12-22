@@ -194,7 +194,7 @@ export default async function FaqPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/docs/faq", fr ? "FAQ" : "FAQ", fr
+  return metaPage(locale, "/docs/faq", fr ? "Questions fréquentes sur acf-mcp" : "acf-mcp FAQ", fr
           ? "Réponses courtes et directes aux questions les plus fréquentes sur acf-mcp : déterminisme, signature, plateformes supportées, extensions, et limites assumées."
           : "Short, direct answers to the most frequent questions about acf-mcp: determinism, signing, supported platforms, extensions, and stated boundaries.");
 }

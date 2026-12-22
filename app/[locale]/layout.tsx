@@ -4,6 +4,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { AgentAcf } from "@/components/AgentAcf";
+import { enJson, noeudsSite } from "@/lib/donnees-structurees";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -51,6 +52,7 @@ export default async function LocaleLayout({
       <head>
         <link rel="preload" href="/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossOrigin="" />
         <meta name="theme-color" content="#050c1a" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: enJson(noeudsSite(locale === "fr")) }} />
       </head>
       <body>
         <NextIntlClientProvider messages={messages}>{children}<AgentAcf /></NextIntlClientProvider>

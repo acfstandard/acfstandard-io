@@ -8,12 +8,12 @@ const WITHOUT_BULLETS: { fr: string; en: string }[] = [
   { fr: "À 3h14 du matin, votre agent de scoring crédit refuse 847 prêts en cascade, et personne ne peut reconstituer la décision le lendemain.", en: "At 3:14 AM, your credit-scoring agent refuses 847 loans in cascade, and no one can reconstruct the decision the next day." },
   { fr: "L'agent service client a promis un remboursement de 4 200 € à un client, puis le redéploiement a effacé la trace de la promesse.", en: "The customer service agent promised a 4,200 euros refund, then the redeploy wiped any trace of the commitment." },
   { fr: "Votre agent achats vient de signer un contrat de 540 000 € avec un fournisseur sous sanctions UE, sans contrôle préalable documenté.", en: "Your procurement agent just signed a 540,000 euros contract with an EU-sanctioned supplier, with no documented pre-screening." },
-  { fr: "Quand l'auditeur demande qui répond civilement, la réponse part en boucle de blâme entre la DSI, le fournisseur du modèle et le métier.", en: "When the auditor asks who bears civil liability, the answer loops between IT, the model vendor, and the business unit." },
+  { fr: "Quand l'auditeur demande qui en répond, la réponse part en boucle de blâme entre la DSI, le fournisseur du modèle et le métier.", en: "When the auditor asks who answers for it, the answer loops between IT, the model vendor, and the business unit." },
   { fr: "Aucune trace ne permet de démontrer que la décision a respecté l'AI Act, l'ISO 42001 ou les obligations de votre secteur.", en: "No trace exists to demonstrate the decision complied with the AI Act, ISO 42001, or your sector's obligations." },
 ];
 
 const WITH_BULLETS: { fr: string; en: string }[] = [
-  { fr: "La décision de 3h14 porte une signature Ed25519, un hash SHA-256 chaîné, et le nom du DDAO qui en répond civilement.", en: "The 3:14 AM decision carries an Ed25519 signature, a chained SHA-256 hash, and the name of the DDAO who bears civil liability." },
+  { fr: "La décision de 3h14 porte une signature Ed25519, un hash SHA-256 chaîné, et le nom du DDAO qui en répond.", en: "The 3:14 AM decision carries an Ed25519 signature, a chained SHA-256 hash, and the name of the DDAO who answers for it." },
   { fr: "La promesse de remboursement dépasse le seuil du mandat (ACF-13) : l'agent est suspendu par le kill switch (ACF-07) et l'incident est consigné avant tout redéploiement.", en: "The refund commitment exceeds the mandate threshold (ACF-13): the agent is suspended by the kill switch (ACF-07) and the incident is recorded before any redeploy." },
   { fr: "La signature du contrat fournisseur est une décision en co-décision, pas en autonomie : l'agent prépare, un humain nommé signe, et la décision est inscrite au registre (ACF-09).", en: "Signing the supplier contract is a co-decision, not an autonomous one: the agent prepares, a named human signs, and the decision is entered in the register (ACF-09)." },
   { fr: "L'auditeur reçoit en 30 secondes un PDF signé, mappé sur AI Act, ISO 42001, NIST AI RMF, RGPD et COBIT.", en: "The auditor receives a signed PDF in 30 seconds, mapped to EU AI Act, ISO 42001, NIST AI RMF, GDPR, and COBIT." },
@@ -27,7 +27,7 @@ const THREE_ANSWERS = [
 ] as const;
 
 const TRUST_PROPERTIES = [
-  { titleFr: "Identité signée", titleEn: "Signed identity", bodyFr: "Chaque décision agentique est signée Ed25519 et porte le nom du DDAO qui en répond civilement ; aucune autonomie anonyme n'est admise par le standard.", bodyEn: "Every agentic decision is Ed25519-signed and carries the name of the DDAO who bears civil liability; no anonymous autonomy is permitted by the standard." },
+  { titleFr: "Identité signée", titleEn: "Signed identity", bodyFr: "Chaque décision agentique est signée Ed25519 et porte le nom du DDAO qui en répond ; aucune autonomie anonyme n'est admise par le standard.", bodyEn: "Every agentic decision is Ed25519-signed and carries the name of the DDAO who answers for it; no anonymous autonomy is permitted by the standard." },
   { titleFr: "Vérification réplicable", titleEn: "Replicable verification", bodyFr: "La signature Ed25519 des décisions et la doctrine ACF signée, publiée avec sa clé publique, permettent à un tiers, des années plus tard, de rejouer la vérification sans dépendre de vous.", bodyEn: "The Ed25519 signature of decisions and the signed ACF doctrine, published with its public key, let a third party, years later, replay the verification without depending on you." },
   { titleFr: "Trace rattachée au droit", titleEn: "Trace tied to the law", bodyFr: "La correspondance des fiches avec l'AI Act, l'ISO 42001, le NIST AI RMF, le RGPD et COBIT rattache chaque trace aux obligations qu'elle documente, là où un log technique reste muet.", bodyEn: "The mapping of the cards to the EU AI Act, ISO 42001, NIST AI RMF, GDPR and COBIT ties each trace to the obligations it documents, where a technical log says nothing." },
 ];
@@ -67,11 +67,11 @@ export default async function WhyAcfPage({
             <strong>« Montrez-moi, maintenant, la trace cryptographique de la décision
             prise par votre agent IA à 3h14, lorsqu'il a révoqué la ligne de crédit du
             client Dupont-Mercier ; je veux le hash, la signature, le modèle, le prompt,
-            et le nom de la personne physique qui en porte la responsabilité civile. »</strong>{" "}
-            Votre auditeur, le 17 mars 2027, 14h12.
+            et le nom de la personne qui en répond. »</strong>{" "}
+            Votre auditeur, le 17 mars 2028, 14h12.
             <br />
             <br />
-            Ce n'est pas une hypothèse : l'application des obligations « haut risque » de
+            L'application des obligations « haut risque » de
             l'AI Act européen commence le <strong>2 décembre 2027</strong>.
           </>
         ) : (
@@ -79,11 +79,11 @@ export default async function WhyAcfPage({
             <strong>“Show me, right now, the cryptographic trace of the decision your AI
             agent took at 3:14 AM when it revoked the credit line of customer
             Dupont-Mercier; I want the hash, the signature, the model, the prompt, and
-            the name of the natural person bearing civil liability.”</strong>{" "}
-            Your auditor, March 17, 2027, 2:12 PM.
+            the name of the person who answers for it.”</strong>{" "}
+            Your auditor, March 17, 2028, 2:12 PM.
             <br />
             <br />
-            This is not hypothetical: EU AI Act high-risk enforcement begins{" "}
+            EU AI Act high-risk enforcement begins{" "}
             <strong>December 2, 2027</strong>.
           </>
         )}

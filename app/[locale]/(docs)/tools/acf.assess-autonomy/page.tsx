@@ -415,7 +415,7 @@ export default async function AssessAutonomyToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.assess-autonomy", "acf.assess-autonomy", fr
+  return metaPage(locale, "/tools/acf.assess-autonomy", fr ? "acf.assess-autonomy, outil MCP" : "acf.assess-autonomy, MCP tool", fr
           ? "Décision d’autonomie isolée : faut-il que l’agent propose, décide ou exécute ? Quatre champs en entrée, un niveau d’autonomie déléguée en sortie (suggestif, co-décision, autonome supervisé ou autonome), avec critères go/no-go, seuils de gating, et conception du kill switch."
           : "Standalone autonomy decision: should the agent propose, decide or execute? Four input fields, one delegated autonomy level out (advisory, co-decision, supervised autonomous or autonomous), with go/no-go criteria, gating thresholds, and kill switch design.");
 }

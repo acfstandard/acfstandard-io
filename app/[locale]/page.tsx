@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Ciel } from "@/components/Ciel";
 import { CodeBlock, highlight } from "@/components/CodeBlock";
 import { metaPage } from "@/lib/meta";
+import { enJson, noeudLogiciel } from "@/lib/donnees-structurees";
 
 type Params = { locale: string };
 
@@ -79,6 +80,7 @@ export default async function Home({ params }: { params: Promise<Params> }) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: enJson([noeudLogiciel(locale === "fr")]) }} />
       <Topbar />
       <main id="contenu" className="relative z-[1]">
         {/* Premier écran : la promesse à gauche, l'appel d'outil à droite, le ciel derrière */}

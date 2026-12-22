@@ -21,6 +21,8 @@ const nextConfig = {
   // La page « Contribuer » renvoyait vers un dépôt privé : ses adresses mènent à la FAQ.
   async redirects() {
     return [
+      { source: "/docs", destination: "/docs/introduction", permanent: true },
+      { source: "/fr/docs", destination: "/fr/docs/introduction", permanent: true },
       { source: "/contributing", destination: "/docs/faq", permanent: true },
       { source: "/fr/contributing", destination: "/fr/docs/faq", permanent: true },
     ];

@@ -425,7 +425,7 @@ export default async function EvaluateAgentMandateToolPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/tools/acf.evaluate-agent-mandate", "acf.evaluate-agent-mandate", fr
+  return metaPage(locale, "/tools/acf.evaluate-agent-mandate", fr ? "acf.evaluate-agent-mandate, outil MCP" : "acf.evaluate-agent-mandate, MCP tool", fr
           ? "Audit préliminaire d’un mandat d’agent existant, huit checks canoniques (DDAO nommé, périmètre, actions interdites, seuils d’escalade, kill switch, registre, version doctrine, sign-off) → verdict approve / approve_with_changes / reject + additions requises."
           : "Preliminary audit of an existing agent mandate, eight canonical checks (DDAO appointed, perimeter, forbidden actions, escalation thresholds, kill switch, audit log, doctrine version, sign-off) → verdict approve / approve_with_changes / reject + required additions.");
 }

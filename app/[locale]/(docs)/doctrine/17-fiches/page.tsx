@@ -1,6 +1,6 @@
 import { redirect } from "@/i18n/navigation";
 
-// Former URL of the card list (17 cards); the toolkit now has 45.
+// Former URL of the card list.
 export default async function LegacyFichesPage({
   params,
 }: {

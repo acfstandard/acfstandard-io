@@ -276,7 +276,7 @@ export default async function ZedPage({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fr = locale === "fr";
-  return metaPage(locale, "/integrations/zed", "Zed", fr
+  return metaPage(locale, "/integrations/zed", fr ? "Installer acf-mcp dans Zed" : "Set up acf-mcp in Zed", fr
           ? "Branchez acf-mcp à Zed via le système context_servers. Configuration minimaliste, alignée sur la philosophie de l’éditeur."
           : "Wire acf-mcp into Zed through the context_servers system. Minimal config, aligned with the editor’s philosophy.");
 }
