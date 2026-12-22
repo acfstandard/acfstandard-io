@@ -2,7 +2,7 @@
  * theme: maquette refonte acfstandard.com, nuit et or (by request)
  * genre: modern-minimal
  * shape: docs, a sidebar, the page, its table of contents
- * nav: the ACF shield and name, five sections, search, language, one gold action; a drawer under 1360px
+ * nav: the horizontal ACF logo, five sections, search, language, one gold action; a drawer under 1400px
  * footer: the maquette footer, shield and motto, four link columns, the four official accounts
  * hero: home only, the doctrine answering a tool call over the constellations of the maquette
  * posture: restrained
@@ -208,12 +208,18 @@ pre {
   white-space: nowrap;
 }
 .marque img {
-  width: auto;
-  height: 58px;
+  width: min(324px, 100vw - 226px);
+  height: auto;
+}
+/* sous 480 px, la langue passe dans le menu : le logo garde une taille lisible */
+@media (max-width: 479px) {
+  .marque img {
+    width: calc(100vw - 176px);
+  }
 }
 .marque-r {
   align-self: flex-start;
-  margin: 6px 0 0 -10px;
+  margin: 1px 0 0 -7px;
   color: var(--or-vif);
   font-size: 13px;
   font-weight: 600;

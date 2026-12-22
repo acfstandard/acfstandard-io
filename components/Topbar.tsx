@@ -17,20 +17,15 @@ const LIENS = [
 ] as const;
 
 const MOTS = {
-  fr: { nav: "Navigation principale", docs: "Documentation", installer: "Installer acf-mcp", menu: "Menu", fermer: "Fermer", langue: "English version", autre: "EN" },
-  en: { nav: "Main navigation", docs: "Documentation", installer: "Install acf-mcp", menu: "Menu", fermer: "Close", langue: "Version française", autre: "FR" },
+  fr: { nav: "Navigation principale", installer: "Installer acf-mcp", menu: "Menu", fermer: "Fermer", langue: "English version", autre: "EN" },
+  en: { nav: "Main navigation", installer: "Install acf-mcp", menu: "Menu", fermer: "Close", langue: "Version française", autre: "FR" },
 };
 
-export function Marque({ docs }: { docs?: string }) {
+export function Marque() {
   return (
     <Link href="/" className="marque">
-      <img src="/acf-logo-web.png" alt="ACF, Agentic Commerce Framework" width={114} height={58} />
+      <img src="/acf-logo-barre.png" alt="ACF, Agentic Commerce Framework" width={324} height={44} />
       <span className="marque-r" aria-hidden="true">®</span>
-      {docs && (
-        <span className="ml-1 hidden border-l border-white/25 pl-4 text-[17px] font-semibold tracking-normal text-gr-2 [font-stretch:100%] sm:inline min-[1360px]:max-[1559px]:hidden">
-          {docs}
-        </span>
-      )}
     </Link>
   );
 }
@@ -50,9 +45,9 @@ export function Topbar() {
         {locale === "fr" ? "Aller au contenu" : "Skip to content"}
       </a>
       <div className="mx-auto flex h-[72px] max-w-page items-center gap-3 px-[var(--marge)]">
-        <Marque docs={m.docs} />
+        <Marque />
 
-        <nav aria-label={m.nav} className="ml-8 hidden items-center gap-6 min-[1360px]:flex">
+        <nav aria-label={m.nav} className="ml-8 hidden items-center gap-6 min-[1400px]:flex">
           {LIENS.map((l) => {
             const ici = pathname.startsWith(l.actif);
             return (
@@ -77,7 +72,7 @@ export function Topbar() {
             locale={locale === "en" ? "fr" : "en"}
             lang={locale === "en" ? "fr" : "en"}
             aria-label={m.langue}
-            className="flex h-11 min-w-[44px] items-center justify-center text-[15px] font-semibold text-gr-2 transition-colors hover:text-white"
+            className="flex h-11 min-w-[44px] items-center justify-center text-[15px] max-[479px]:hidden font-semibold text-gr-2 transition-colors hover:text-white"
           >
             {m.autre}
           </Link>
@@ -88,7 +83,7 @@ export function Topbar() {
             type="button"
             aria-haspopup="dialog"
             onClick={() => tiroir.current?.showModal()}
-            className="min-h-[44px] px-1 text-[16px] font-semibold text-white min-[1360px]:hidden"
+            className="min-h-[44px] px-1 text-[16px] font-semibold text-white min-[1400px]:hidden"
           >
             {m.menu}
           </button>
@@ -137,6 +132,14 @@ export function Topbar() {
           </nav>
           <Link href="/docs/quickstart" className="btn btn-or mt-8 w-full">
             {m.installer}
+          </Link>
+          <Link
+            href={pathname}
+            locale={locale === "en" ? "fr" : "en"}
+            lang={locale === "en" ? "fr" : "en"}
+            className="mt-3 flex min-h-[44px] items-center justify-center text-[17px] font-semibold text-gr-2 min-[480px]:hidden"
+          >
+            {m.langue}
           </Link>
         </div>
       </dialog>
