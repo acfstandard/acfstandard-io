@@ -4,6 +4,7 @@ import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Steps, Step } from "@/components/Steps";
 import { Tabs } from "@/components/Tabs";
+import { metaPage } from "@/lib/meta";
 
 const CLAUDE_DESKTOP_CONFIG = `{
   "mcpServers": {
@@ -280,4 +281,12 @@ export default async function QuickstartPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/docs/quickstart", fr ? "Démarrage rapide" : "Quickstart", fr
+          ? "Installez acf-mcp dans votre client IA en 30 secondes. Aucune clé API, aucun compte, aucun service distant : tout tourne en local via npx."
+          : "Install acf-mcp in your AI client in 30 seconds. No API key, no account, no remote service, everything runs locally via npx.");
 }

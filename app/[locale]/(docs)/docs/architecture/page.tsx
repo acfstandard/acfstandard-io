@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
+import { metaPage } from "@/lib/meta";
 
 const PIPELINE_FLOW = `client (Claude Desktop, Cursor, ...)
    |
@@ -192,4 +193,12 @@ export default async function ArchitecturePage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/docs/architecture", fr ? "Architecture" : "Architecture", fr
+          ? "acf-mcp est un serveur stdio local-first, déterministe, sans appel LLM interne. Base de connaissances versionnée et signée Ed25519. Le traitement est entièrement local (validation, moteur de règles, signature), aucun appel réseau, aucun modèle : la sortie est produite de façon déterministe et signée."
+          : "acf-mcp is a local-first stdio server, deterministic, with no internal LLM call. Versioned and Ed25519-signed knowledge base. Processing is fully local (validation, rule engine, signing), no network call, no model: output is produced deterministically and signed.");
 }

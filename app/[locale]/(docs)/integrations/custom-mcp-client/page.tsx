@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { metaPage } from "@/lib/meta";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -159,4 +160,12 @@ export default async function CustomClientPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/integrations/custom-mcp-client", fr ? "Client MCP custom" : "Custom MCP client", fr
+          ? "Si aucun client MCP de l’écosystème ne couvre votre cas, bot Slack, backend SaaS, automatisation interne, vous pouvez parler à acf-mcp directement avec le SDK officiel @modelcontextprotocol/sdk (Node, Python, Go en cours)."
+          : "If no MCP client in the ecosystem fits your case: Slack bot, SaaS backend, internal automation, you can talk to acf-mcp directly using the official @modelcontextprotocol/sdk (Node, Python, Go in progress).");
 }

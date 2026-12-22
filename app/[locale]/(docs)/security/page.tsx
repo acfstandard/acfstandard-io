@@ -4,6 +4,7 @@ import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Steps, Step } from "@/components/Steps";
+import { metaPage } from "@/lib/meta";
 
 const REPORT_TEMPLATE = `Subject: [acf-mcp security] <short title>
 
@@ -49,15 +50,13 @@ export default async function SecurityPage({
       <Callout variant="warning" locale={fr ? "fr" : "en"}>
         {fr ? (
           <>
-            Ne déposez pas une vulnérabilité dans le tracker public d’issues
-            GitHub. Envoyez d’abord un email chiffré (voir ci-dessous), puis
-            attendez accusé de réception sous 72 heures.
+            Signalez une vulnérabilité par email chiffré (voir ci-dessous),
+            jamais en public, puis attendez l’accusé de réception sous 72 heures.
           </>
         ) : (
           <>
-            Do not file a vulnerability in the public GitHub issue tracker.
-            First send an encrypted email (see below), then wait for
-            acknowledgement within 72 hours.
+            Report a vulnerability by encrypted email (see below), never in
+            public, then wait for acknowledgement within 72 hours.
           </>
         )}
       </Callout>
@@ -116,8 +115,8 @@ export default async function SecurityPage({
         >
           <p>
             {fr
-              ? "Le mainteneur confirme la réception, ouvre un canal privé (issue privée GitHub ou thread chiffré) et propose une estimation de criticité."
-              : "The maintainer confirms receipt, opens a private channel (GitHub private security advisory or encrypted thread) and proposes a severity estimate."}
+              ? "Le mainteneur confirme la réception, ouvre un échange chiffré et propose une estimation de criticité."
+              : "The maintainer confirms receipt, opens an encrypted exchange and proposes a severity estimate."}
           </p>
         </Step>
         <Step
@@ -164,13 +163,13 @@ export default async function SecurityPage({
         {fr ? (
           <>
             Aucun programme rémunéré actuellement. Les reporters qui suivent ce
-            processus sont crédités nominativement dans les release notes GitHub
+            processus sont crédités nominativement dans les notes
             de la version corrigée, sauf demande explicite d’anonymat.
           </>
         ) : (
           <>
             No paid programme currently. Reporters who follow this process are
-            credited by name in the GitHub release notes of the fixed release,
+            credited by name in the release notes of the fixed release,
             unless they explicitly request anonymity.
           </>
         )}
@@ -186,4 +185,12 @@ export default async function SecurityPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/security", fr ? "Politique de sécurité" : "Security policy", fr
+          ? "Comment signaler une vulnérabilité acf-mcp, fenêtre de divulgation responsable et reconnaissance. Pas de bug bounty financier ; reconnaissance publique dans les release notes."
+          : "How to report an acf-mcp vulnerability, responsible disclosure window and recognition. No paid bug bounty; public recognition in the release notes.");
 }

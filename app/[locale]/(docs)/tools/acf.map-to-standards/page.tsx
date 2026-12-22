@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { metaPage } from "@/lib/meta";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -285,4 +286,12 @@ export default async function MapToStandardsToolPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/tools/acf.map-to-standards", "acf.map-to-standards", fr
+          ? "Index inversé entre les fiches du toolkit ACF et les articles des référentiels externes (AI Act, RGPD, DORA, NIS2, ISO/IEC 42001) : pour une fiche, les articles qu’elle opérationnalise ; sans fiche, l’inventaire complet des fiches citées par la correspondance."
+          : "Reverse index between the ACF toolkit cards and the articles of the external standards (AI Act, GDPR, DORA, NIS2, ISO/IEC 42001): for one card, the articles it operationalises; without a card, the full inventory of the cards the mapping cites.");
 }

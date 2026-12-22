@@ -4,6 +4,7 @@ import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Steps, Step } from "@/components/Steps";
 import { Tabs } from "@/components/Tabs";
+import { metaPage } from "@/lib/meta";
 
 const CURSOR_CONFIG = `{
   "mcpServers": {
@@ -292,4 +293,12 @@ export default async function CursorPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/integrations/cursor", "Cursor", fr
+          ? "Ajoutez acf-mcp à Cursor pour que son agent appelle les outils de gouvernance ACF directement dans votre IDE."
+          : "Add acf-mcp to Cursor so its agent can call ACF governance tools directly inside your IDE.");
 }

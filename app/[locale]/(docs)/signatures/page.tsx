@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
+import { metaPage } from "@/lib/meta";
 
 export default async function SignaturesOverviewPage({
   params,
@@ -120,4 +121,12 @@ export default async function SignaturesOverviewPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/signatures", fr ? "Signatures de doctrine" : "Doctrine signatures", fr
+          ? "La doctrine ACF servie par acf-mcp est signée Ed25519, et chaque sortie d’outil de raisonnement porte l’empreinte et la signature de la doctrine qui l’a produite. Vérifiez hors ligne, avec la clé publique d’ACF, que cette doctrine est bien celle qui a été publiée."
+          : "The ACF doctrine served by acf-mcp is Ed25519-signed, and every reasoning tool output carries the hash and signature of the doctrine that produced it. Verify offline, with the ACF public key, that this doctrine is the one that was published.");
 }

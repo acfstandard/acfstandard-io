@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { metaPage } from "@/lib/meta";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -263,4 +264,12 @@ export default async function FicheLookupToolPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/tools/acf.fiche.lookup", "acf.fiche.lookup", fr
+          ? "Récupère le contenu d’une des 45 fiches du toolkit ACF (ACF-01 à ACF-20, ACF-O1 à ACF-O10, ACF-P1 à ACF-P15) : titre, objectif, sections à remplir, famille et lien de la fiche imprimable. Aucune interprétation, le texte de la doctrine signée."
+          : "Fetch the content of one of the 45 ACF toolkit cards (ACF-01 to ACF-20, ACF-O1 to ACF-O10, ACF-P1 to ACF-P15): title, purpose, sections to fill in, family and link to the printable card. No interpretation, the text of the signed doctrine.");
 }

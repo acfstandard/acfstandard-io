@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { AgentAcf } from "@/components/AgentAcf";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -15,21 +16,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata" });
+  // Valeurs par défaut : chaque page déclare son titre, sa description et son adresse canonique (lib/meta.ts).
   return {
-    title: t("title"),
+    title: { default: t("title"), template: "%s | acfstandard.io" },
     description: t("description"),
     metadataBase: new URL("https://acfstandard.io"),
-    alternates: {
-      canonical: locale === "en" ? "/" : `/${locale}`,
-      languages: {
-        en: "/",
-        fr: "/fr",
-      },
-    },
     openGraph: {
       title: t("title"),
       description: t("description"),
-      url: locale === "en" ? "https://acfstandard.io" : `https://acfstandard.io/${locale}`,
       siteName: "acfstandard.io",
       locale: locale === "fr" ? "fr_FR" : "en_US",
       type: "website",
@@ -59,7 +53,7 @@ export default async function LocaleLayout({
         <meta name="theme-color" content="#050c1a" />
       </head>
       <body>
-        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>{children}<AgentAcf /></NextIntlClientProvider>
       </body>
     </html>
   );

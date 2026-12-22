@@ -3,6 +3,7 @@ import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Steps, Step } from "@/components/Steps";
+import { metaPage } from "@/lib/meta";
 
 const CONTINUE_CONFIG = `{
   "experimental": {
@@ -292,4 +293,12 @@ export default async function ContinuePage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/integrations/continue", "Continue", fr
+          ? "Connectez acf-mcp à Continue, l’extension open-source d’assistant IA pour VS Code et JetBrains."
+          : "Wire acf-mcp into Continue, the open-source AI assistant extension for VS Code and JetBrains.");
 }

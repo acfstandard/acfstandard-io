@@ -5,6 +5,7 @@ import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
 import { Ciel } from "@/components/Ciel";
 import { CodeBlock, highlight } from "@/components/CodeBlock";
+import { metaPage } from "@/lib/meta";
 
 type Params = { locale: string };
 
@@ -72,7 +73,7 @@ export default async function Home({ params }: { params: Promise<Params> }) {
     { href: "/mappings", k: "corr" },
     { href: "/whitepaper", k: "lb" },
     { href: "/sovereignty-score", k: "score" },
-    { href: "https://github.com/acfstandard/acf-mcp", k: "code", ext: true },
+    { href: "/docs/faq", k: "faq" },
     { href: "/why-acf", k: "why" },
   ];
 
@@ -207,11 +208,7 @@ export default async function Home({ params }: { params: Promise<Params> }) {
                 const cls = `group block h-full py-7 md:px-7 ${i % 3 === 0 ? "md:pl-0" : "md:border-l md:border-white/15"} border-b border-white/15`;
                 return (
                   <li key={p.k}>
-                    {p.ext ? (
-                      <a href={p.href} target="_blank" rel="noopener noreferrer" className={cls}>{contenu}</a>
-                    ) : (
-                      <Link href={p.href} className={cls}>{contenu}</Link>
-                    )}
+                    <Link href={p.href} className={cls}>{contenu}</Link>
                   </li>
                 );
               })}
@@ -222,4 +219,10 @@ export default async function Home({ params }: { params: Promise<Params> }) {
       <Footer />
     </>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata" });
+  return metaPage(locale, "/", t("title"), t("description"));
 }

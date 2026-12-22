@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
+import { metaPage } from "@/lib/meta";
 
 export default async function FaqPage({
   params,
@@ -24,8 +25,8 @@ export default async function FaqPage({
     >
       <Callout variant="info" locale={fr ? "fr" : "en"}>
         {fr
-          ? "Si une réponse ne couvre pas votre cas, ouvrez une issue (cf. page contributing). Le but est de garder cette FAQ courte et factuelle, pas exhaustive."
-          : "If an answer doesn’t cover your case, open an issue (see contributing page). The goal is to keep this FAQ short and factual, not exhaustive."}
+          ? "Si une réponse ne couvre pas votre cas, écrivez à contact@acfstandard.com. Le but est de garder cette FAQ courte et factuelle, pas exhaustive."
+          : "If an answer doesn’t cover your case, write to contact@acfstandard.com. The goal is to keep this FAQ short and factual, not exhaustive."}
       </Callout>
 
       <h2 id="determinism">
@@ -172,8 +173,8 @@ export default async function FaqPage({
       </h3>
       <p>
         {fr
-          ? "Le serveur est open-source. Fork ou pull request, pas de mécanisme de plugin externe pour préserver le déterminisme et la signature. Voir contributing."
-          : "The server is open-source. Fork or pull request, no external plugin mechanism, to preserve determinism and signing. See contributing."}
+          ? "Non. Le serveur n’a pas de mécanisme d’extension, pour préserver le déterminisme et la signature. Un besoin d’outil se discute à contact@acfstandard.com."
+          : "No. The server has no extension mechanism, to preserve determinism and signing. A need for a new tool can be raised at contact@acfstandard.com."}
       </p>
 
       <h3 id="q-custom-doctrine">
@@ -183,9 +184,17 @@ export default async function FaqPage({
       </h3>
       <p>
         {fr
-          ? "Hors périmètre du serveur. La doctrine ACF est versionnée et signée par un mainteneur ; une dérivée signée par une autre clé n’est plus ACF. Si votre cas justifie un changement de doctrine, ouvrez une issue."
-          : "Out of the server’s scope. The ACF doctrine is versioned and signed by a maintainer; a derivative signed by another key is no longer ACF. If your case warrants a doctrine change, open an issue."}
+          ? "Hors périmètre du serveur. La doctrine ACF est versionnée et signée par un mainteneur ; une dérivée signée par une autre clé n’est plus ACF. Si votre cas justifie un changement de doctrine, écrivez à contact@acfstandard.com."
+          : "Out of the server’s scope. The ACF doctrine is versioned and signed by a maintainer; a derivative signed by another key is no longer ACF. If your case warrants a doctrine change, write to contact@acfstandard.com."}
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/docs/faq", fr ? "FAQ" : "FAQ", fr
+          ? "Réponses courtes et directes aux questions les plus fréquentes sur acf-mcp : déterminisme, signature, plateformes supportées, extensions, et limites assumées."
+          : "Short, direct answers to the most frequent questions about acf-mcp: determinism, signing, supported platforms, extensions, and stated boundaries.");
 }

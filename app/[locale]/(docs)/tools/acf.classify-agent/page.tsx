@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { metaPage } from "@/lib/meta";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -611,4 +612,12 @@ export default async function ClassifyAgentToolPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/tools/acf.classify-agent", "acf.classify-agent", fr
+          ? "Qualification préliminaire d’un agent IA avant go-live, dix champs énumérés en entrée, une évaluation structurée en sortie : niveau d’autonomie, criticité, rôle AI Act, obligations applicables, contrôles DDAO, sign-offs requis."
+          : "Pre-go-live qualification of an AI agent, ten qualified-enum input fields, one structured output: autonomy level, criticality, AI Act role, applicable obligations, DDAO controls, required sign-offs.");
 }

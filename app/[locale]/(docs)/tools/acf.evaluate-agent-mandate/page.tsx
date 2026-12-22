@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { metaPage } from "@/lib/meta";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -419,4 +420,12 @@ export default async function EvaluateAgentMandateToolPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/tools/acf.evaluate-agent-mandate", "acf.evaluate-agent-mandate", fr
+          ? "Audit préliminaire d’un mandat d’agent existant, huit checks canoniques (DDAO nommé, périmètre, actions interdites, seuils d’escalade, kill switch, registre, version doctrine, sign-off) → verdict approve / approve_with_changes / reject + additions requises."
+          : "Preliminary audit of an existing agent mandate, eight canonical checks (DDAO appointed, perimeter, forbidden actions, escalation thresholds, kill switch, audit log, doctrine version, sign-off) → verdict approve / approve_with_changes / reject + required additions.");
 }

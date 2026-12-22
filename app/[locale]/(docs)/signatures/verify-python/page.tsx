@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { metaPage } from "@/lib/meta";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -124,4 +125,12 @@ export default async function VerifyPythonPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/signatures/verify-python", fr ? "Vérifier en Python" : "Verify in Python", fr
+          ? "Vérifiez la signature Ed25519 d’une sortie acf-mcp en Python avec la bibliothèque cryptography (PyPI). Compatible avec un pipeline d’audit Python ou un job Airflow."
+          : "Verify the Ed25519 signature of an acf-mcp output in Python with the cryptography library (PyPI). Compatible with a Python audit pipeline or an Airflow job.");
 }

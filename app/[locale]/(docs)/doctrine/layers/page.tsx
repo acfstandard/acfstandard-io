@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
+import { metaPage } from "@/lib/meta";
 
 type L = { code: string; nameEn: string; nameFr: string; bodyEn: string; bodyFr: string; ownsEn: string; ownsFr: string };
 
@@ -90,4 +91,12 @@ export default async function LayersPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/doctrine/layers", fr ? "Les 4 couches opérationnelles" : "The 4 operational layers", fr
+          ? "ACF se déploie sur quatre couches imbriquées (C1 → C4). Chaque couche a son propriétaire et son artefact attendu. Une organisation qui saute une couche obtient un déploiement instable : un C4 sans C1 est un outil sans mandat, un C1 sans C4 est une note sans observabilité."
+          : "ACF deploys across four nested layers (C1 → C4). Each layer has its owner and expected artifact. Skipping a layer produces an unstable deployment: C4 without C1 is a tool without a mandate, C1 without C4 is a memo without observability.");
 }

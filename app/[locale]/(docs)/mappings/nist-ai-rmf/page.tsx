@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { StandardView } from "@/components/StandardView";
+import { metaPage } from "@/lib/meta";
 
 export default async function NistMappingPage({
   params,
@@ -29,4 +30,12 @@ export default async function NistMappingPage({
       <StandardView standard="nist-rmf" locale={fr ? "fr" : "en"} />
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/mappings/nist-ai-rmf", fr ? "ACF × NIST AI RMF" : "ACF × NIST AI RMF", fr
+          ? "Mapping des 17 fiches ACF de la famille Décider sur les fonctions et sous-fonctions du NIST AI Risk Management Framework 1.0 (GOVERN, MAP, MEASURE, MANAGE)."
+          : "Mapping of the 17 ACF cards of the Decide family to the functions and sub-functions of the NIST AI Risk Management Framework 1.0 (GOVERN, MAP, MEASURE, MANAGE).");
 }

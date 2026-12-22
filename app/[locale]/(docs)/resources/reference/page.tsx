@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
+import { metaPage } from "@/lib/meta";
 
 export default async function ReferenceResourcesPage({
   params,
@@ -222,4 +223,12 @@ const glossary = JSON.parse(glossaryResp.contents[0].text);
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/resources/reference", fr ? "Ressources : référence" : "Resources: reference", fr
+          ? "Les ressources transverses : index du glossaire ACF, métadonnées de la doctrine (version, hash, signature, URL d’archive, langues supportées) et bundle d’archive livré avec le paquet. La couche infrastructure du corpus, celle qui permet de vérifier sur quelle doctrine une sortie d’outil s’appuie."
+          : "Cross-cutting resources: ACF glossary index, doctrine metadata (version, hash, signature, archive URL, supported locales) and the archive bundle shipped with the package. The corpus infrastructure layer, the one that lets you check which doctrine a tool output relies on.");
 }

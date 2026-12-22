@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
+import { metaPage } from "@/lib/meta";
 
 type Tool = {
   name: string;
@@ -265,4 +266,12 @@ export default async function ToolsOverviewPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/tools", fr ? "Référence des outils" : "Tools reference", fr
+          ? "Le serveur acf-mcp expose 13 outils MCP, 8 REASON (raisonnement déterministe signé sur la doctrine) et 5 READ (lecture des ressources du corpus). Aucun outil n’appelle de LLM en interne ; chaque sortie embarque doctrine_signature, doctrine_hash, doctrine_version et generated_at."
+          : "The acf-mcp server exposes 13 MCP tools, 8 REASON (deterministic reasoning signed against the doctrine) and 5 READ (corpus resource lookup). No tool calls an internal LLM; every output embeds doctrine_signature, doctrine_hash, doctrine_version and generated_at.");
 }

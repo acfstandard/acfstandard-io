@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
+import { metaPage } from "@/lib/meta";
 
 const MIT_NOTICE = `MIT License
 
@@ -64,8 +65,8 @@ export default async function LegalPage({
       </h2>
       <p>
         {fr
-          ? "Le code source d’acf-mcp est publié sous licence MIT. Vous pouvez utiliser, modifier, redistribuer et vendre des produits qui l’incorporent. Préservez l’avis de copyright et la mention de licence dans toute redistribution substantielle."
-          : "The acf-mcp source code is published under the MIT licence. You may use, modify, redistribute and sell products that embed it. Preserve the copyright notice and the licence statement in any substantial redistribution."}
+          ? "Le paquet acf-mcp est distribué sur npm sous licence MIT. Vous pouvez utiliser, modifier, redistribuer et vendre des produits qui l’incorporent. Préservez l’avis de copyright et la mention de licence dans toute redistribution substantielle."
+          : "The acf-mcp package is distributed on npm under the MIT licence. You may use, modify, redistribute and sell products that embed it. Preserve the copyright notice and the licence statement in any substantial redistribution."}
       </p>
       <CodeBlock code={MIT_NOTICE} language="text" filename="LICENSE" />
 
@@ -161,11 +162,15 @@ export default async function LegalPage({
           <strong>{fr ? "Sécurité" : "Security"}</strong>:{" "}
           <Link href="/security">{fr ? "voir politique dédiée" : "see dedicated policy"}</Link>
         </li>
-        <li>
-          <strong>{fr ? "Contributions" : "Contributions"}</strong>:{" "}
-          <Link href="/contributing">{fr ? "voir page contribuer" : "see contributing page"}</Link>
-        </li>
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/legal", fr ? "Mentions légales et licences" : "Legal notice and licences", fr
+          ? "Le code acf-mcp est sous licence MIT. La doctrine et les supports pédagogiques sont sous Creative Commons BY-NC-SA. Les marques ACF, Agentic Commerce Framework et Souveraineté Agentique appartiennent à Vincent Dorange, l’usage commercial du nom requiert une autorisation écrite."
+          : "The acf-mcp code is MIT-licensed. The doctrine and the pedagogical materials are Creative Commons BY-NC-SA. The trademarks ACF, Agentic Commerce Framework and Souveraineté Agentique belong to Vincent Dorange, commercial use of the name requires written permission.");
 }

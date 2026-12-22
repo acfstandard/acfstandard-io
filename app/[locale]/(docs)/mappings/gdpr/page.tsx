@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { StandardView } from "@/components/StandardView";
+import { metaPage } from "@/lib/meta";
 
 export default async function GdprMappingPage({
   params,
@@ -29,4 +30,12 @@ export default async function GdprMappingPage({
       <StandardView standard="gdpr" locale={fr ? "fr" : "en"} />
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/mappings/gdpr", fr ? "ACF × RGPD" : "ACF × GDPR", fr
+          ? "Mapping des 17 fiches ACF de la famille Décider sur les articles RGPD pivots pour les systèmes agentiques, notamment Art. 22 (décision automatisée individuelle), Art. 30 (registre), Art. 35 (AIPD), Art. 37-39 (DPO)."
+          : "Mapping of the 17 ACF cards of the Decide family to the GDPR articles pivotal for agentic systems, notably Art. 22 (automated individual decisions), Art. 30 (records), Art. 35 (DPIA), Art. 37-39 (DPO).");
 }

@@ -194,7 +194,7 @@ pre {
   }
 }
 
-/* La marque : les lettres ACF du logo et le nom sur deux lignes ; le pied montre le logo complet */
+/* La marque : le logo or complet, avec le petit ® doré à sa droite (accord de Vincent du 21/12) */
 .marque {
   display: flex;
   align-items: center;
@@ -209,10 +209,18 @@ pre {
 }
 .marque img {
   width: auto;
-  height: 35px;
+  height: 58px;
+}
+.marque-r {
+  align-self: flex-start;
+  margin: 6px 0 0 -10px;
+  color: var(--or-vif);
+  font-size: 13px;
+  font-weight: 600;
+  font-stretch: 100%;
 }
 .marque img.logo-complet {
-  width: 240px;
+  width: 150px;
   max-width: 100%;
   height: auto;
 }
@@ -478,3 +486,43 @@ dialog.cherche::backdrop {
 
 /* Les utilitaires en dernier : une classe Tailwind (hidden, lg:inline-flex…) l’emporte sur les composants ci-dessus. */
 @tailwind utilities;
+
+/* L'agent ACF : réponses écrites d'avance, tirées de la documentation (composant AgentAcf) */
+.agent { position: fixed; right: 20px; bottom: 20px; z-index: 9; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.agent-ouvrir { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 12px; border: 1px solid var(--or); border-radius: 999px; background: var(--navy); color: #fff; font: inherit; font-weight: 600; font-size: 16px; box-shadow: 0 14px 34px -10px #000c; cursor: pointer; transition: transform .16s var(--sortie), background-color .16s; }
+.agent-ouvrir:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .agent-ouvrir:hover { background: #132a50; } }
+.agent-ouvrir[aria-expanded="true"] span { display: none; } .agent-ouvrir[aria-expanded="true"] { padding: 0 11px; }
+.agent-panneau { color-scheme: dark; display: flex; flex-direction: column; width: min(390px, calc(100vw - 40px)); max-height: min(600px, calc(100dvh - 120px)); background: var(--navy); border: 1px solid #ffffff33; border-radius: 14px; box-shadow: 0 30px 70px -20px #000d; overflow: hidden; transform-origin: bottom right; transition: opacity .22s var(--sortie), transform .22s var(--sortie); }
+.agent-panneau[hidden] { display: none; }
+@starting-style { .agent-panneau { opacity: 0; transform: translateY(10px) scale(.97); } }
+.agent-tete { display: flex; gap: 12px; align-items: flex-start; padding: 16px 14px 14px 16px; border-bottom: 1px solid var(--trait); }
+.agent-tete div { flex: 1; display: flex; flex-direction: column; gap: 2px; } .agent-tete b { font-size: 17px; } .agent-tete span { font-size: 14px; color: var(--gris); line-height: 1.4; }
+.agent-fermer, .agent-saisie button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 8px; background: transparent; color: #fff; cursor: pointer; transition: background-color .16s; }
+.agent-fermer svg, .agent-saisie svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) and (pointer: fine) { .agent-fermer:hover { background: #ffffff14; } .agent-choix button:hover { border-color: var(--or); } }
+.agent-fil { position: relative; flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.agent-fil .lui, .agent-fil .vous { max-width: 92%; padding: 11px 14px; border-radius: 12px; font-size: 15.5px; line-height: 1.5; }
+.agent-fil .lui { align-self: flex-start; background: #ffffff0f; border: 1px solid var(--trait); border-bottom-left-radius: 4px; }
+.agent-fil .vous { align-self: flex-end; background: var(--or); color: var(--encre); font-weight: 600; border-bottom-right-radius: 4px; }
+.agent-fil .lui > * + * { margin-top: 8px; } .agent-fil .lui a { display: inline-block; margin-right: 14px; font-weight: 600; box-shadow: inset 0 -2px 0 var(--or); }
+.agent-fil > .lui:not(:first-child) { animation: dit .3s var(--sortie); } @keyframes dit { from { opacity: 0; transform: translateY(6px); } }
+.agent-choix { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.agent-autres { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 16px; min-height: 40px; padding: 0 16px; border: 1px solid #ffffff40; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .16s; }
+.agent-autres[hidden], .agent-choix.replie { display: none; }
+.agent-autres::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--or-vif); border-bottom: 2px solid var(--or-vif); transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--sortie); }
+.agent-autres[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+@media (hover: hover) and (pointer: fine) { .agent-autres:hover { border-color: var(--or); } }
+.agent-choix button { min-height: 36px; padding: 0 12px; border: 1px solid #ffffff40; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 14px; cursor: pointer; transition: border-color .16s; }
+.agent-saisie { display: flex; gap: 6px; padding: 10px 10px 12px 16px; border-top: 1px solid var(--trait); } .agent-saisie input { flex: 1; min-width: 0; }
+.agent-saisie button { background: var(--or); color: var(--encre); }
+.agent-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.agent :focus-visible { outline: 2px solid var(--or-vif); outline-offset: 2px; }
+@media (max-width: 620px) { .agent { right: 14px; bottom: 14px; } .agent-ouvrir span { display: none; } .agent-ouvrir { padding: 0 11px; }
+  .agent-panneau { position: fixed; left: 10px; right: 10px; bottom: 78px; width: auto; max-height: calc(100dvh - 176px); } }
+@media (prefers-reduced-motion: reduce) { .agent-panneau, .agent-fil > .lui { transition: none; animation: none; } }
+@media print { .agent { display: none; } }
+.agent-tour { display: contents; }
+.agent-tour > .lui { animation: dit .3s var(--sortie); }
+@media (prefers-reduced-motion: reduce) { .agent-tour > .lui { animation: none; } }
+.agent-code { display: block; padding: 8px 10px; border-radius: 6px; background: #0000004d; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px; white-space: nowrap; overflow-x: auto; }

@@ -331,7 +331,7 @@ ACF is not a product. It is a trust infrastructure that manifests through four d
 | **Govern** | ACF (the doctrine) | The framework: 4 principles, 4 layers, N0-N3, DDAO, 45 cards |
 | **Measure** | **ACF Sovereignty Score** | The metric: a 0-100 index across four dependency dimensions |
 | **Prove** | **ACF Compliance** | The proof: Ed25519-signed registry, SHA-256 chain, Ed25519-signed timestamping |
-| **Run** | **`acf-mcp`** | The engine: open-source MCP server that exposes the doctrine to AI copilots |
+| **Run** | **`acf-mcp`** | The engine: MCP server that exposes the doctrine to AI copilots |
 
 This backbone is complemented by free entry tools (ACF AI Act Checker, Flash Audit, Compliance Plan) and complementary commercial products (ACF Auditor, ACF Control, ACF Certification). An organisation can enter ACF through any door; it ends up touching all four components.
 
@@ -373,11 +373,11 @@ The platform of the ecosystem, available at `compliance.acfstandard.com`. This i
 
 Independent certification programme in three tiers (Level 1, 2, 3). Publicly verifiable badge, annual renewal, continuous monitoring. Target audience: organisations seeking to render their governance posture independently verifiable by third parties (clients, regulators, insurers).
 
-### Open-source MCP server
+### MCP server
 
 #### 9.9. acf-mcp, Model Context Protocol server
 
-ACF's official MCP server, released open source under the MIT licence. Developer documentation, the integration manual, reference literature and installation instructions are kept up to date on `acfstandard.io`. The server exposes the ACF doctrine as native MCP resources consumable by Claude Desktop, Cursor, Windsurf and Continue: the 4 principles, the 4 delegated autonomy levels, the DDAO role, the 45 toolkit cards and their manual, five regulatory guides (AI Act, GDPR, DORA, NIS2, ISO 42001), the glossary and this white paper.
+ACF's official MCP server, distributed on npm under the MIT licence. Developer documentation, the integration manual, reference literature and installation instructions are kept up to date on `acfstandard.io`. The server exposes the ACF doctrine as native MCP resources consumable by Claude Desktop, Cursor, Windsurf and Continue: the 4 principles, the 4 delegated autonomy levels, the DDAO role, the 45 toolkit cards and their manual, five regulatory guides (AI Act, GDPR, DORA, NIS2, ISO 42001), the glossary and this white paper.
 
 The server ships with a family of deterministic reasoning tools (REASON tools), built on a versioned and signed knowledge base, with no internal LLM call:
 
@@ -420,7 +420,7 @@ The registry can be exported for presentation to an auditor or a supervisory aut
 
 The **Agentic Commerce Framework** is created and led by **Vincent Dorange**. The standard grew out of his experience of online commerce and his observation of autonomous agents entering real transactions.
 
-ACF is published by Vincent Dorange. The documentary standard (principles, cards, doctrine) is released under an open licence. The free tools (ACF Sovereignty Score, ACF AI Act Checker, Flash Audit, Compliance Plan) and the commercial products (ACF Auditor, ACF Control, ACF Compliance, ACF Certification) are accessible at the URLs below. The `acf-mcp` MCP server is open source (MIT licence); its installation instructions are documented on `acfstandard.io`.
+ACF is published by Vincent Dorange. The documentary standard (principles, cards, doctrine) is released under an open licence. The free tools (ACF Sovereignty Score, ACF AI Act Checker, Flash Audit, Compliance Plan) and the commercial products (ACF Auditor, ACF Control, ACF Compliance, ACF Certification) are accessible at the URLs below. The `acf-mcp` MCP server is distributed on npm (MIT licence); its installation instructions are documented on `acfstandard.io`.
 
 **Agentic Commerce Framework**, **ACF** and **Souveraineté Agentique** are trademarks registered by Vincent Dorange at the French Industrial Property Office (INPI).
 

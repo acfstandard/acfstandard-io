@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { MappingMatrix } from "@/components/MappingMatrix";
+import { metaPage } from "@/lib/meta";
 
 export default async function MappingsOverviewPage({
   params,
@@ -81,4 +82,12 @@ export default async function MappingsOverviewPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/mappings", fr ? "Matrice de correspondance" : "Standards mapping matrix", fr
+          ? "Chaque fiche méthodologique ACF est cartographiée sur cinq référentiels majeurs : EU AI Act, ISO/IEC 42001, NIST AI RMF, RGPD, COBIT 2019. Le mapping est conservateur, seul l’article principal est cité. La matrice complète, machine-lisible, est exposée par l’outil acf.regulation.article du serveur MCP."
+          : "Every ACF methodological card is mapped to five major standards: EU AI Act, ISO/IEC 42001, NIST AI RMF, GDPR, COBIT 2019. The mapping is conservative, only the principal article is cited. The full machine-readable matrix is exposed via the acf.regulation.article MCP tool.");
 }

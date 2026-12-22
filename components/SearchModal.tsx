@@ -12,7 +12,6 @@ type Item = { href: string; title: string; section: string };
 const AUTRES = [
   { href: "/whitepaper", fr: "Livre blanc", en: "Whitepaper" },
   { href: "/security", fr: "Sécurité", en: "Security" },
-  { href: "/contributing", fr: "Contribuer", en: "Contributing" },
   { href: "/legal", fr: "Mentions légales", en: "Legal notice" },
 ];
 

@@ -4,6 +4,7 @@ import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
 import { DIMENSIONS, SCORING_GUIDE } from "@/lib/sovereignty-score";
+import { metaPage } from "@/lib/meta";
 
 export default async function SovereigntyScorePage({
   params,
@@ -154,4 +155,12 @@ export default async function SovereigntyScorePage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/sovereignty-score", "ACF Sovereignty Score", fr
+          ? "L’indice 0-100 de la fiche ACF-01. Il mesure la dépendance d’une organisation sur 4 dimensions notées chacune de 0 à 25 : technologique, acquisition, décisionnelle et financière. Plus il est élevé, plus l’organisation est exposée."
+          : "The 0-100 index of card ACF-01. It measures an organisation's dependence across 4 dimensions, each scored from 0 to 25: technological, acquisition, decisional and financial. The higher it is, the more exposed the organisation.");
 }

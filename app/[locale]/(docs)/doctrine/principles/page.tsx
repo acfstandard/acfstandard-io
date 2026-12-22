@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
+import { metaPage } from "@/lib/meta";
 
 type P = { code: string; titleEn: string; titleFr: string; bodyEn: string; bodyFr: string };
 
@@ -86,4 +87,12 @@ export default async function PrinciplesPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/doctrine/principles", fr ? "Les 4 principes fondateurs" : "The 4 founding principles", fr
+          ? "ACF repose sur quatre principes fondateurs, indépendants du protocole technique utilisé en sous-couche. Ils s’appliquent à tout système agentique en production, quel que soit le client (Claude, GPT, Gemini, modèle propriétaire) ou le protocole (MCP, ACP, Operator, etc.)."
+          : "ACF rests on four founding principles, independent of the technical protocol used underneath. They apply to any agentic system in production, regardless of the client (Claude, GPT, Gemini, proprietary model) or the protocol (MCP, ACP, Operator, etc.).");
 }

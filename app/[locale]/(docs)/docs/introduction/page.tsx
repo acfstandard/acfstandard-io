@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
+import { metaPage } from "@/lib/meta";
 
 export default async function IntroductionPage({
   params,
@@ -92,4 +93,12 @@ export default async function IntroductionPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/docs/introduction", fr ? "Introduction" : "Introduction", fr
+          ? "ACF (Agentic Commerce Framework) est le standard ouvert de gouvernance des systèmes agentiques en production. acf-mcp est l’implémentation officielle de référence, exposée comme serveur Model Context Protocol."
+          : "ACF (Agentic Commerce Framework) is the open standard for governing agentic systems in production. acf-mcp is the official reference implementation, exposed as a Model Context Protocol server.");
 }

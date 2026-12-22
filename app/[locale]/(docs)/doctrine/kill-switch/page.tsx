@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
+import { metaPage } from "@/lib/meta";
 
 type Level = {
   level: string;
@@ -140,4 +141,12 @@ export default async function KillSwitchPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/doctrine/kill-switch", fr ? "Protocole d’arrêt à trois niveaux" : "Three-level kill switch protocol", fr
+          ? "Un mécanisme d’arrêt agentique efficace n’est pas un simple interrupteur. ACF spécifie trois niveaux d’interruption avec des temps de réponse mesurés et des procédures d’escalade définies. La fiche ACF-07 (Kill Switch) documente leur mise en œuvre. La fiche ACF-P7 (Test du Dispositif d’Arrêt) l’éprouve chaque trimestre."
+          : "An effective agentic shutdown mechanism is not a single switch. ACF specifies three interruption levels with measured response times and defined escalation procedures. Card ACF-07 (Kill Switch) documents implementation. Card ACF-P7 (Stop Mechanism Test) tests it every quarter.");
 }

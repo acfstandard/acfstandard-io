@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { metaPage } from "@/lib/meta";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -127,4 +128,12 @@ export default async function VerifyNodePage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/signatures/verify-node", fr ? "Vérifier en Node.js" : "Verify in Node.js", fr
+          ? "Vérifiez la signature Ed25519 d’une sortie acf-mcp avec uniquement le module crypto standard de Node, zéro dépendance externe."
+          : "Verify the Ed25519 signature of an acf-mcp output using only Node’s standard crypto module, zero external dependencies.");
 }

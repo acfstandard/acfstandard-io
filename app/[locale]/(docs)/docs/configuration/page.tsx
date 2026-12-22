@@ -4,6 +4,7 @@ import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
 import { ParamGroup, Param } from "@/components/Param";
+import { metaPage } from "@/lib/meta";
 
 const STDIO_CONFIG = `{
   "mcpServers": {
@@ -117,4 +118,12 @@ export default async function ConfigurationPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/docs/configuration", fr ? "Configuration" : "Configuration", fr
+          ? "acf-mcp est un serveur MCP local qui tourne sur le poste du client, lancé par npx en stdio. Il ne demande aucun secret et une seule variable d’environnement, pour la langue par défaut."
+          : "acf-mcp is a local MCP server that runs on the client machine, started by npx over stdio. It needs no secret and a single environment variable, for the default language.");
 }

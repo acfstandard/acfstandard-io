@@ -331,7 +331,7 @@ ACF n'est pas un produit. C'est une infrastructure de confiance qui se manifeste
 | **Gouverner** | ACF (la doctrine) | Le cadre de gouvernance : 4 principes, 4 couches, N0-N3, DDAO, 45 fiches |
 | **Mesurer** | **ACF Sovereignty Score** | La métrique : un indice 0-100 sur 4 dimensions de dépendance |
 | **Prouver** | **ACF Compliance** | La preuve : registre signé Ed25519, chaîne SHA-256, horodatage signé Ed25519 |
-| **Exécuter** | **`acf-mcp`** | Le moteur : serveur MCP en source ouverte qui expose la doctrine aux copilotes IA |
+| **Exécuter** | **`acf-mcp`** | Le moteur : serveur MCP qui expose la doctrine aux copilotes IA |
 
 À cette colonne vertébrale s'ajoutent des outils gratuits d'entrée (ACF AI Act Checker, Audit Flash, Plan Compliance) et des produits commerciaux complémentaires (ACF Auditor, ACF Control, ACF Certification). Une organisation peut entrer dans ACF par n'importe quelle porte ; elle finit par toucher les quatre composantes.
 
@@ -373,11 +373,11 @@ La plateforme de l'écosystème, accessible sur `compliance.acfstandard.com`. C'
 
 Programme de certification indépendante en trois niveaux (Level 1, 2, 3). Badge publiquement vérifiable, renouvellement annuel, surveillance continue. Cible : organisations souhaitant rendre leur posture de gouvernance vérifiable indépendamment par des tiers (clients, régulateurs, assureurs).
 
-### Serveur MCP en source ouverte
+### Serveur MCP
 
 #### 9.9. acf-mcp, serveur Model Context Protocol
 
-Serveur MCP officiel d'ACF, publié en source ouverte sous licence MIT. La documentation développeur, le manuel d'intégration, la littérature de référence et les modalités d'installation sont tenus à jour sur `acfstandard.io`. Le serveur expose la doctrine ACF comme ressources MCP natives consommables par Claude Desktop, Cursor, Windsurf et Continue : les 4 principes, les 4 niveaux d'autonomie déléguée, le rôle DDAO, les 45 fiches du toolkit et son manuel, cinq guides régulatoires (AI Act, GDPR, DORA, NIS2, ISO 42001), le glossaire et le présent livre blanc.
+Serveur MCP officiel d'ACF, distribué sur npm sous licence MIT. La documentation développeur, le manuel d'intégration, la littérature de référence et les modalités d'installation sont tenus à jour sur `acfstandard.io`. Le serveur expose la doctrine ACF comme ressources MCP natives consommables par Claude Desktop, Cursor, Windsurf et Continue : les 4 principes, les 4 niveaux d'autonomie déléguée, le rôle DDAO, les 45 fiches du toolkit et son manuel, cinq guides régulatoires (AI Act, GDPR, DORA, NIS2, ISO 42001), le glossaire et le présent livre blanc.
 
 Le serveur embarque une famille d'outils de raisonnement déterministes (outils REASON), bâtis sur une base de connaissance versionnée et signée, sans aucun appel à un modèle de langage :
 
@@ -420,7 +420,7 @@ Le registre peut être exporté pour présentation à un auditeur ou à une auto
 
 L'**Agentic Commerce Framework** est créé et porté par **Vincent Dorange**. Le standard est né de son expérience du commerce en ligne et de l'observation de l'arrivée des agents autonomes dans les transactions réelles.
 
-ACF est édité par Vincent Dorange. Le standard documentaire (principes, fiches, doctrine) est diffusé sous licence ouverte. Les outils gratuits (ACF Sovereignty Score, ACF AI Act Checker, Audit Flash, Plan Compliance) et les produits commerciaux (ACF Auditor, ACF Control, ACF Compliance, ACF Certification) sont accessibles via les adresses ci-dessous. Le serveur MCP `acf-mcp` est en source ouverte (licence MIT) ; ses modalités d'installation sont documentées sur `acfstandard.io`.
+ACF est édité par Vincent Dorange. Le standard documentaire (principes, fiches, doctrine) est diffusé sous licence ouverte. Les outils gratuits (ACF Sovereignty Score, ACF AI Act Checker, Audit Flash, Plan Compliance) et les produits commerciaux (ACF Auditor, ACF Control, ACF Compliance, ACF Certification) sont accessibles via les adresses ci-dessous. Le serveur MCP `acf-mcp` est distribué sur npm (licence MIT) ; ses modalités d'installation sont documentées sur `acfstandard.io`.
 
 **Agentic Commerce Framework**, **ACF** et **Souveraineté Agentique** sont des marques déposées par Vincent Dorange auprès de l'INPI.
 

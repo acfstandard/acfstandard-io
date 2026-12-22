@@ -4,6 +4,7 @@ import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Steps, Step } from "@/components/Steps";
 import { Tabs } from "@/components/Tabs";
+import { metaPage } from "@/lib/meta";
 
 const CLAUDE_DESKTOP_CONFIG = `{
   "mcpServers": {
@@ -288,4 +289,12 @@ export default async function ClaudeDesktopPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/integrations/claude-desktop", "Claude Desktop", fr
+          ? "Branchez acf-mcp à Claude Desktop en une minute. Configuration locale via stdio, aucune clé API requise."
+          : "Wire acf-mcp into Claude Desktop in under a minute. Local stdio config, no API key required.");
 }

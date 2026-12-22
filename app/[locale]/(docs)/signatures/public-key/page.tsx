@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
+import { metaPage } from "@/lib/meta";
 
 const CURRENT_KEY = "MCowBQYDK2VwAyEAojtKfh20SGGV63LMETjZBXRWo2tY0viAYziG/y3/L0s=";
 
@@ -97,4 +98,12 @@ export default async function PublicKeyHistoryPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/signatures/public-key", fr ? "Historique des clés publiques" : "Public key history", fr
+          ? "ACF considère sa racine de confiance comme une obligation publique. Toute rotation est annoncée ici, datée, et la version d’acf-mcp à laquelle elle s’applique est explicite."
+          : "ACF treats its root of trust as a public obligation. Every rotation is announced here, dated, and tied to the explicit acf-mcp version it applies to.");
 }

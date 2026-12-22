@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { SovereigntyCalculator } from "@/components/SovereigntyCalculator";
+import { metaPage } from "@/lib/meta";
 
 export default async function CalculatePage({
   params,
@@ -51,4 +52,12 @@ export default async function CalculatePage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/sovereignty-score/calculate", fr ? "Calculez votre ACF Sovereignty Score" : "Calculate your ACF Sovereignty Score", fr
+          ? "Notez chacune des 4 dimensions de dépendance de la fiche ACF-01, de 0 à 25, en vous aidant de ses deux questions. L’indice et sa zone se mettent à jour à chaque réglage. Aucune donnée ne quitte votre navigateur."
+          : "Score each of the 4 dependency dimensions of card ACF-01, from 0 to 25, using its two questions. The index and its zone update with every change. No data leaves your browser.");
 }

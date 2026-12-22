@@ -4,6 +4,7 @@ import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Steps, Step } from "@/components/Steps";
 import { Tabs } from "@/components/Tabs";
+import { metaPage } from "@/lib/meta";
 
 const WINDSURF_CONFIG = `{
   "mcpServers": {
@@ -291,4 +292,12 @@ export default async function WindsurfPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/integrations/windsurf", "Windsurf", fr
+          ? "Connectez acf-mcp à Windsurf (Codeium) pour que Cascade dispose des outils de gouvernance ACF dans ses workflows agentiques."
+          : "Connect acf-mcp to Windsurf (Codeium) so Cascade has ACF governance tools available in its agentic workflows.");
 }

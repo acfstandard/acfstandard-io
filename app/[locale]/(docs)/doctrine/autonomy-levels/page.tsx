@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
+import { metaPage } from "@/lib/meta";
 
 type Row = { code: string; nameEn: string; nameFr: string; en: string; fr: string };
 
@@ -144,4 +145,12 @@ export default async function AutonomyLevelsPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/doctrine/autonomy-levels", fr ? "Autonomie déléguée et maturité de l’agent" : "Delegated autonomy and agent maturity", fr
+          ? "ACF distingue deux échelles. L’autonomie déléguée se fixe décision par décision, sur 4 niveaux : suggestif, co-décision, autonome supervisé, autonome. La maturité de l’agent, de N0 à N3, qualifie l’agent dans son ensemble."
+          : "ACF separates two scales. Delegated autonomy is set decision by decision, on 4 levels: advisory, co-decision, supervised autonomous, autonomous. Agent maturity, from N0 to N3, qualifies the agent as a whole.");
 }

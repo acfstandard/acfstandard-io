@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
+import { metaPage } from "@/lib/meta";
 
 export default async function DdaoPage({
   params,
@@ -102,4 +103,12 @@ export default async function DdaoPage({
       </p>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/doctrine/ddao", fr ? "Le rôle DDAO" : "The DDAO role", fr
+          ? "DDAO : Delegated Decision Agent Officer. Pierre angulaire humaine d’ACF. Personne physique (ou organe collégial) nommément désignée comme responsable d’un agent (ou d’un portefeuille d’agents) en production. Inspirée du DPO (RGPD art. 37-39) et du CISO."
+          : "DDAO: Delegated Decision Agent Officer. The human cornerstone of ACF. A named individual (or collegial body) responsible for an agent (or a portfolio of agents) in production. Inspired by the DPO (GDPR art. 37-39) and the CISO.");
 }

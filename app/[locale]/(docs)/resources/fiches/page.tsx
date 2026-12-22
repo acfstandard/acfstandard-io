@@ -4,6 +4,7 @@ import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
 import { FICHES } from "@/lib/fiches";
+import { metaPage } from "@/lib/meta";
 
 export default async function FichesResourcesPage({
   params,
@@ -105,4 +106,12 @@ console.log(contents[0].text);
       />
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/resources/fiches", fr ? "Ressources : les 45 fiches" : "Resources: the 45 cards", fr
+          ? "Les 45 fiches du toolkit ACF exposées comme ressources MCP, une par fiche, sous l'URI acf://fiche/ACF-XX : Décider (ACF-01 à ACF-20), Organiser (ACF-O1 à ACF-O10), Opérer (ACF-P1 à ACF-P15). Chaque fiche est servie en Markdown, en français et en anglais."
+          : "The 45 ACF toolkit cards exposed as MCP resources, one per card, at acf://fiche/ACF-XX: Decide (ACF-01 to ACF-20), Organise (ACF-O1 to ACF-O10), Operate (ACF-P1 to ACF-P15). Each card is served as Markdown, in French and English.");
 }

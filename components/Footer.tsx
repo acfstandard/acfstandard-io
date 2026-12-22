@@ -1,6 +1,5 @@
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { IconeGithub } from "./Topbar";
 
 type L = "en" | "fr";
 type Lien = { href: string; fr: string; en: string; ext?: boolean };
@@ -36,9 +35,7 @@ const COLONNES: { fr: string; en: string; liens: (l: L) => Lien[] }[] = [
     en: "Project",
     liens: () => [
       { href: "/whitepaper", fr: "Livre blanc", en: "Whitepaper" },
-      { href: "https://github.com/acfstandard/acf-mcp", fr: "Code source", en: "Source code", ext: true },
       { href: "https://www.npmjs.com/package/acf-mcp", fr: "Paquet npm", en: "npm package", ext: true },
-      { href: "/contributing", fr: "Contribuer", en: "Contributing" },
       { href: "/security", fr: "Sécurité", en: "Security" },
     ],
   },
@@ -70,7 +67,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-page gap-x-6 gap-y-10 px-[var(--marge)] sm:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_repeat(4,minmax(0,3fr))]">
         <div className="sm:col-span-2 lg:col-span-1">
           <Link href="/" className="marque">
-            <img src="/acf-logo-web.png" alt="ACF, Agentic Commerce Framework" width={240} height={122} className="logo-complet" />
+            <img src="/acf-logo-web.png" alt="ACF, Agentic Commerce Framework" width={150} height={76} className="logo-complet" />
           </Link>
           <p className="mt-4 text-[16px]">{l === "fr" ? "Gouverner. Mesurer. Prouver." : "Govern. Measure. Prove."}</p>
           <ul className="mt-5 flex gap-2.5">
@@ -89,17 +86,6 @@ export function Footer() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href="https://github.com/acfstandard"
-                target="_blank"
-                rel="me noopener noreferrer"
-                aria-label={l === "fr" ? "ACF sur GitHub" : "ACF on GitHub"}
-                className="flex h-11 w-11 items-center justify-center rounded-lg text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.24)] transition-colors hover:text-gold-light hover:shadow-[inset_0_0_0_1px_#e8c96a]"
-              >
-                <IconeGithub />
-              </a>
-            </li>
           </ul>
         </div>
         {COLONNES.map((c) => (

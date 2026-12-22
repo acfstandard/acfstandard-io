@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
+import { metaPage } from "@/lib/meta";
 
 const SAMPLE = `package main
 
@@ -144,4 +145,12 @@ echo "exit=$?"`}
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/signatures/verify-go", fr ? "Vérifier en Go" : "Verify in Go", fr
+          ? "Vérifiez la signature Ed25519 d’une sortie acf-mcp en Go avec uniquement la bibliothèque standard, crypto/ed25519 et crypto/x509. Aucune dépendance externe."
+          : "Verify the Ed25519 signature of an acf-mcp output in Go using only the standard library, crypto/ed25519 and crypto/x509. No external dependency.");
 }

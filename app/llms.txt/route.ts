@@ -20,7 +20,7 @@ acf-mcp is the official MCP server of the Agentic Commerce Framework (ACF), a go
 
 Latest stable version: acf-mcp@2.0.2 (November 2026).
 MCP registry identity: io.github.acfstandard/acf-mcp.
-Source: https://github.com/acfstandard/acf-mcp.
+Package: https://www.npmjs.com/package/acf-mcp.
 White paper: https://acfstandard.com/en/whitepaper
 
 ${sections}
@@ -30,7 +30,7 @@ ${sections}
 - Vitrine: https://acfstandard.com
 - Compliance platform: https://compliance.acfstandard.com
 - Free diagnostic: https://acf-score.com
-- Source code: https://github.com/acfstandard/acf-mcp
+- npm package: https://www.npmjs.com/package/acf-mcp
 `;
 
   return new Response(body, {

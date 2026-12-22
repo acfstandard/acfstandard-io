@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { metaPage } from "@/lib/meta";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -237,4 +238,12 @@ export default async function GlossaryDefineToolPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/tools/acf.glossary.define", "acf.glossary.define", fr
+          ? "Définition canonique d’un terme du vocabulaire ACF, un mot ou un acronyme en entrée, une définition signée + ses connexions au reste de la doctrine (principes, fiches) en sortie."
+          : "Canonical definition of an ACF vocabulary term, one word or acronym in, one signed definition + its connections to the rest of the doctrine (principles, fiches) out.");
 }

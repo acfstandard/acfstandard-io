@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
+import { metaPage } from "@/lib/meta";
 
 const WITHOUT_BULLETS: { fr: string; en: string }[] = [
   { fr: "À 3h14 du matin, votre agent de scoring crédit refuse 847 prêts en cascade, et personne ne peut reconstituer la décision le lendemain.", en: "At 3:14 AM, your credit-scoring agent refuses 847 loans in cascade, and no one can reconstruct the decision the next day." },
@@ -302,4 +303,14 @@ export default async function WhyAcfPage({
       </Callout>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/why-acf", fr
+          ? "Pourquoi ACF existe en 90 secondes"
+          : "Why ACF exists in 90 seconds", fr
+          ? "Pour les comités exécutifs, pas pour les architectes. La question que votre auditeur posera le 2 décembre 2027, les trois réponses possibles, et l'infrastructure de confiance qui vous met en Niveau 3 par construction."
+          : "Written for executive committees, not architects. The question your auditor will ask on December 2, 2027, the three possible answers, and the trust infrastructure that puts you at Level 3 by construction.");
 }

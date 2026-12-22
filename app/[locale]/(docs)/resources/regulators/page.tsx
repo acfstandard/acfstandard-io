@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
+import { metaPage } from "@/lib/meta";
 
 type Article = { id: string; titleEn: string; titleFr: string };
 type Guide = {
@@ -363,4 +364,12 @@ const article = await client.callTool({
       />
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/resources/regulators", fr ? "Ressources : Guides régulateurs" : "Resources : Regulator guides", fr
+          ? "Cinq guides opérationnels : AI Act, RGPD, DORA, NIS2, ISO 42001, qui traduisent le texte régulateur en obligations agentiques cartographiées sur les principes et fiches ACF. Vingt-deux articles individuellement adressables via l’outil acf.regulation.article."
+          : "Five operational guides: AI Act, GDPR, DORA, NIS2, ISO 42001, that translate regulator text into agentic obligations mapped onto ACF principles and cards. Twenty-two individually addressable articles through the acf.regulation.article tool.");
 }

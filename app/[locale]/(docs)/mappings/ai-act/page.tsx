@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { StandardView } from "@/components/StandardView";
+import { metaPage } from "@/lib/meta";
 
 export default async function AiActMappingPage({
   params,
@@ -29,4 +30,12 @@ export default async function AiActMappingPage({
       <StandardView standard="ai-act" locale={fr ? "fr" : "en"} />
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/mappings/ai-act", fr ? "ACF × EU AI Act" : "ACF × EU AI Act", fr
+          ? "Mapping conservateur des 17 fiches ACF de la famille Décider sur l’article principal de l’EU AI Act qu’elles opérationnalisent. Pour la vue multi-référentiel et le filtre interactif, voir /mappings."
+          : "Conservative mapping of the 17 ACF cards of the Decide family to the principal EU AI Act article they operationalise. For the multi-standard view and interactive filter, see /mappings.");
 }

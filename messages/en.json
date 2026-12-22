@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "ACF developer documentation",
-    "description": "Official developer documentation for the Agentic Commerce Framework (ACF), the governance framework for AI agents: the acf-mcp MCP server, REASON and READ tools, doctrine signatures, integration guides."
+    "description": "Developer documentation for ACF, the governance framework for AI agents: the acf-mcp MCP server, its tools, doctrine signatures and integration guides."
   },
   "nav": {
     "quickstart": "Quickstart",
@@ -37,7 +37,7 @@
     "sig_titre": "Every reply can be verified offline",
     "sig_texte": "Every release of <code>acf-mcp</code> embeds an Ed25519 signature over the doctrine’s content hash. Pin the public key in your audit chain and verify every reply without contacting any server.",
     "sig_cle": "Doctrine public key (Ed25519, base64 SPKI)",
-    "sig_note": "Verify a reply with <code>npm run verify-doctrine</code> from the repository, or with Ed25519 in your own language: the private key is never needed.",
+    "sig_note": "Verify a reply with Ed25519 in your own language, using the public key: the private key is never needed.",
     "plus_titre": "Further reading",
     "plus_intro": "The method, ACF Control and ACF Compliance are presented on <lien>acfstandard.com</lien>.",
     "doctrine_t": "The doctrine",
@@ -52,9 +52,9 @@
     "score_t": "ACF Sovereignty Score",
     "score_d": "A 0 to 100 index of an organisation’s dependence, across 4 dimensions, before any automation.",
     "score_a": "See the method",
-    "code_t": "The source code",
-    "code_d": "MIT licence. Contributions to the tooling and the integration guides are welcome.",
-    "code_a": "Open on GitHub",
+    "faq_t": "Common questions",
+    "faq_d": "Determinism, signing, supported clients and the server’s limits, in short answers.",
+    "faq_a": "Read the FAQ",
     "why_t": "Why ACF",
     "why_d": "The read for executives, in 90 seconds.",
     "why_a": "Read the page"
@@ -68,5 +68,68 @@
     "assignDdaoControls": "DDAO controls per autonomy level and risk",
     "evaluateAgentMandate": "Eight-check audit of an existing mandate",
     "mapToStandards": "ACF × AI Act / ISO 42001 / NIST RMF / GDPR / COBIT"
+  },
+  "agent": {
+    "bouton": "A question? The ACF agent answers",
+    "nom": "ACF agent",
+    "mandat": "It answers from the acfstandard.io documentation. What you type stays in your browser.",
+    "fermer": "Close",
+    "bonjour": "Hello. I answer questions from developers, CTOs and compliance teams about acf-mcp: installation, clients, signing, limits. What would you like to know?",
+    "autres": "Other questions",
+    "label": "Your question",
+    "envoyer": "Send",
+    "q": {
+      "mcp": "What is acf-mcp?",
+      "installer": "How do I install it?",
+      "clients": "Which MCP clients?",
+      "llm": "Does it call an LLM?",
+      "signature": "Verify a signature",
+      "control": "Govern my agents in production"
+    },
+    "r": {
+      "mcp": "An MCP server that puts the ACF doctrine at your agents' disposal: deterministic reasoning tools (classification, gap analysis, AI Act mapping) and reading tools. Every output is signed with Ed25519.",
+      "installer": "Your MCP client starts it locally with npx. All it needs is Node.js 18 or later, on Windows, Linux or macOS. The command:",
+      "clients": "Any client that implements MCP: Claude Desktop, Cursor, Windsurf, Continue, Zed or your own client. Each integration has its own page with its configuration block.",
+      "llm": "No, never. The engine is deterministic: the same input gives the same output, byte for byte. That is what lets an auditor check the trace without you.",
+      "signature": "With the public key, in Ed25519, in your language: Node, Python or Go. The private key is never needed.",
+      "donnees": "Processing is fully local: validation, the rule engine and signing run on your machine, with no model and no outbound network call in normal operation. There is no hosted version.",
+      "juridique": "It is not legal advice. acf-mcp produces a preliminary qualification, and the final decision belongs to the DDAO (Delegated Decision Agent Officer) or the relevant lawyer.",
+      "control": "That is what ACF Control does: it checks every request from an agent before it leaves, measures each agent's drift and keeps a signed proof of every decision. ACF Control is quoted on request: write to the team.",
+      "faille": "Never in public: report it by encrypted email, as the Security page explains. You get an acknowledgement within 72 hours.",
+      "humain": "I cannot find a reliable answer in the documentation. Rather than make one up, I suggest you write to the team: a person will reply."
+    },
+    "l": {
+      "mcp": [
+        "Read the introduction"
+      ],
+      "installer": [
+        "Quickstart"
+      ],
+      "clients": [
+        "Claude Desktop",
+        "Cursor"
+      ],
+      "llm": [
+        "See the architecture"
+      ],
+      "signature": [
+        "Verify a signature"
+      ],
+      "donnees": [
+        "See the architecture"
+      ],
+      "juridique": [
+        "The AI Act mapping"
+      ],
+      "control": [
+        "Write to contact@acfstandard.com"
+      ],
+      "faille": [
+        "The security policy"
+      ],
+      "humain": [
+        "Write to contact@acfstandard.com"
+      ]
+    }
   }
 }

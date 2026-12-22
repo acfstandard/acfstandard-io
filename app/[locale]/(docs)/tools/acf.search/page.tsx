@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { metaPage } from "@/lib/meta";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -264,4 +265,12 @@ export default async function SearchToolPage({
       </ul>
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/tools/acf.search", "acf.search", fr
+          ? "Recherche plein-texte sur l’ensemble du corpus ACF, principes, niveaux d’autonomie, DDAO, 45 fiches, guides réglementaires, glossaire, livre blanc. Renvoie une liste classée d’URIs canoniques à lire ensuite."
+          : "Full-text search over the entire ACF corpus, principles, autonomy levels, DDAO, 45 cards, regulatory guides, glossary, white paper. Returns a ranked list of canonical URIs to read next.");
 }

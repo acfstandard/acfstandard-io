@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { DocsPage } from "@/components/DocsPage";
 import { Callout } from "@/components/Callout";
 import { CodeBlock } from "@/components/CodeBlock";
+import { metaPage } from "@/lib/meta";
 
 type Row = {
   uri: string;
@@ -395,4 +396,12 @@ console.log(wp.contents[0].text);     // ---\\nserved_locale: fr\\nis_fallback: 
       />
     </DocsPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const fr = locale === "fr";
+  return metaPage(locale, "/resources/doctrine", fr ? "Ressources : doctrine" : "Resources: doctrine", fr
+          ? "Le corpus doctrinal : livre blanc, 4 principes, 4 niveaux d’autonomie déléguée, rôle DDAO, glossaire, manuel du toolkit (14 parties) et deck. Le squelette du standard ACF."
+          : "The doctrinal corpus: white paper, 4 principles, 4 delegated autonomy levels, DDAO role, glossary, toolkit manual (14 parts) and deck. The skeleton of the ACF standard.");
 }
